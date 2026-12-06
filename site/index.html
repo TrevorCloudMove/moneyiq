@@ -27,6 +27,30 @@ h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px}
 .nw{white-space:nowrap}
 .stale{background:#ff6f59;color:#1a0d0a;font-weight:600;font-size:15px;padding:10px max(5vw,16px)}
 .tipx{font-size:14px;line-height:1.5;color:var(--ink);background:light-dark(#fbf3dc,#2a2414);padding:10px 14px;border-radius:8px;margin:0 0 16px;max-width:90ch}
+.hint{font-size:13px;color:var(--mute);font-weight:400}
+.howto{border:1px solid var(--line);border-left:4px solid var(--g2);border-radius:10px;background:var(--bg);color:var(--ink);margin:0 0 22px}
+.howto>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:12px 16px;min-height:44px;font:700 17px "Inter Tight",Inter,sans-serif}
+.howto>summary::-webkit-details-marker{display:none}
+.howto>summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--bg);font:700 16px/1 Inter;align-self:center}
+.howto[open]>summary::before{content:"\2212"}
+.howto>summary span{font:400 14px Inter,sans-serif;color:var(--mute)}
+.howto>summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.howto-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;padding:0 16px 16px}
+@media(max-width:760px){.howto-b{grid-template-columns:minmax(0,1fr)}}
+.howto h4{font:700 15px "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.howto ol,.howto ul{margin:0;padding-left:20px;font-size:15px}
+.howto li{margin:0 0 7px}
+.howto dl{margin:0;font-size:15px}.howto dt{font-weight:600}.howto dd{margin:0 0 8px;color:var(--mute)}
+.howto .ex{background:var(--panel);border-radius:8px;padding:12px 14px;font-size:15px}
+.howto .ex p{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.howto .ex table{font-size:14px;margin:4px 0 10px}
+.howto .ex th{font-size:13px;padding:5px 8px 5px 0;border-bottom-width:1px}
+.howto .ex td{padding:6px 8px 6px 0}
+.howto .ex pre{font-size:12.5px;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:4px 0 8px}
+.howto .exnote{font-size:13px;color:var(--mute);margin:8px 0 0}
+.howto .exmsg{font-size:14px;color:var(--g2);margin:8px 0 0;font-weight:600}
+.howto .exmsg button{margin-left:6px}
+.egrow td{color:var(--mute);font-style:italic;font-size:13px;padding:8px 8px 8px 0!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -146,6 +170,20 @@ nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;paddin
 <section class="band"><div class="wrap">
 <h2>Which option is right for you?</h2>
 <p class="lede">Sort your money by when you'll need it. Most people use all three.</p>
+<details class="howto" data-howto="home" open><summary>New here? How to use this site<span>3 steps and an example</span></summary><div class="howto-b">
+<div><h4>Steps</h4><ol>
+<li><b>List your money and when you'll need it.</b> For each amount, write down roughly when you'll spend it: any time, within 3 years, or later.</li>
+<li><b>Go to the matching section.</b> Money needed within 3 years goes to short-term cash, money with no date to investing, and pensions and retirement to My plan.</li>
+<li><b>Read the guide at the top of each section, then try its example.</b> Every calculator has a "Try this example" button. Once you've seen how it works, swap in your own figures. They stay in your browser and are never sent anywhere.</li>
+</ol></div>
+<div class="ex"><h4>Example</h4><p>Alex has £40,000 and is a higher-rate taxpayer.</p>
+<div class="scroll"><table><thead><tr><th>Money</th><th>Needed</th><th>Where to look</th></tr></thead><tbody>
+<tr><td>£10,000 emergency fund</td><td>Any time</td><td><a href="#rates" data-tab="Easy access">Easy access</a></td></tr>
+<tr><td>£20,000 house deposit</td><td>In 18 months</td><td><a href="#rates" data-tab="Cash ISAs">Cash ISA</a> or <a href="#timeline">a ladder</a></td></tr>
+<tr><td>£10,000 for the long run</td><td>10+ years</td><td><a href="#ideas">Investing</a></td></tr>
+</tbody></table></div>
+<p class="exnote">Then Alex checks the after-tax figure for each in the <a href="#calc">calculator</a>, and models retirement in <a href="#plan">My plan</a>.</p></div>
+</div></details>
 <div class="which">
 <div><h3>Needed within 3 years</h3><p>House deposit, car, emergency fund, a tax bill. Keep it in cash so a market fall can't cost you. Start with <a href="#rates">short-term cash</a>.</p></div>
 <div><h3>Can wait 3 years or more</h3><p>Money with no fixed date. Investing has usually beaten cash over periods this long, though not every time. See <a href="#ideas">medium-term investing</a>.</p></div>
@@ -227,6 +265,24 @@ td small{display:block;color:var(--mute);font-size:13px}
 <section class="band" id="rates" data-page="rates"><div class="wrap">
 <h2>Best places for your cash right now</h2>
 <p class="lede">The top accounts in each category. All are covered by the FSCS up to £85,000 per person per banking licence, except NS&amp;I, which is backed 100% by the Treasury.</p>
+<details class="howto" data-howto="rates" open><summary>How to use the rate tables<span>what each column means, with an example</span></summary><div class="howto-b">
+<div><h4>Steps</h4><ol>
+<li><b>Pick the tab that matches when you need the money.</b> Easy access: you can take it out any time. Fixed bonds: locked away until the end date, for a higher rate. Cash ISAs: tax-free interest, up to £20,000 a year. NS&amp;I: backed by the Treasury, useful above £85,000. Regular savers: a fixed amount paid in each month.</li>
+<li><b>Compare the AER.</b> AER is the yearly rate with interest compounded, so you can compare accounts fairly. A higher AER means more interest before tax.</li>
+<li><b>Read the "Catch".</b> It shows bonuses that end, minimum deposits, app-only accounts and access rules. A high rate with a 1-month bonus can be worth less than a steady one.</li>
+<li><b>Check the after-tax figure.</b> Take the rate to the <a href="#calc">calculator</a> to see what you'd keep.</li>
+<li><b>Apply on the provider's site.</b> The Apply button opens their page. Confirm the rate there first, as rates change daily.</li>
+</ol></div>
+<div class="ex"><h4>Worked example</h4>
+<p>Sam needs £30,000 for a house deposit in 7 months.</p>
+<ul>
+<li>Easy access is flexible, but the top rates rely on bonuses that drop off.</li>
+<li>In <a href="#rates" data-tab="Fixed bonds">Fixed bonds</a>, a 6-month bond paying <span data-d="six_month" data-f="p2">4.71%</span> ends a month before Sam needs the money.</li>
+<li>A 1-year bond pays more (up to <span data-d="best_1yr" data-f="p2">5.32%</span>) but would lock the money past completion, so it's the wrong choice here.</li>
+</ul>
+<p>Sam picks the 6-month bond and keeps the deposit in easy access for the last month.</p>
+<p class="exnote">Rule of thumb: never fix for longer than you can wait.</p></div>
+</div></details>
 <p class="tipx"><b>Tip:</b> check the "Catch" column before you apply. Many top easy-access rates include a bonus that drops off after a few months. Several banks share one licence, so keep no more than £85,000 per banking group. Platforms such as Raisin let you open several fixed bonds with one login.</p>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="scroll"><table class="stack" id="rateTable"><thead><tr><th>Provider</th><th>Account</th><th class="r">AER</th><th>Catch</th><th>Apply</th></tr></thead><tbody></tbody></table></div>
@@ -254,20 +310,40 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 <section class="band" id="calc" data-page="calc"><div class="wrap">
 <h2>What you'd actually keep</h2>
 <p class="lede">Interest above your Personal Savings Allowance is taxed at your income tax rate. Put in an amount and a rate to see the take-home figure and whether it beats inflation.</p>
+<details class="howto" data-howto="calc" open><summary>How to use the calculator<span>what to enter, with a worked example</span></summary><div class="howto-b">
+<div><h4>What to enter</h4><dl>
+<dt>Amount</dt><dd>The sum you'd put in, in pounds, with no commas needed. For example, 20000 for £20,000.</dd>
+<dt>Rate (AER %) and term</dt><dd>The account's AER from the tables, such as 5.32, and how many months the money stays in (12 = 1 year). A preset button fills both for you.</dd>
+<dt>Income tax band</dt><dd>Your highest rate once salary, pension and rent are added up. Most people with total income up to £50,270 are basic rate (20%), up to £125,140 higher rate (40%), and above that additional rate (45%).</dd>
+<dt>Held in</dt><dd>Choose Cash ISA if the account is an ISA. Its interest is tax-free.</dd>
+<dt>Other savings interest</dt><dd>Interest you already earn elsewhere this tax year, such as from a current account or another savings account. It uses up the same tax-free allowance. Leave out ISA interest and Premium Bond prizes, which are tax-free.</dd>
+</dl></div>
+<div class="ex"><h4>Worked example</h4>
+<p>Jo is a higher-rate taxpayer with £20,000 to put in a 1-year bond at 5.32%. Jo earns no other savings interest.</p>
+<div class="scroll"><table><tbody>
+<tr><td>Gross interest</td><td class="r">£1,064</td></tr>
+<tr><td>Tax-free allowance (higher rate)</td><td class="r">£500</td></tr>
+<tr><td>Tax: 40% of the other £564</td><td class="r">−£226</td></tr>
+<tr><td><b>Jo keeps</b></td><td class="r"><b>£838</b></td></tr>
+</tbody></table></div>
+<p>In a cash ISA paying the same rate, Jo would keep all £1,064.</p>
+<button class="btn" type="button" data-ex="calc">Try this example</button>
+<p class="exmsg" aria-live="polite"></p></div>
+</div></details>
 <p class="tipx"><b>Tip:</b> tap a preset to load a real rate from the tables above. Your tax band is your highest income tax rate including salary, pension and rent. Under "other savings interest", add interest you already earn elsewhere this tax year (6 April to 5 April), because it uses up the same allowance: £1,000 for basic rate, £500 for higher rate, nothing for additional rate.</p>
 <div class="calc">
 <div class="form">
 <div class="presets" id="presets"></div>
-<label for="amt">Amount (£)<input id="amt" type="number" min="0" step="500" value="50000"></label>
+<label for="amt">Amount (£) <span class="hint">for example 20000</span><input id="amt" type="number" min="0" step="500" value="50000"></label>
 <div class="row2">
 <label for="aer">Rate (AER %)<input id="aer" type="number" min="0" step="0.01" value="5.32"></label>
-<label for="mon">Term (months)<input id="mon" type="number" min="1" max="120" step="1" value="12"></label>
+<label for="mon">Term (months) <span class="hint">12 = 1 year</span><input id="mon" type="number" min="1" max="120" step="1" value="12"></label>
 </div>
 <div class="row2">
 <label for="band">Income tax band<select id="band"><option value="b">Basic 20%</option><option value="h" selected>Higher 40%</option><option value="a">Additional 45%</option></select></label>
 <label for="wrap">Held in<select id="wrap"><option value="tax">Taxable account</option><option value="isa">Cash ISA (tax-free)</option></select></label>
 </div>
-<label for="other">Other savings interest this tax year (£)<input id="other" type="number" min="0" step="50" value="0"></label>
+<label for="other">Other savings interest this tax year (£) <span class="hint">0 if none; leave out ISA interest and Premium Bond prizes</span><input id="other" type="number" min="0" step="50" value="0"></label>
 </div>
 <div class="res" aria-live="polite">
 <div>Interest you keep after tax</div>
@@ -282,6 +358,18 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 <div class="form">
 <h3>Low-coupon gilt: what it's worth after tax</h3>
 <p class="lede" style="margin:0">Gilts are free of capital gains tax. On a low-coupon gilt most of the return is the price rising to £100 at maturity, so only the small coupon is taxed. Find yield-to-maturity and coupon on your platform.</p>
+<details class="howto" data-howto="gilt" open><summary>How to use the gilt calculator<span>where to find the figures, with an example</span></summary><div style="padding:0 16px 16px">
+<ol>
+<li><b>Find a gilt that matures before you need the money.</b> Your platform's gilt list shows the name, which includes the coupon and maturity date. "Treasury 0.125% 31 Jan 2028" has a 0.125% coupon and pays back £100 per gilt on 31 January 2028.</li>
+<li><b>Copy the yield to maturity (YTM)</b> from the gilt's page. It's sometimes called "gross redemption yield".</li>
+<li><b>Enter the coupon</b> from the gilt's name.</li>
+<li><b>Set your tax band</b> in the calculator above. This calculator uses the same band.</li>
+</ol>
+<div class="ex" style="margin-top:12px"><h4>Worked example</h4>
+<p>A higher-rate taxpayer looks at Treasury 0.125% 2028 with a YTM of 4.16%. Only the 0.125% coupon is taxed, at 40%, which costs 0.05%. They keep <b>4.11%</b> a year, the same as a taxable savings account paying <b>6.85%</b>.</p>
+<button class="btn" type="button" data-ex="gilt">Try this example</button>
+<p class="exmsg" aria-live="polite"></p></div>
+</div></details>
 <div class="row2">
 <label for="ytm">Yield to maturity (%)<input id="ytm" type="number" step="0.01" value="4.16"></label>
 <label for="cpn">Coupon (%)<input id="cpn" type="number" step="0.001" value="0.125"></label>
@@ -335,6 +423,28 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 <section class="band" id="plan" data-page="plan"><div class="wrap">
 <h2>My plan: am I invested right for my goals?</h2>
 <p class="lede">Enter what you own, the income you'll get and what you want to pay for. The model runs year by year from your starting age, draws spending from your pots in the order you choose, and shows where each goal is met or falls short. All figures are in today's money: growth rates are reduced by your inflation figure.</p>
+<details class="howto" data-howto="plan" open><summary>How to build your plan<span>6 steps and an example plan to load</span></summary><div class="howto-b">
+<div><h4>Steps</h4><ol>
+<li><b>Starting point</b> (below the chart): your age now, the age you'll stop work, and the age to plan to. 95 is a sensible default.</li>
+<li><b>What you own:</b> one row per pot (savings, ISAs, pensions, shares), with today's value from your latest statement and what you pay in each month.</li>
+<li><b>Income you'll receive:</b> State Pension, any final-salary pension, rent or part-time work, as monthly take-home amounts and the ages they start and stop.</li>
+<li><b>Money coming in once:</b> a house sale or downsizing, after costs and tax.</li>
+<li><b>Your goals:</b> what you want to spend each month in retirement, plus one-off costs such as a car or a wedding.</li>
+<li><b>Read the results</b> at the top: the headline says whether your money lasts, the chart shows each pot by age, and the health check lists what to look at. Change one figure at a time to see what makes the difference.</li>
+</ol>
+<p class="exnote">Enter everything in today's money. The model takes inflation off the growth rates for you. Already keep your figures in a spreadsheet? Use "Update from a spreadsheet" instead of typing.</p></div>
+<div class="ex"><h4>Example plan</h4><p>Chris is 55, wants to retire at 62, and plans to age 95.</p>
+<div class="scroll"><table><thead><tr><th>Section</th><th>Entry</th></tr></thead><tbody>
+<tr><td>What you own</td><td>Workplace pension £180,000, paying in £600 a month, 5.5% growth<br>Stocks and shares ISA £45,000, £300 a month, 6%<br>Easy access savings £20,000, 4%</td></tr>
+<tr><td>Income</td><td>State Pension £1,045 a month from 67 to 95</td></tr>
+<tr><td>Money once</td><td>Downsizing £80,000 at 70</td></tr>
+<tr><td>Goals</td><td>Living costs £2,400 a month from 62 to 95<br>New car £20,000 at 62 (one-off)</td></tr>
+</tbody></table></div>
+<p>Between 62 and 67 there's no State Pension yet, so all £2,400 a month comes out of Chris's pots, and the chart drops steeply. On these figures the money runs out in Chris's late 80s. The health check then shows what would fix it, such as spending a little less each month or retiring later.</p>
+<button class="btn" type="button" data-ex="plan">Load this example plan</button>
+<p class="exmsg" aria-live="polite"></p>
+<p class="exnote">Loading the example replaces the figures below. You can put yours back straight away, or use "Clear all figures" when you're ready to start your own.</p></div>
+</div></details>
 <h3 class="find" id="pfind">Working out your plan…</h3>
 <div class="kpis" id="pk"></div>
 <div class="fig"><svg id="pchart" role="img" aria-label="Projected value of each pot by age"></svg></div>
@@ -372,6 +482,18 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 <label class="drop" id="drop" for="csvIn"><b>Drop a CSV file here</b><span>or click to choose one</span><input id="csvIn" type="file" accept=".csv,text/csv"></label>
 <p id="impMsg" aria-live="polite"></p>
 </div>
+<details><summary>Example CSV rows</summary>
+<p style="margin:8px 0 4px">A short file looks like this. Empty columns are just left blank between the commas.</p>
+<pre style="font-size:12.5px;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:0">section,name,type,value,monthly,growth,from_age,to_age
+setting,age,,55,,,,
+setting,retire,,62,,,,
+holding,Workplace pension,pension,180000,600,5.5,,
+holding,Stocks and shares ISA,s&amp;s isa,45000,300,6,,
+income,State Pension,,1045,,,67,95
+inflow,Downsizing,,80000,,,70,
+goal,Living costs,monthly,2400,,,62,95
+goal,New car,one-off,20000,,,62,62</pre>
+</details>
 <details><summary>CSV columns and allowed values</summary>
 <div class="scroll"><table><thead><tr><th>section</th><th>name</th><th>type</th><th>value</th><th>monthly</th><th>growth</th><th>from_age</th><th>to_age</th></tr></thead><tbody>
 <tr><td>setting</td><td>age, retire, end, inflation, pension_tax, spend_order</td><td></td><td>number, or cash / pension for spend_order</td><td></td><td></td><td></td><td></td></tr>
@@ -407,7 +529,22 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 <section class="band" id="timeline" data-page="timeline"><div class="wrap">
 <h2>Match the cash to when you'll need it</h2>
 <p class="lede">The simplest rule: money you need soon stays in cash. Lock up money only until the date you need it. Shares are for money you can leave for five years or more.</p>
-<p class="tipx"><b>Tip:</b> list your big spends with their dates (house, car, gifts), then put each one in the column for how far away it is. Keep 3 to 6 months of spending in instant access before you lock anything away.</p>
+<details class="howto" data-howto="timeline" open><summary>How to match your money to dates<span>4 steps and a worked example</span></summary><div class="howto-b">
+<div><h4>Steps</h4><ol>
+<li><b>Set aside an emergency fund first.</b> Keep 3 to 6 months of essential spending in instant access. If your outgoings are £2,000 a month, that's £6,000 to £12,000.</li>
+<li><b>List each big spend with its date and amount:</b> a house, car, wedding, tax bill or school fees.</li>
+<li><b>Put each one in the column</b> below for how far away it is.</li>
+<li><b>Choose a product that ends before the date.</b> If a fix would end after you need the money, pick a shorter one.</li>
+</ol></div>
+<div class="ex"><h4>Worked example</h4><p>Taylor spends £2,500 a month and has these plans:</p>
+<div class="scroll"><table><thead><tr><th>Need</th><th>When</th><th>Where it goes</th></tr></thead><tbody>
+<tr><td>Emergency fund £10,000</td><td>Any time</td><td>Instant access</td></tr>
+<tr><td>Car £15,000</td><td>In 10 months</td><td>6-month bond, then easy access</td></tr>
+<tr><td>Wedding £20,000</td><td>In 2 years</td><td>2-year fixed cash ISA</td></tr>
+<tr><td>Retirement top-up £30,000</td><td>In 12 years</td><td>Stocks and shares ISA</td></tr>
+</tbody></table></div>
+<p class="exnote">Each pound has a job and a date, and nothing is locked away past the day it's needed.</p></div>
+</div></details>
 <div class="tl">
 <div><em>Now to 3 months</em><h3>Instant access</h3><ul><li>Top easy access <span data-d="easy_range" data-f="raw">4.7% to 5.25%</span> (watch bonus expiry)</li><li>Premium Bonds <span data-d="premium_bonds" data-f="p2">4.35%</span> tax-free (average luck)</li><li>Money market fund in an ISA or SIPP</li></ul><p>Emergency fund, deposit money, bills.</p></div>
 <div><em>3 to 12 months</em><h3>Short fixes</h3><ul><li>6-month bond <span data-d="six_month" data-f="p2">4.71%</span></li><li>1-year bond up to <span data-d="best_1yr" data-f="p2">5.32%</span></li><li>Gilt maturing just before your date</li></ul><p>A house purchase or a known bill. Make sure the fix ends before completion.</p></div>
@@ -431,12 +568,30 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 .risk i.hot{background:var(--coral)}
 .card .links{font-size:14px;margin:10px 0 0;color:#cfe0f5}.card .links a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .card .how{font-size:14px;color:#a8c2e6;margin:12px 0 0}
+#ideas .howto{background:#ffffff0f;border-color:#ffffff33;border-left-color:var(--lime);color:#e3ecf8}
+#ideas .howto>summary span{color:#cfe0f5}#ideas .howto>summary::before{background:var(--lime);color:#0a2f6b}
+#ideas .howto .ex{background:#ffffff14}#ideas .howto .ex p{color:#fff}
 .disc{margin-top:22px;font-size:14px;color:#cfe0f5;max-width:90ch}
 </style>
 <section class="band" id="ideas" data-page="ideas"><div class="wrap">
 <h2>Medium-term investing: ideas for money you can leave for 3 years or more</h2>
 <p class="lede"><span data-d="ideas_lede" data-f="raw">General ideas for December 2026, with the Bank expecting inflation to reach about 5% by mid-2027 and rates now rising.</span> These are starting points to research, not recommendations. The bars show how much the value can swing.</p>
 <p class="tipx" style="background:#ffffff14;color:#e3ecf8"><b>Tip:</b> decide first how long the money can stay invested, then pick ideas whose swing you could live through. Fill your ISA and pension allowances before investing outside them, and compare platform fees: on £100,000 the gap between 0.15% and 0.45% a year is £300.</p>
+<details class="howto" data-howto="ideas" open><summary>How to read the idea cards<span>what the swing bars mean, with an example</span></summary><div class="howto-b">
+<div><h4>How to read a card</h4><ul>
+<li><b>Name and summary:</b> what the investment is and why it might suit now.</li>
+<li><b>Swing bars (1 to 5):</b> how much the value can rise and fall. 1 bar moves little, much like cash. 4 bars means big swings: a fall of a quarter or more in a bad year is possible.</li>
+<li><b>The smaller text:</b> example funds people use, or where you can buy it.</li>
+<li><b>Funds to look at:</b> links to fund pages so you can check charges and holdings. They're examples to research, not recommendations.</li>
+</ul></div>
+<div class="ex"><h4>Worked example</h4><p>Priya has £15,000 she won't need for at least 5 years. She thinks she could cope with seeing it fall by about a fifth in a bad year.</p>
+<ol>
+<li>She starts with "Use your wrappers first" and holds it in a stocks and shares ISA, so there's no tax to pay.</li>
+<li>She leaves out the 4-bar ideas such as gold, because their swings are bigger than she wants.</li>
+<li>She looks at a global tracker (3 bars) with short-dated corporate bonds (2 bars) to steady it.</li>
+<li>She tries that mix in the scenario builder below and checks the bad case.</li>
+</ol></div>
+</div></details>
 <div class="cards" id="cards"></div>
 <p class="disc">This page is general information, not personal financial advice, and the site is not run by a regulated financial adviser. Investments can fall as well as rise and you may get back less than you put in. For decisions about pensions or large sums, consider a regulated adviser (unbiased.co.uk lists them) or the free government MoneyHelper service.</p>
 </div></section>
@@ -470,6 +625,21 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 <section class="band" id="scenario" data-page="ideas"><div class="wrap">
 <h2>Scenario builder: what could your investment be worth?</h2>
 <p class="lede">Pick a mix of the funds above, how much you'll put in and for how long. The model uses each fund's real year-by-year returns to show a typical result, a bad one and a good one, and compares them with keeping the money in the best fixed-rate cash account.</p>
+<details class="howto" data-howto="scenario" open><summary>How to use the scenario builder<span>what to enter, how to read it, and an example</span></summary><div class="howto-b">
+<div><h4>Steps</h4><ol>
+<li><b>Amount now and each month:</b> the lump sum you'd invest today (for example 10000) and any regular top-up (for example 200, or 0 for none).</li>
+<li><b>How many years:</b> how long the money can stay invested, from 1 to 10.</li>
+<li><b>Charges:</b> the fund's yearly charge plus the platform fee. A tracker on a low-cost platform is often 0.2% to 0.5% in total.</li>
+<li><b>Base returns on:</b> the last 9 years (includes the 2022 fall), the last 5, or cautious long-run estimates if you'd rather not assume recent years repeat.</li>
+<li><b>Choose your mix</b> further down: tap a preset such as Balanced, or type your own % next to each fund. The total must come to 100%.</li>
+<li><b>Read the results:</b> "typical" is the middle outcome, the bad and good cases are roughly 1 in 10 either side, and the orange line is the best fixed-rate cash for comparison.</li>
+</ol></div>
+<div class="ex"><h4>Worked example</h4><p>Lee can invest £10,000 now and £200 a month for 5 years. Lee picks the Balanced mix, charges of 0.35% and the last 9 years of returns.</p>
+<p>Lee then compares three figures: the typical value, the bad case and what cash would have paid. If the bad case is lower than Lee could accept, Lee tries Cautious or a longer term.</p>
+<button class="btn" type="button" data-ex="scenario">Try this example</button>
+<p class="exmsg" aria-live="polite"></p>
+<p class="exnote">"What actually happened", further down, shows the same mix started in each year since 2017, so you can see real good and bad starting points.</p></div>
+</div></details>
 <p class="tipx"><b>Tip:</b> three years is a short time to invest. Over most 3-year periods shares did better than cash, but not all of them. Look at the bad case and ask whether you could live with it. If you couldn't, use more bonds and cash, or a longer term.</p>
 <div class="calc">
 <div class="form">
@@ -537,6 +707,26 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 <section class="band" id="landlord" data-page="landlord"><div class="wrap">
 <h2>Rental income tax calculator for landlords</h2>
 <p class="lede">Work out the Income Tax on your rental profit for 2025/26, 2026/27 or 2027/28, when landlords' rates go up by 2 points. It picks the cheaper of claiming your expenses or the tax-free allowance, applies mortgage interest relief, and shows what you keep. For England, Wales and Northern Ireland.</p>
+<details class="howto" data-howto="landlord" open><summary>How to use the landlord calculator<span>what to enter and where to find it, with an example</span></summary><div class="howto-b">
+<div><h4>What to enter</h4><ol>
+<li><b>Tax year and your share.</b> Pick the year you're working out. If you own half the property, enter 50.</li>
+<li><b>What you let.</b> Choose a whole property, or a room in the home you live in (Rent a Room).</li>
+<li><b>Income.</b> The full monthly rent and how many months it was let. Under "Other taxable income", add your salary, pensions (including State Pension) and self-employed profit for the year. Your P60 or pension statements show these.</li>
+<li><b>Costs.</b> Use yearly totals for the whole property, as the calculator applies your share. Your agent's statements and bank records show most of them. Repairs count as costs. Improvements, such as a new extension, don't.</li>
+<li><b>Mortgage interest.</b> Enter the interest only, from your lender's annual statement, not your full monthly payments.</li>
+</ol></div>
+<div class="ex"><h4>Worked example</h4><p>Morgan owns a flat outright in their own name. It's let all year at £1,500 a month. Morgan earns £38,000 from work.</p>
+<div class="scroll"><table><tbody>
+<tr><td>Rent for the year</td><td class="r">£18,000</td></tr>
+<tr><td>Costs: agent £1,800, repairs £900, insurance £350, other £400</td><td class="r">−£3,450</td></tr>
+<tr><td>Taxable profit</td><td class="r">£14,550</td></tr>
+<tr><td>Tax at 20% and 40%, less 20% relief on £6,000 mortgage interest</td><td class="r"><b>£2,166</b></td></tr>
+<tr><td>Kept after costs, interest and tax</td><td class="r"><b>£6,384</b></td></tr>
+</tbody></table></div>
+<p class="exnote">Figures for 2026/27. In 2027/28 the same flat would cost £171 more in tax, as landlords' rates rise by 2 points.</p>
+<button class="btn" type="button" data-ex="landlord">Try this example</button>
+<p class="exmsg" aria-live="polite"></p></div>
+</div></details>
 <p class="tipx"><b>Tip:</b> use figures for one tax year (6 April to 5 April). Enter only your share if you own jointly. Put mortgage interest only, not capital repayments. Repairs count as expenses; improvements such as an extension don't, though they can reduce Capital Gains Tax when you sell.</p>
 <div class="calc" id="ltForm">
 <div class="form">
@@ -633,6 +823,20 @@ footer ul{columns:2 260px;padding-left:18px;margin:10px 0 0}
 <section class="band" id="dates" data-page="dates"><div class="wrap">
 <h2>Dates that move rates</h2>
 <p class="lede">Fixed rates usually move ahead of these announcements, so a good fix can disappear before the news.</p>
+<details class="howto" data-howto="dates" open><summary>How to use these dates<span>what each one means for you, with an example</span></summary><div class="howto-b">
+<div><h4>What each date means</h4><ul>
+<li><b>Bank of England rate decisions</b> set Bank Rate. Easy-access rates usually follow within weeks. Fixed rates often move beforehand, as banks guess the result.</li>
+<li><b>Inflation figures</b> tell you how fast prices are rising. Your savings need to earn more than this, after tax, to keep their buying power.</li>
+<li><b>ISA deadline (5 April)</b>: any of this year's £20,000 allowance you haven't used is lost.</li>
+<li><b>Tax changes (6 April)</b>: new rates and allowances start at the beginning of each tax year.</li>
+</ul></div>
+<div class="ex"><h4>Worked example</h4><p>Dana plans to fix £25,000 for a year, and a rate decision is a week away.</p>
+<ul>
+<li>If markets already expect a rise, the best fixes may include it already, so waiting won't necessarily get Dana a better rate.</li>
+<li>Fixed rates often change in the days before a decision. If Dana has found a rate worth having, applying now locks it in. Waiting could end up paying more or less.</li>
+<li>Dana also notes 5 April. Moving £20,000 of the money into a cash ISA before then uses this year's allowance, and the interest on that part becomes tax-free.</li>
+</ul></div>
+</div></details>
 <dl class="dates" id="datesList">
 <dt>16 Dec 2026</dt><dd>November inflation figures (ONS)<small>October was 3.6%, driven by record diesel prices.</small></dd>
 <dt>17 Dec 2026</dt><dd>Bank of England rate decision<small>Markets priced roughly a 50% chance of another rise after November's vote.</small></dd>
@@ -825,10 +1029,10 @@ const renderEd=()=>{
  const sets=[['age','Starting age'],['retire','Retire at'],['end','Plan to age'],['infl','Inflation %'],['tax','Tax on pension draws %']];
  $('ped').innerHTML=`<h3>Starting point</h3><p class="tipx"><b>Tip:</b> start with your age today and the age you want to stop work. Plan to 95 or 100, since running out at 85 is the bigger risk. Long-run UK inflation is about 2% to 3%. For tax on pension withdrawals, 10% to 15% suits most basic-rate taxpayers, because the first 25% usually comes out tax-free. Use 25% to 30% if you'll pay higher-rate tax.</p><div class="sets">${sets.map(([k,l])=>`<label for="ps-${k}">${l}<input id="ps-${k}" type="number" data-p="${k}" value="${esc(S[k])}"></label>`).join('')}
  <label for="ps-order">Spend from<select id="ps-order" data-p="order"><option value="cash"${S.order==='cash'?' selected':''}>Cash, shares, ISA, then pension</option><option value="pen"${S.order==='pen'?' selected':''}>Pension first, keep ISAs</option></select></label></div>
- <h3>What you own</h3><p class="tipx"><b>Tip:</b> take values from your latest statements or app. Add one row per account, or group similar ones. Under "Add £/mth", put what you pay in each month until you retire, including employer pension contributions. Typical growth before inflation: cash 4% to 4.5%, bonds 4% to 5%, a mixed fund 5% to 6%, global shares 6% to 7%. Lower them if you want to be cautious. A final-salary pension doesn't go here: add it under income.</p><div class="scroll"><table><thead><tr><th>Holding</th><th>Type</th><th class="r">Value £</th><th class="r">Add £/mth</th><th class="r">Growth %</th><th></th></tr></thead><tbody>${S.hold.map((h,i)=>`<tr><td>${cell(`hold.${i}.n`,h.n,'t','t')}</td><td><select data-p="hold.${i}.t" aria-label="Type">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}"${h.t===k?' selected':''}>${l}</option>`).join('')}</select></td><td>${cell(`hold.${i}.v`,h.v,'n')}</td><td>${cell(`hold.${i}.c`,h.c,'n')}</td><td>${cell(`hold.${i}.g`,h.g,'a')}</td><td>${rmBtn('hold',i)}</td></tr>`).join('')}</tbody></table></div><button class="btn add" data-add="hold">Add holding</button>
- <h3>Income you'll receive</h3><p class="tipx"><b>Tip:</b> enter take-home amounts per month in today's money. Check your State Pension amount and age at gov.uk/check-state-pension (the full new State Pension is about £1,045 a month in 2026/27). For rent, use profit after mortgage, agent fees and repairs. For a final-salary pension, use the yearly figure from your statement divided by 12.</p><div class="scroll"><table><thead><tr><th>Source</th><th class="r">£/month</th><th class="r">From age</th><th class="r">To age</th><th></th></tr></thead><tbody>${S.inc.map((r,i)=>`<tr><td>${cell(`inc.${i}.n`,r.n,'t','t')}</td><td>${cell(`inc.${i}.m`,r.m,'n')}</td><td>${cell(`inc.${i}.from`,r.from,'a')}</td><td>${cell(`inc.${i}.to`,r.to,'a')}</td><td>${rmBtn('inc',i)}</td></tr>`).join('')}</tbody></table></div><button class="btn add" data-add="inc">Add income</button>
- <h3>Money coming in once</h3><p class="tipx"><b>Tip:</b> add things like a property sale, downsizing, an inheritance you're sure of, or a work bonus. Use the figure after selling costs, capital gains tax and paying off any mortgage, not the sale price. Leave out money you're only hoping for.</p><div class="scroll"><table><thead><tr><th>Item</th><th class="r">Amount £</th><th class="r">At age</th><th></th></tr></thead><tbody>${S.lump.map((r,i)=>`<tr><td>${cell(`lump.${i}.n`,r.n,'t','t')}</td><td>${cell(`lump.${i}.v`,r.v,'n')}</td><td>${cell(`lump.${i}.age`,r.age,'a')}</td><td>${rmBtn('lump',i)}</td></tr>`).join('')}</tbody></table></div><button class="btn add" data-add="lump">Add sale or windfall</button>
- <h3>Your goals</h3><p class="tipx"><b>Tip:</b> for income, put the full take-home amount you want to live on each month. The income you entered above is taken off it automatically. Many people need about two-thirds of their working take-home pay. For one-off goals (a car, a wedding, helping children), set the from and to age to the same year. Add a buffer of 10% or so for repairs and surprises.</p><div class="scroll"><table><thead><tr><th>Goal</th><th>Kind</th><th class="r">£</th><th class="r">From age</th><th class="r">To age</th><th></th></tr></thead><tbody>${S.goals.map((g,i)=>`<tr><td>${cell(`goals.${i}.n`,g.n,'t','t')}</td><td><select data-p="goals.${i}.k" aria-label="Kind"><option value="lump"${g.k==='lump'?' selected':''}>One-off</option><option value="inc"${g.k==='inc'?' selected':''}>Per month</option></select></td><td>${cell(`goals.${i}.v`,g.v,'n')}</td><td>${cell(`goals.${i}.from`,g.from,'a')}</td><td>${cell(`goals.${i}.to`,g.to,'a')}</td><td>${rmBtn('goals',i)}</td></tr>`).join('')}</tbody></table></div><button class="btn add" data-add="goals">Add goal</button>`;
+ <h3>What you own</h3><p class="tipx"><b>Tip:</b> take values from your latest statements or app. Add one row per account, or group similar ones. Under "Add £/mth", put what you pay in each month until you retire, including employer pension contributions. Typical growth before inflation: cash 4% to 4.5%, bonds 4% to 5%, a mixed fund 5% to 6%, global shares 6% to 7%. Lower them if you want to be cautious. A final-salary pension doesn't go here: add it under income.</p><div class="scroll"><table><thead><tr><th>Holding</th><th>Type</th><th class="r">Value £</th><th class="r">Add £/mth</th><th class="r">Growth %</th><th></th></tr></thead><tbody>${S.hold.map((h,i)=>`<tr><td>${cell(`hold.${i}.n`,h.n,'t','t')}</td><td><select data-p="hold.${i}.t" aria-label="Type">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}"${h.t===k?' selected':''}>${l}</option>`).join('')}</select></td><td>${cell(`hold.${i}.v`,h.v,'n')}</td><td>${cell(`hold.${i}.c`,h.c,'n')}</td><td>${cell(`hold.${i}.g`,h.g,'a')}</td><td>${rmBtn('hold',i)}</td></tr>`).join('')}${S.hold.length?'':'<tr class="egrow"><td colspan="6">Example: Workplace pension · Pension · £180,000 · £600 a month · 5.5%. Press “Add holding” to add your first pot.</td></tr>'}</tbody></table></div><button class="btn add" data-add="hold">Add holding</button>
+ <h3>Income you'll receive</h3><p class="tipx"><b>Tip:</b> enter take-home amounts per month in today's money. Check your State Pension amount and age at gov.uk/check-state-pension (the full new State Pension is about £1,045 a month in 2026/27). For rent, use profit after mortgage, agent fees and repairs. For a final-salary pension, use the yearly figure from your statement divided by 12.</p><div class="scroll"><table><thead><tr><th>Source</th><th class="r">£/month</th><th class="r">From age</th><th class="r">To age</th><th></th></tr></thead><tbody>${S.inc.map((r,i)=>`<tr><td>${cell(`inc.${i}.n`,r.n,'t','t')}</td><td>${cell(`inc.${i}.m`,r.m,'n')}</td><td>${cell(`inc.${i}.from`,r.from,'a')}</td><td>${cell(`inc.${i}.to`,r.to,'a')}</td><td>${rmBtn('inc',i)}</td></tr>`).join('')}${S.inc.length?'':'<tr class="egrow"><td colspan="5">Example: State Pension · £1,045 a month · from 67 to 95. Press “Add income” to add one.</td></tr>'}</tbody></table></div><button class="btn add" data-add="inc">Add income</button>
+ <h3>Money coming in once</h3><p class="tipx"><b>Tip:</b> add things like a property sale, downsizing, an inheritance you're sure of, or a work bonus. Use the figure after selling costs, capital gains tax and paying off any mortgage, not the sale price. Leave out money you're only hoping for.</p><div class="scroll"><table><thead><tr><th>Item</th><th class="r">Amount £</th><th class="r">At age</th><th></th></tr></thead><tbody>${S.lump.map((r,i)=>`<tr><td>${cell(`lump.${i}.n`,r.n,'t','t')}</td><td>${cell(`lump.${i}.v`,r.v,'n')}</td><td>${cell(`lump.${i}.age`,r.age,'a')}</td><td>${rmBtn('lump',i)}</td></tr>`).join('')}${S.lump.length?'':'<tr class="egrow"><td colspan="4">Example: Downsizing · £80,000 · at 70. Leave empty if you don’t expect any.</td></tr>'}</tbody></table></div><button class="btn add" data-add="lump">Add sale or windfall</button>
+ <h3>Your goals</h3><p class="tipx"><b>Tip:</b> for income, put the full take-home amount you want to live on each month. The income you entered above is taken off it automatically. Many people need about two-thirds of their working take-home pay. For one-off goals (a car, a wedding, helping children), set the from and to age to the same year. Add a buffer of 10% or so for repairs and surprises.</p><div class="scroll"><table><thead><tr><th>Goal</th><th>Kind</th><th class="r">£</th><th class="r">From age</th><th class="r">To age</th><th></th></tr></thead><tbody>${S.goals.map((g,i)=>`<tr><td>${cell(`goals.${i}.n`,g.n,'t','t')}</td><td><select data-p="goals.${i}.k" aria-label="Kind"><option value="lump"${g.k==='lump'?' selected':''}>One-off</option><option value="inc"${g.k==='inc'?' selected':''}>Per month</option></select></td><td>${cell(`goals.${i}.v`,g.v,'n')}</td><td>${cell(`goals.${i}.from`,g.from,'a')}</td><td>${cell(`goals.${i}.to`,g.to,'a')}</td><td>${rmBtn('goals',i)}</td></tr>`).join('')}${S.goals.length?'':'<tr class="egrow"><td colspan="6">Example: Living costs · Per month · £2,400 · from 62 to 95, or New car · One-off · £20,000 · 62 to 62.</td></tr>'}</tbody></table></div><button class="btn add" data-add="goals">Add goal</button>`;
 };
 
 const svg=$('pchart');let R=null,REP=null;
@@ -897,6 +1101,15 @@ $('ped').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  save();renderEd();results()});
 $('pstep').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.step=+b.dataset.step;save();results()}});
 $('pclear').addEventListener('click',()=>{S=clone(BLANK);save();renderEd();results()});
+const EXPLAN={age:55,retire:62,end:95,infl:3,tax:15,order:'cash',step:5,
+ hold:[{n:'Workplace pension',t:'pen',v:180000,c:600,g:5.5},{n:'Stocks and shares ISA',t:'isa',v:45000,c:300,g:6},{n:'Easy access savings',t:'cash',v:20000,c:0,g:4}],
+ inc:[{n:'State Pension',m:1045,from:67,to:95}],
+ lump:[{n:'Downsizing',v:80000,age:70}],
+ goals:[{n:'Living costs',k:'inc',v:2400,from:62,to:95},{n:'New car',k:'lump',v:20000,from:62,to:62}]};
+let prevPlan=null;
+window.addEventListener('plan-example',e=>{const d=e.detail||{};
+ if(d.undo){if(!prevPlan)return;S=prevPlan;prevPlan=null}else{if(!prevPlan)prevPlan=clone(S);S=clone(EXPLAN)}
+ save();renderEd();results()});
 window.addEventListener('plan-add-income',e=>{const d=e.detail||{};S.inc.push({n:String(d.n||'Income'),m:+d.m||0,from:+S.retire||+S.age,to:+S.end});save();renderEd();results()});
 renderEd();results();
 
@@ -1247,6 +1460,32 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  if(location.hash==='#'+h)show();else location.hash=h});
 window.addEventListener('hashchange',show);
 show();
+}
+</script>
+<script>
+// ---- How-to guides: remember open/closed, and "Try this example" buttons ----
+{
+const $=id=>document.getElementById(id);
+const setv=(id,v)=>{const e=$(id);if(!e)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
+const press=sel=>{const b=document.querySelector(sel);if(b)b.click()};
+document.querySelectorAll('details.howto').forEach(d=>{const k='ci-howto-'+d.dataset.howto;
+ try{if(localStorage.getItem(k)==='closed')d.open=false}catch(e){}
+ d.addEventListener('toggle',()=>{try{localStorage.setItem(k,d.open?'open':'closed')}catch(e){}})});
+const EX={
+ calc:()=>{[['amt',20000],['aer',5.32],['mon',12],['band','h'],['wrap','tax'],['other',0]].forEach(([k,v])=>setv(k,v));return['Example loaded: you should see £838 in the results panel. Now change the figures to your own.','net']},
+ gilt:()=>{setv('band','h');setv('ytm',4.16);setv('cpn',0.125);return['Example loaded, with the tax band above set to higher rate: you should see 4.11%.','gnet']},
+ scenario:()=>{setv('scAmt',10000);setv('scMon',200);setv('scYrs',5);setv('scFee',0.35);press('#scBasis button[data-v="p9"]');press('#scPresets button[data-p="Balanced"]');return['Example loaded. Scroll down to see the Balanced mix, the chart and what actually happened.','scMid']},
+ landlord:()=>{press('#ltType button[data-v="btl"]');setv('ltYear','2026');
+  [['ltShare',100],['ltRent',1500],['ltMonths',12],['ltOther',38000],['ltAgent',1800],['ltRepairs',900],['ltIns',350],['ltService',0],['ltBills',0],['ltOtherExp',400],['ltInterest',6000],['ltCarry',0]].forEach(([k,v])=>setv(k,v));
+  return['Example loaded: you should see £2,166 of tax. Replace the figures with yours.','ltTax']},
+ plan:()=>{window.dispatchEvent(new CustomEvent('plan-example'));return['Example plan loaded. Scroll up to see the results, and down to see the figures.',null,true]}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-ex],button[data-exundo]');if(!b)return;
+ const msg=b.closest('.ex')?.querySelector('.exmsg');
+ if(b.dataset.exundo){window.dispatchEvent(new CustomEvent('plan-example',{detail:{undo:true}}));if(msg)msg.textContent='Your own figures are back.';return}
+ const f=EX[b.dataset.ex];if(!f)return;const [t,flash,undo]=f();
+ if(msg){msg.textContent=t;if(undo){const u=document.createElement('button');u.type='button';u.className='btn';u.dataset.exundo='1';u.textContent='Put my figures back';msg.append(' ',u)}}
+ const el=flash&&$(flash);if(el&&el.animate)el.animate([{opacity:.25},{opacity:1}],{duration:600})});
 }
 </script>
 </body>
