@@ -1,6 +1,10 @@
 # MoneyIQ (Cash and Ideas)
 
-A single-page UK personal finance site: best savings rates, an after-tax interest and gilt calculator, a retirement plan modeller (CSV import, PDF report), a cash-by-timeline guide, investment ideas and key dates.
+A single-page UK personal finance site organised by time horizon:
+
+- **Short-term (cash):** best savings rates, after-tax interest and gilt calculator, cash-by-timeline guide
+- **Medium-term (3+ years):** investment ideas with risk levels
+- **Long-term (financial modelling):** retirement plan modeller (CSV import, PDF report) and a rental income tax calculator for landlords (2025/26 to 2027/28)
 
 - `site/index.html`: the whole site (HTML, CSS and JavaScript in one file)
 - `site/data.json`: all rates, dates and sources the page shows. Update this file to refresh the site; the page also has the same figures built in as a fallback.
@@ -29,3 +33,7 @@ Optional: add a custom domain with `az staticwebapp hostname set -n swa-cash-and
 Edit `site/data.json` (keep the same keys), commit and push. The workflow checks the JSON is valid before deploying. The page shows a warning banner when `updated` is more than 14 days old.
 
 Not financial advice.
+
+## Privacy
+
+The site contains no personal data. Example figures in the planner, calculators and CSV template are made up. Anything a visitor enters is stored only in their own browser (localStorage) and is never sent to a server.

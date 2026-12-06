@@ -10,10 +10,10 @@
 /* VOICE work: a money tool, newspaper graphics-desk standard
    IDEA a station departure board for your cash: where each pound can go, at what rate, until when
    PICTURE the rate ladder: every option as a bar against Bank Rate and inflation lines
-   COLOUR deep green ground up top, white below, lime-white highlights, coral for what loses to inflation
+   COLOUR deep blue ground up top, white below, pale sky highlights, coral for what loses to inflation
    TYPE Inter Tight 700 + Inter
    LAYOUT finding across the top, wide ladder chart, figure row at the foot; stacks on phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1714);--ink:light-dark(#10201c,#e7f1ec);--mute:light-dark(#4f625c,#9fb4ad);--line:light-dark(#d9e4e0,#24372f);--panel:light-dark(#f2f7f4,#13221d);--g:#00463c;--g2:light-dark(#00634f,#3fbf97);--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00634f,#bfe98a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f1a2e,#e7eefb);--mute:light-dark(#4d5b73,#9fb0cc);--line:light-dark(#d8e1ef,#22314d);--panel:light-dark(#f1f5fc,#111b2e);--g:#0a2f6b;--g2:light-dark(#1d5fc4,#6fb3ff);--lime:#cfe6ff;--coral:#ff6f59;--acc:light-dark(#1d5fc4,#9ccfff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -38,43 +38,55 @@ nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max
 nav .logo{font:700 19px "Inter Tight";color:#fff;margin-right:auto}
 nav a[aria-current=page]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 nav{position:sticky;top:0;z-index:5}
-nav a{color:#e6f5c8;text-decoration:none;font-size:15px;padding:8px 0}
+nav a{color:#cfe6ff;text-decoration:none;font-size:15px;padding:8px 0}
 nav a:hover{text-decoration:underline}
 .hero h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
-.hero .lede{color:#cfe3da}
+.hero .lede{color:#cfe0f5}
 .fig{position:relative;min-height:400px;margin-top:8px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:14px Inter,sans-serif}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:1px solid #ffffff33;margin-top:22px}
 .figs div{padding:14px 16px 4px 0}
 .figs strong{display:block;font:700 clamp(26px,3vw,36px) "Inter Tight";color:var(--lime)}
-.figs span{color:#cfe3da;font-size:14px}
-.asof{font-size:13px;color:#a9c8bc;margin-top:14px}
+.figs span{color:#cfe0f5;font-size:14px}
+.asof{font-size:13px;color:#a8c2e6;margin-top:14px}
 </style>
 <div id="stale" class="stale" role="status" hidden></div>
-<nav id="nav"><a class="logo" href="#home">Cash and Ideas</a><a href="#home">Home</a><a href="#rates">Best rates</a><a href="#calc">Calculator</a><a href="#plan">My plan</a><a href="#timeline">Match your timeline</a><a href="#ideas">Investment ideas</a><a href="#dates">Key dates</a></nav>
+<nav id="nav"><a class="logo" href="#home">Cash and Ideas</a><a href="#home">Home</a><span class="grp">Short-term</span><a href="#rates">Best rates</a><a href="#calc">Calculator</a><a href="#timeline">Timeline</a><span class="grp">Medium-term</span><a href="#ideas">Investing</a><span class="grp">Long-term</span><a href="#plan">My plan</a><a href="#landlord">Landlord tax</a><a href="#dates">Key dates</a></nav>
+<div id="crumb" class="crumb" hidden></div>
 <style>
+nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;padding-left:12px;border-left:1px solid #ffffff33}
+.crumb{background:var(--panel);font-size:14px;padding:8px max(5vw,16px);color:var(--mute);border-bottom:1px solid var(--line)}
+.crumb a{color:var(--g2);font-weight:600;text-decoration:none}
 #home .hband{background:var(--g);color:#fff}
-#home h1{font-size:clamp(34px,5vw,56px);max-width:18ch}
-#home .hband .lede{color:#cfe3da;font-size:17px}
-.today{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px;color:#cfe3da;margin:0 0 6px}
+#home h1{font-size:clamp(34px,5vw,56px);max-width:20ch}
+#home .hband .lede{color:#cfe0f5;font-size:17px;max-width:72ch}
+.today{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px;color:#cfe0f5;margin:0}
 .today b{color:var(--lime);font:700 20px "Inter Tight";margin-right:6px}
-.route{list-style:none;margin:30px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
-.route::before{content:"";position:absolute;left:8.33%;right:8.33%;top:21px;height:8px;border-radius:4px;background:var(--lime)}
-.route li{position:relative;text-align:center;padding:0 6px}
-.route a{color:#fff;text-decoration:none;display:grid;justify-items:center;gap:8px;padding-bottom:6px}
-.route .stop{width:50px;height:50px;border-radius:50%;background:var(--g);border:7px solid var(--lime);display:grid;place-items:center;font:700 16px "Inter Tight";color:#fff;transition:transform .2s}
-.route a:hover .stop,.route a:focus-visible .stop{transform:scale(1.12);background:var(--coral);border-color:#fff}
-.route a:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:8px}
-.route strong{font:700 17px "Inter Tight"}
-.route span{font-size:14px;color:#cfe3da;max-width:16ch}
-@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:14px}.route::before{left:21px;right:auto;top:20px;bottom:20px;width:8px;height:auto}.route li{text-align:left;padding:0}.route a{grid-template-columns:50px minmax(0,1fr);justify-items:start;align-items:center;column-gap:16px;row-gap:0}.route .stop{grid-row:span 2}.route span{max-width:none}}
-.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
-@media(max-width:760px){.start{grid-template-columns:minmax(0,1fr)}}
-.start div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
-.start em{font-style:normal;font:700 36px "Inter Tight";color:var(--g2);display:block;line-height:1}
-.start p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.start a{color:var(--g2);font-weight:600}
+.horizon{margin-top:30px}
+.axis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:12px;border-radius:6px;overflow:hidden}
+.axis i:nth-child(1){background:#bfe0ff}.axis i:nth-child(2){background:#5aa2f5}.axis i:nth-child(3){background:#1f5fd1}
+.ticks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;color:#cfe0f5;margin:6px 0 14px}
+.ticks span:nth-child(2){text-align:center}.ticks span:nth-child(3){text-align:right}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.opts{grid-template-columns:minmax(0,1fr)}.axis,.ticks{display:none}}
+.opt{background:#ffffff;color:#0f1a2e;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;border-top:10px solid var(--c)}
+:root[data-theme=dark] .opt{background:#14223b;color:#e7eefb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .opt{background:#14223b;color:#e7eefb}}
+.opt .when{font-size:14px;font-weight:600;color:var(--c2)}
+.opt h2{font-size:clamp(24px,2.6vw,30px)}
+.opt p{margin:0;font-size:15px;color:var(--mute)}
+.opt ul{list-style:none;margin:4px 0 0;padding:0;flex:1}
+.opt li a{display:block;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.opt li a b{display:block;font-size:16px}
+.opt li a span{font-size:14px;color:var(--mute)}
+.opt li a:hover b{color:var(--c2)}
+.opt .go{align-self:flex-start;background:var(--c2);color:#fff;font:600 15px Inter;text-decoration:none;padding:12px 18px;border-radius:10px;min-height:44px}
+.opt a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.which{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+@media(max-width:760px){.which{grid-template-columns:minmax(0,1fr)}}
+.which div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+.which p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .idx{columns:3 250px;column-gap:40px;margin-top:8px}
 .idx section{break-inside:avoid;margin:0 0 26px}
 .idx h3{font-size:19px;padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:6px}
@@ -87,26 +99,57 @@ nav a:hover{text-decoration:underline}
 </style>
 <div id="home" data-page="home">
 <section class="band hband"><div class="wrap">
-<h1>Your cash, your investments, your retirement plan</h1>
-<p class="lede">A free UK guide that finds the best savings rates, shows what you keep after tax, and tests whether your savings, ISAs and pensions will pay for your goals. Rates last checked <span data-d="updated" data-f="date">4 December 2026</span>.</p>
+<h1>Plan your money for now, the next few years and the rest of your life</h1>
+<p class="lede">Cash and Ideas is a free UK money guide. It finds the best places to keep cash, shows what you'd keep after tax, suggests ways to invest money you won't need for a while, and lets you model your long-term finances, including retirement and tax on rental income. Rates are checked twice a week, and anything you type stays in your own browser.</p>
 <p class="today"><span><b><span data-d="bank_rate" data-f="p2">4.00%</span></b>Bank Rate</span><span><b><span data-d="cpi" data-f="p1">3.6%</span></b>inflation</span><span><b><span data-d="best_1yr" data-f="p2">5.32%</span></b>best 1-year bond</span><span><b><span data-d="premium_bonds" data-f="p2">4.35%</span></b>Premium Bonds</span></p>
-<ol class="route" aria-label="Pages on this site">
-<li><a href="#rates"><i class="stop">1</i><strong>Best rates</strong><span>Top accounts for your cash right now</span></a></li>
-<li><a href="#calc"><i class="stop">2</i><strong>Calculator</strong><span>Interest after tax, and gilts</span></a></li>
-<li><a href="#plan"><i class="stop">3</i><strong>My plan</strong><span>Will your money last? Import, PDF</span></a></li>
-<li><a href="#timeline"><i class="stop">4</i><strong>Your timeline</strong><span>Match cash to when you need it</span></a></li>
-<li><a href="#ideas"><i class="stop">5</i><strong>Ideas</strong><span>Investments worth researching</span></a></li>
-<li><a href="#dates"><i class="stop">6</i><strong>Key dates</strong><span>What will move rates next</span></a></li>
-</ol>
+<div class="horizon">
+<div class="axis" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="ticks" aria-hidden="true"><span>Now</span><span>3 years</span><span>10 years and beyond</span></div>
+<div class="opts">
+<article class="opt" style="--c:#bfe0ff;--c2:#1d5fc4">
+<div class="when">Short-term: money you'll need within 3 years</div>
+<h2>Cash and savings</h2>
+<p>Keep it safe and earning the most interest you can, with no risk to the amount you put in.</p>
+<ul>
+<li><a href="#rates"><b>Best rates now</b><span>Easy access, fixed bonds, cash ISAs, NS&amp;I</span></a></li>
+<li><a href="#calc"><b>What you'd keep after tax</b><span>Interest calculator and low-coupon gilts</span></a></li>
+<li><a href="#timeline"><b>Match cash to your timeline</b><span>Which account for which date</span></a></li>
+</ul>
+<a class="go" href="#rates">See the best rates</a>
+</article>
+<article class="opt" style="--c:#5aa2f5;--c2:#1f5fd1">
+<div class="when">Medium-term: money you can leave for 3 years or more</div>
+<h2>Investing</h2>
+<p>Aim to beat inflation by investing, accepting that values go up and down along the way.</p>
+<ul>
+<li><a href="#ideas"><b>Investment ideas</b><span>Nine options with how much each can swing</span></a></li>
+<li><a href="#ideas" data-sub="scenario"><b>Scenario builder</b><span>Model a mix of real funds over 3 years or more</span></a></li>
+<li><a href="#timeline" data-sub="timeline"><b>Ladder money over 1 to 5 years</b><span>Gilts and fixed ISAs that mature in turn</span></a></li>
+</ul>
+<a class="go" href="#ideas">Explore investing</a>
+</article>
+<article class="opt" style="--c:#1f5fd1;--c2:#0a2f6b">
+<div class="when">Long-term: financial modelling</div>
+<h2>Plan and model</h2>
+<p>Test whether your savings, pensions and property income will pay for your goals, year by year.</p>
+<ul>
+<li><a href="#plan"><b>My plan</b><span>Will my money last? Chart, goals, health check</span></a></li>
+<li><a href="#landlord"><b>Rental income tax calculator</b><span>Tax on your rent, mortgage interest relief, 2027 changes</span></a></li>
+<li><a href="#plan" data-sub="import"><b>Import a spreadsheet or get a PDF</b><span>CSV template and downloadable report</span></a></li>
+</ul>
+<a class="go" href="#plan">Start modelling</a>
+</article>
+</div>
+</div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Start here</h2>
-<p class="lede">Three steps that take about 15 minutes. Have your latest savings, ISA and pension statements to hand.</p>
-<div class="start">
-<div><em>1</em><h3>Check your cash is earning</h3><p>Compare what you're paid with the <a href="#rates">best rates</a>. If your easy-access account pays below about 4.5%, you're probably leaving money on the table.</p></div>
-<div><em>2</em><h3>See what you'd keep</h3><p>Put your balance into the <a href="#calc">calculator</a> to see interest after tax, and whether a cash ISA or a low-coupon gilt beats a normal account.</p></div>
-<div><em>3</em><h3>Test your plan</h3><p>Enter what you own and your goals in <a href="#plan">My plan</a>, or import a spreadsheet, then download a PDF report to keep.</p></div>
+<h2>Which option is right for you?</h2>
+<p class="lede">Sort your money by when you'll need it. Most people use all three.</p>
+<div class="which">
+<div><h3>Needed within 3 years</h3><p>House deposit, car, emergency fund, a tax bill. Keep it in cash so a market fall can't cost you. Start with <a href="#rates">short-term cash</a>.</p></div>
+<div><h3>Can wait 3 years or more</h3><p>Money with no fixed date. Investing has usually beaten cash over periods this long, though not every time. See <a href="#ideas">medium-term investing</a>.</p></div>
+<div><h3>Retirement and the big picture</h3><p>Pensions, ISAs, property and income over decades. Model it in <a href="#plan">My plan</a>, and work out tax on rent with the <a href="#landlord">landlord calculator</a>.</p></div>
 </div>
 </div></section>
 
@@ -114,7 +157,7 @@ nav a:hover{text-decoration:underline}
 <h2>Site index</h2>
 <p class="lede">Every page and tool on the site.</p>
 <div class="idx">
-<section><h3><a href="#rates">Best rates</a></h3><ul>
+<section><h3><a href="#rates">Short-term: best rates</a></h3><ul>
 <li><a href="#rates" data-sub="ladderBox">Rate ladder chart<span>vs Bank Rate and inflation</span></a></li>
 <li><a href="#rates" data-sub="rateTable" data-tab="Easy access">Easy access accounts<span>up to <span data-d="best_easy" data-f="p2">5.25%</span></span></a></li>
 <li><a href="#rates" data-sub="rateTable" data-tab="Fixed bonds">Fixed-rate bonds<span>up to <span data-d="best_1yr" data-f="p2">5.32%</span></span></a></li>
@@ -122,11 +165,17 @@ nav a:hover{text-decoration:underline}
 <li><a href="#rates" data-sub="rateTable" data-tab="NS&amp;I">NS&amp;I and Premium Bonds<span>Treasury-backed</span></a></li>
 <li><a href="#rates" data-sub="rateTable" data-tab="Regular savers">Regular savers<span>up to <span data-d="regsaver" data-f="p0">8%</span></span></a></li>
 </ul></section>
-<section><h3><a href="#calc">Calculator</a></h3><ul>
+<section><h3><a href="#calc">Short-term: calculator</a></h3><ul>
 <li><a href="#calc" data-sub="calc">Interest after tax<span>with ISA comparison</span></a></li>
 <li><a href="#calc" data-sub="gilt">Low-coupon gilt yield<span>after tax</span></a></li>
+<li><a href="#timeline">Match your timeline<span>now to 5+ years</span></a></li>
 </ul></section>
-<section><h3><a href="#plan">My plan</a></h3><ul>
+<section><h3><a href="#ideas">Medium-term: investing</a></h3><ul>
+<li><a href="#ideas" data-sub="cards">Nine ideas with risk levels<span>gilts to gold</span></a></li>
+<li><a href="#ideas" data-sub="scenario">Scenario builder<span>bad, typical and good cases</span></a></li>
+<li><a href="#ideas" data-sub="scFunds">Fund returns and links<span>9 funds, 3 and 5 years</span></a></li>
+</ul></section>
+<section><h3><a href="#plan">Long-term: My plan</a></h3><ul>
 <li><a href="#plan" data-sub="pfind">Results and chart<span>does your money last?</span></a></li>
 <li><a href="#plan" data-sub="import">Import a CSV<span>and download the template</span></a></li>
 <li><a href="#plan" data-sub="pdfBtn">PDF report<span>download your results</span></a></li>
@@ -134,14 +183,12 @@ nav a:hover{text-decoration:underline}
 <li><a href="#plan" data-sub="pchecks">Health check<span>what to look at</span></a></li>
 <li><a href="#plan" data-sub="pmile">Where you'll be by age<span>1 to 10 year steps</span></a></li>
 </ul></section>
-<section><h3><a href="#timeline">Match your timeline</a></h3><ul>
-<li><a href="#timeline">Cash by time horizon<span>now to 5+ years</span></a></li>
-</ul></section>
-<section><h3><a href="#ideas">Investment ideas</a></h3><ul>
-<li><a href="#ideas" data-sub="cards">Nine ideas with risk levels<span>gilts to gold</span></a></li>
+<section><h3><a href="#landlord">Long-term: landlord tax</a></h3><ul>
+<li><a href="#landlord" data-sub="ltForm">Rental income tax calculator<span>2025/26 to 2027/28</span></a></li>
+<li><a href="#landlord" data-sub="ltGuide">How rental income is taxed<span>allowances, Section 24, MTD</span></a></li>
 </ul></section>
 <section><h3><a href="#dates">Key dates</a></h3><ul>
-<li><a href="#dates">Rate decisions, inflation, ISA deadline<span>Dec 2026 to Apr 2027</span></a></li>
+<li><a href="#dates">Rate decisions, inflation, ISA deadline<span>coming up</span></a></li>
 </ul></section>
 </div>
 </div></section>
@@ -171,6 +218,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
 td{border-bottom:1px solid var(--line);padding:11px 10px 11px 0;vertical-align:top}
 td.r,th.r{text-align:right}
+a.apply{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;background:var(--g);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}a.apply:hover{background:var(--g2)}a.apply:focus-visible{outline:3px solid var(--coral);outline-offset:2px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 td.rate{font:700 19px "Inter Tight";color:var(--acc);white-space:nowrap}
 td small{display:block;color:var(--mute);font-size:13px}
 .note{font-size:14px;color:var(--mute);margin-top:12px;max-width:80ch}
@@ -181,7 +229,7 @@ td small{display:block;color:var(--mute);font-size:13px}
 <p class="lede">The top accounts in each category. All are covered by the FSCS up to £85,000 per person per banking licence, except NS&amp;I, which is backed 100% by the Treasury.</p>
 <p class="tipx"><b>Tip:</b> check the "Catch" column before you apply. Many top easy-access rates include a bonus that drops off after a few months. Several banks share one licence, so keep no more than £85,000 per banking group. Platforms such as Raisin let you open several fixed bonds with one login.</p>
 <div class="tabs" role="tablist" id="tabs"></div>
-<div class="scroll"><table class="stack" id="rateTable"><thead><tr><th>Provider</th><th>Account</th><th class="r">AER</th><th>Catch</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table class="stack" id="rateTable"><thead><tr><th>Provider</th><th>Account</th><th class="r">AER</th><th>Catch</th><th>Apply</th></tr></thead><tbody></tbody></table></div>
 <p class="note" id="tabNote"></p>
 </div></section>
 
@@ -196,9 +244,9 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 .res{background:var(--g);color:#fff;border-radius:14px;padding:clamp(18px,3vw,30px)}
 .res .big{font:700 clamp(40px,6vw,64px) "Inter Tight";color:var(--lime);line-height:1}
 .res dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:20px 0 0;font-size:15px}
-.res dt{color:#fff}.res dt small{display:block;color:#a9c8bc;font-size:13px;line-height:1.45;margin-top:2px;max-width:46ch}.res dl{gap:14px 16px!important}.res .good{color:var(--lime)}.res p.verdict{color:#fff;font-size:16px;margin:12px 0 0;max-width:52ch}.res dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res dt{color:#fff}.res dt small{display:block;color:#a8c2e6;font-size:13px;line-height:1.45;margin-top:2px;max-width:46ch}.res dl{gap:14px 16px!important}.res .good{color:var(--lime)}.res p.verdict{color:#fff;font-size:16px;margin:12px 0 0;max-width:52ch}.res dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .res .warn{color:#ffb2a6}
-.res p{color:#cfe3da;font-size:14px;margin:14px 0 0}
+.res p{color:#cfe0f5;font-size:14px;margin:14px 0 0}
 .presets{display:flex;flex-wrap:wrap;gap:8px}
 .presets button{font:500 14px Inter;min-height:44px;padding:0 12px;border-radius:8px;border:1px dashed var(--g2);background:transparent;color:var(--ink);cursor:pointer}
 .gilt{margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
@@ -291,7 +339,7 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 <div class="kpis" id="pk"></div>
 <div class="fig"><svg id="pchart" role="img" aria-label="Projected value of each pot by age"></svg></div>
 <div class="legend" id="plegend"></div>
-<p class="sample">The figures shown are a made-up example to show how it works. Replace them with your own; your edits stay in your browser and are never sent anywhere. <button class="btn" id="pclear">Clear all figures</button><button class="btn" id="preset">Load example</button><button class="btn" id="pdfBtn">Download PDF report</button></p>
+<p class="sample">Start by adding what you own, your income and your goals below, or import a spreadsheet. What you enter stays in your browser and is never sent anywhere. <button class="btn" id="pclear">Clear all figures</button><button class="btn" id="pdfBtn">Download PDF report</button></p>
 <p id="pdfNote" class="sample" aria-live="polite" style="margin-top:4px"></p>
 
 <style>
@@ -315,7 +363,7 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 <p>Download the template, fill it in with Excel or Google Sheets, save as CSV, then drop it here. Any section in your file replaces that section of the plan; sections you leave out stay as they are.</p>
 <p class="tipx"><b>Tip:</b> keep the header row and the first column exactly as in the template. Type numbers without words; £ signs and commas are fine. In Excel, use File, Save As, "CSV UTF-8".</p>
 <div class="btns">
-<button class="btn" id="dlTpl">Download blank template</button>
+<button class="btn" id="dlTpl">Download template</button>
 <button class="btn" id="dlMine">Export my current figures</button>
 </div>
 <p id="dlNote" style="margin-top:10px"></p>
@@ -370,26 +418,207 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 
 <style>
 #ideas{background:var(--g);color:#fff}
-#ideas .lede{color:#cfe3da}
+#ideas .lede{color:#cfe0f5}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff26;border:1px solid #ffffff26}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--g);padding:22px}
 .card h3{color:var(--lime);margin-bottom:8px}
-.card p{margin:0 0 12px;font-size:15px;color:#e1eee8}
-.risk{display:flex;gap:4px;align-items:center;font-size:13px;color:#cfe3da}
+.card p{margin:0 0 12px;font-size:15px;color:#e3ecf8}
+.risk{display:flex;gap:4px;align-items:center;font-size:13px;color:#cfe0f5}
 .risk i{width:18px;height:8px;border-radius:2px;background:#ffffff2e}
 .risk i.on{background:var(--lime)}
 .risk i.hot{background:var(--coral)}
-.card .how{font-size:14px;color:#a9c8bc;margin:12px 0 0}
-.disc{margin-top:22px;font-size:14px;color:#cfe3da;max-width:90ch}
+.card .links{font-size:14px;margin:10px 0 0;color:#cfe0f5}.card .links a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.card .how{font-size:14px;color:#a8c2e6;margin:12px 0 0}
+.disc{margin-top:22px;font-size:14px;color:#cfe0f5;max-width:90ch}
 </style>
 <section class="band" id="ideas" data-page="ideas"><div class="wrap">
-<h2>Investment ideas worth a look</h2>
+<h2>Medium-term investing: ideas for money you can leave for 3 years or more</h2>
 <p class="lede"><span data-d="ideas_lede" data-f="raw">General ideas for December 2026, with the Bank expecting inflation to reach about 5% by mid-2027 and rates now rising.</span> These are starting points to research, not recommendations. The bars show how much the value can swing.</p>
-<p class="tipx" style="background:#ffffff14;color:#e1eee8"><b>Tip:</b> decide first how long the money can stay invested, then pick ideas whose swing you could live through. Fill your ISA and pension allowances before investing outside them, and compare platform fees: on £100,000 the gap between 0.15% and 0.45% a year is £300.</p>
+<p class="tipx" style="background:#ffffff14;color:#e3ecf8"><b>Tip:</b> decide first how long the money can stay invested, then pick ideas whose swing you could live through. Fill your ISA and pension allowances before investing outside them, and compare platform fees: on £100,000 the gap between 0.15% and 0.45% a year is £300.</p>
 <div class="cards" id="cards"></div>
 <p class="disc">This page is general information, not personal financial advice, and the site is not run by a regulated financial adviser. Investments can fall as well as rise and you may get back less than you put in. For decisions about pensions or large sums, consider a regulated adviser (unbiased.co.uk lists them) or the free government MoneyHelper service.</p>
+</div></section>
+<style>
+#scenario .presets2{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#scenario .presets2 button,#scenario .basis button{font:600 14px Inter;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#scenario .presets2 button[aria-pressed=true],#scenario .basis button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+#scenario button:focus-visible,#scenario input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#scenario .basis{display:flex;flex-wrap:wrap;gap:8px}
+.ftab td,.ftab th{font-size:14px;padding:8px 8px 8px 0;vertical-align:middle}
+.ftab td a{color:var(--g2);font-weight:600}
+.ftab td small{display:block;color:var(--mute);font-size:12.5px}
+.ftab input{width:5.2em;min-height:40px;padding:6px 8px;text-align:right}
+.ftab .neg{color:var(--coral)}
+.sumrow{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin:8px 0 0;flex-wrap:wrap;gap:8px}
+.sumrow b.bad{color:var(--coral)}
+#scenario .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-top:2px solid var(--ink);margin-top:20px}
+#scenario .kp div{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+#scenario .kp strong{display:block;font:700 clamp(22px,2.6vw,30px) "Inter Tight";white-space:nowrap}
+#scenario .kp span{font-size:13px;color:var(--mute)}
+#scenario .kp .lo{color:var(--coral)}#scenario .kp .hi{color:var(--g2)}
+#scenario .fig{min-height:340px;margin-top:16px}
+#scenario .fig text{font:13px Inter,sans-serif;fill:var(--mute)}
+.slegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:8px}
+.slegend i{display:inline-block;width:16px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:18px}
+.hist div{background:var(--panel);border-radius:10px;padding:14px}
+.hist b{font:700 22px "Inter Tight";display:block}
+.hist span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="scenario" data-page="ideas"><div class="wrap">
+<h2>Scenario builder: what could your investment be worth?</h2>
+<p class="lede">Pick a mix of the funds above, how much you'll put in and for how long. The model uses each fund's real year-by-year returns to show a typical result, a bad one and a good one, and compares them with keeping the money in the best fixed-rate cash account.</p>
+<p class="tipx"><b>Tip:</b> three years is a short time to invest. Over most 3-year periods shares did better than cash, but not all of them. Look at the bad case and ask whether you could live with it. If you couldn't, use more bonds and cash, or a longer term.</p>
+<div class="calc">
+<div class="form">
+<div class="row2">
+<label for="scAmt">Amount to invest now (£)<input id="scAmt" type="number" min="0" step="500" value="10000"></label>
+<label for="scMon">Add each month (£)<input id="scMon" type="number" min="0" step="25" value="0"></label>
+</div>
+<div class="row2">
+<label for="scYrs">How many years<input id="scYrs" type="number" min="1" max="10" step="1" value="3"></label>
+<label for="scFee">Fund and platform charges (% a year)<input id="scFee" type="number" min="0" max="3" step="0.05" value="0.35"></label>
+</div>
+<div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Base returns on</div>
+<div class="basis" id="scBasis"><button type="button" data-v="p9" aria-pressed="true">Last 9 years of returns</button><button type="button" data-v="p5" aria-pressed="false">Last 5 years</button><button type="button" data-v="fwd" aria-pressed="false">Cautious long-run estimates</button></div>
+<p class="hint" id="scBasisNote" style="font-size:13px;color:var(--mute);margin:8px 0 0"></p></div>
+</div>
+<div class="res" aria-live="polite">
+<div>Typical value after <span id="scYrsL">3 years</span></div>
+<div class="big" id="scMid">£0</div>
+<p class="verdict" id="scVerdict"></p>
+<dl id="scOut"></dl>
+</div>
+</div>
+
+<h3 style="margin:30px 0 8px">Choose your mix</h3>
+<div class="presets2" id="scPresets"></div>
+<div class="scroll"><table class="ftab"><thead><tr><th>Fund</th><th class="r">3 yrs a year</th><th class="r">5 yrs a year</th><th class="r">Worst year since 2017</th><th class="r">Your %</th></tr></thead><tbody id="scFunds"></tbody></table></div>
+<div class="sumrow"><span id="scSum"></span><span class="hint" style="font-size:13px;color:var(--mute)">Returns include dividends, in pounds, to 4 December 2026 from monthly closing prices (index-linked gilts and the money market fund use published yearly figures).</span></div>
+
+<div class="kp" id="scKp"></div>
+<div class="fig"><svg id="scChart" role="img" aria-label="Range of possible values over time compared with cash"></svg></div>
+<div class="slegend"><span><i style="background:#cfe6ff"></i>1 in 10 chance either side</span><span><i style="background:#7fb6f5"></i>Middle half of outcomes</span><span><i style="background:#0a2f6b;height:3px"></i>Typical</span><span><i style="background:#ff9f43;height:3px"></i>Best fixed-rate cash</span><span><i style="background:var(--mute);height:2px"></i>Money paid in</span></div>
+<h3 style="margin:30px 0 4px">What actually happened</h3>
+<p class="lede" style="margin:0 0 6px">The same mix, invested for the same number of years, starting in each year from 2017.</p>
+<div class="hist" id="scHist"></div>
+<p class="disc" style="color:var(--mute)">Past returns don't predict future ones. The model treats each year's ups and downs as random, based on how much the mix moved between 2017 and 2025. It rebalances once a year, and applies your charges evenly. It doesn't model tax: in an ISA or pension there's none to pay. Cash uses today's best 1-year fixed rate, renewed at the same rate each year.</p>
+</div></section>
+
+
+<style>
+#landlord .seg{display:flex;flex-wrap:wrap;gap:8px}
+#landlord .seg button{font:600 15px Inter;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#landlord .seg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+#landlord .seg button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#landlord fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin:0;display:grid;gap:12px}
+#landlord legend{font:700 16px "Inter Tight";padding:0 6px}
+#landlord .hint{font-size:13px;color:var(--mute);font-weight:400}
+#landlord .annual{font-size:14px;color:var(--mute);margin:-4px 0 0}
+.bandbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#ffffff1f;margin:16px 0 6px}
+.bandbar i{display:block;height:100%}
+.bandkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#cfe0f5}
+.bandkey i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.res .flags{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.res .flags li{font-size:14px;color:#e3ecf8;background:#ffffff14;border-radius:8px;padding:9px 12px}
+.res .flags b{color:#fff}
+.res .btn2{margin-top:16px;font:600 15px Inter;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--lime);color:#0a2f6b;cursor:pointer}
+.res .btn2:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#ltMsg{font-size:14px;color:var(--lime);margin:8px 0 0}
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:10px}
+@media(max-width:760px){.guide{grid-template-columns:minmax(0,1fr)}}
+.guide h3{margin:16px 0 6px}
+.guide p,.guide li{font-size:15px;color:var(--mute)}
+.guide ul{padding-left:18px;margin:0}
+.guide table{font-size:14px}
+</style>
+<section class="band" id="landlord" data-page="landlord"><div class="wrap">
+<h2>Rental income tax calculator for landlords</h2>
+<p class="lede">Work out the Income Tax on your rental profit for 2025/26, 2026/27 or 2027/28, when landlords' rates go up by 2 points. It picks the cheaper of claiming your expenses or the tax-free allowance, applies mortgage interest relief, and shows what you keep. For England, Wales and Northern Ireland.</p>
+<p class="tipx"><b>Tip:</b> use figures for one tax year (6 April to 5 April). Enter only your share if you own jointly. Put mortgage interest only, not capital repayments. Repairs count as expenses; improvements such as an extension don't, though they can reduce Capital Gains Tax when you sell.</p>
+<div class="calc" id="ltForm">
+<div class="form">
+<div class="row2">
+<label for="ltYear">Tax year<select id="ltYear"><option value="2025">2025/26 (6 Apr 2025 to 5 Apr 2026)</option><option value="2026" selected>2026/27 (current)</option><option value="2027">2027/28 (new property rates)</option></select></label>
+<label for="ltShare">Your share of the property (%)<input id="ltShare" type="number" min="1" max="100" step="1" value="100"></label>
+</div>
+<div><div style="font-weight:600;font-size:15px;margin-bottom:6px">What do you let?</div>
+<div class="seg" id="ltType"><button type="button" data-v="btl" aria-pressed="true">Whole property (buy-to-let)</button><button type="button" data-v="room" aria-pressed="false">Room in my home</button></div></div>
+<fieldset><legend>Income</legend>
+<div class="row2">
+<label for="ltRent">Rent per month (£) <span class="hint">total, before your share</span><input id="ltRent" type="number" min="0" step="25" value="1500"></label>
+<label for="ltMonths">Months let this year<input id="ltMonths" type="number" min="0" max="12" step="1" value="12"></label>
+</div>
+<p class="annual" id="ltAnnual"></p>
+<label for="ltOther">Other taxable income this year (£) <span class="hint">salary, pensions including State Pension, self-employed profit; not savings interest or dividends</span><input id="ltOther" type="number" min="0" step="500" value="38000"></label>
+</fieldset>
+<fieldset><legend>Costs for the year (£) <span class="hint">total, before your share</span></legend>
+<div class="row2">
+<label for="ltAgent">Letting agent and management<input id="ltAgent" type="number" min="0" step="50" value="1800"></label>
+<label for="ltRepairs">Repairs and maintenance<input id="ltRepairs" type="number" min="0" step="50" value="900"></label>
+</div>
+<div class="row2">
+<label for="ltIns">Landlord insurance<input id="ltIns" type="number" min="0" step="10" value="350"></label>
+<label for="ltService">Ground rent and service charges<input id="ltService" type="number" min="0" step="50" value="0"></label>
+</div>
+<div class="row2">
+<label for="ltBills">Bills you pay <span class="hint">council tax, utilities, broadband</span><input id="ltBills" type="number" min="0" step="50" value="0"></label>
+<label for="ltOtherExp">Other <span class="hint">accountant, safety certificates, legal, travel</span><input id="ltOtherExp" type="number" min="0" step="50" value="400"></label>
+</div>
+<div class="row2">
+<label for="ltInterest">Mortgage interest <span class="hint">interest only</span><input id="ltInterest" type="number" min="0" step="100" value="6000"></label>
+<label for="ltCarry">Unrelieved interest from earlier years<input id="ltCarry" type="number" min="0" step="100" value="0"></label>
+</div>
+</fieldset>
+<p class="hint" style="margin:0">The figures shown are a made-up example. Replace them with yours; they stay in your browser.</p>
+</div>
+<div class="res" aria-live="polite">
+<div>Tax to pay on your rent</div>
+<div class="big" id="ltTax">£0</div>
+<p class="verdict" id="ltVerdict"></p>
+<div class="bandbar" id="ltBar" aria-hidden="true"></div>
+<div class="bandkey" id="ltKey"></div>
+<dl id="ltOut"></dl>
+<ul class="flags" id="ltFlags"></ul>
+<button class="btn2" id="ltAdd" type="button">Add what you keep to My plan</button>
+<p id="ltMsg" aria-live="polite"></p>
+<p>Estimate only. It assumes your other income is taxed first and has no Scottish rates, savings or dividend income, Gift Aid or pension contributions. Check with HMRC or an accountant before you file.</p>
+</div>
+</div>
+
+<div id="ltGuide">
+<h2 style="margin-top:44px">How rental income is taxed</h2>
+<div class="guide">
+<div>
+<h3>What you pay tax on</h3>
+<p>Tax is due on your rental profit: rent received minus allowable running costs. The profit is added to your other income, so it can push you into a higher band. You can either deduct your actual costs or, if it works out better, take a £1,000 tax-free property allowance instead. With the allowance you can't deduct anything else or claim mortgage interest relief, so it mainly suits small or occasional lettings.</p>
+<h3>Mortgage interest (Section 24)</h3>
+<p>Individual landlords can't deduct mortgage interest from their rent. Instead you get a tax credit of 20% of the interest (22% from April 2027), limited to the lowest of the interest, your rental profit and your income above the Personal Allowance. Any interest that couldn't be used carries forward. Higher-rate taxpayers therefore pay tax on more than their real profit.</p>
+<h3>Renting a room in your home</h3>
+<p>Under Rent a Room you can earn up to £7,500 a year tax-free from a lodger in your main home (£3,750 each if the income is shared). Above that, you can pay tax on the rent over £7,500, or on your actual profit if your costs are higher. The calculator picks the cheaper.</p>
+</div>
+<div>
+<h3>Rates and allowances</h3>
+<div class="scroll"><table><thead><tr><th>Band (England, Wales, NI)</th><th class="r">Taxable income</th><th class="r">Now</th><th class="r">From Apr 2027</th></tr></thead><tbody>
+<tr><td>Personal Allowance</td><td class="r nw">up to £12,570</td><td class="r">0%</td><td class="r">0%</td></tr>
+<tr><td>Basic rate</td><td class="r nw">£12,571 to £50,270</td><td class="r">20%</td><td class="r">22%</td></tr>
+<tr><td>Higher rate</td><td class="r nw">£50,271 to £125,140</td><td class="r">40%</td><td class="r">42%</td></tr>
+<tr><td>Additional rate</td><td class="r nw">over £125,140</td><td class="r">45%</td><td class="r">47%</td></tr>
+</tbody></table></div>
+<p style="font-size:13px">The Personal Allowance shrinks by £1 for every £2 of income over £100,000. The April 2027 rates apply to property income only; wages and pensions stay at 20/40/45%.</p>
+<h3>Owning jointly</h3>
+<p>Married couples and civil partners are taxed 50/50 by default, whatever the ownership. If you own unequal shares as tenants in common, you can be taxed on your real shares by sending HMRC a Form 17 declaration. Other joint owners can agree their own split.</p>
+<h3>Deadlines and Making Tax Digital</h3>
+<ul>
+<li>If your rental income is over £1,000 a year, tell HMRC by 5 October after the tax year. Usually that means registering for Self Assessment.</li>
+<li>File online and pay by 31 January after the tax year. If your bill is over £1,000 you'll usually also make two payments on account towards next year, on 31 January and 31 July.</li>
+<li>Making Tax Digital means quarterly updates through software when your gross property and self-employment income is over £50,000 (from April 2026), £30,000 (April 2027) or £20,000 (April 2028).</li>
+</ul>
+</div>
+</div>
+</div>
 </div></section>
 
 <style>
@@ -397,8 +626,8 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 .dates dt{font:700 18px "Inter Tight";padding:14px 0;border-bottom:1px solid var(--line);white-space:nowrap}
 .dates dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
 .dates dd small{display:block;color:var(--mute);font-size:14px}
-footer{background:var(--g);color:#cfe3da;font-size:14px}
-footer a{color:#e6f5c8}
+footer{background:var(--g);color:#cfe0f5;font-size:14px}
+footer a{color:#cfe6ff}
 footer ul{columns:2 260px;padding-left:18px;margin:10px 0 0}
 </style>
 <section class="band" id="dates" data-page="dates"><div class="wrap">
@@ -428,7 +657,7 @@ footer ul{columns:2 260px;padding-left:18px;margin:10px 0 0}
 <p>Rates last checked <span data-d="updated" data-f="date">4 December 2026</span>. The site updates itself weekly. Not financial advice.</p>
 </div></footer>
 
-<script type="application/json" id="seed">{"updated": "2026-12-04", "bank_rate": 4, "bank_rate_note": "Bank Rate, up from 3.75% on 5 Nov", "cpi": 3.6, "cpi_note": "CPI inflation, Oct 2026 (Sep 3.5%)", "best_1yr": 5.32, "best_easy": 5.25, "easy_range": "4.7% to 5.25%", "six_month": 4.71, "cisa_1yr": 5.06, "cisa_2yr": 5.12, "cisa_5yr": 5.3, "best_cisa": 5.3, "premium_bonds": 4.35, "regsaver": 8, "hero_lede": "The Bank of England raised rates to 4% in November, so fixed bonds and cash ISAs are paying their best in two years. The average easy-access account still pays far less. Here's where the best rates are.", "ideas_lede": "General ideas for December 2026, with the Bank expecting inflation to reach about 5% by mid-2027 and rates now rising.", "ladder": [{"k": "Average easy access", "v": 2.53, "n": "Moneyfacts average, Sep 2026"}, {"k": "NS&I Direct Saver", "v": 3.75}, {"k": "Premium Bonds", "v": 4.35, "n": "prize fund rate, tax-free"}, {"k": "6-month fixed bond", "v": 4.71}, {"k": "Top easy access", "v": 5.25, "n": "includes 1-month bonus"}, {"k": "1-year cash ISA", "v": 5.06, "n": "tax-free"}, {"k": "2-year cash ISA", "v": 5.12, "n": "tax-free"}, {"k": "5-year cash ISA", "v": 5.3, "n": "tax-free"}, {"k": "1-year fixed bond", "v": 5.32}, {"k": "Regular saver", "v": 8, "n": "small monthly sums only"}], "tabs": {"Easy access": {"rows": [["Revolut", "Promotion Rate Instant Access - Standard", "5.25%", "Includes 2.01% bonus for 1 month only; 3.15% after. Bonus on up to £25k"], ["LemFi", "Instant Access Savings", "5.00%", "1.14% bonus for 6 months; 3.82% after"], ["Chip", "Everyday Savings Account", "4.76%", "1.01% bonus for 12 months; 3.82% after"], ["Chase", "Saver with Boosted Rate", "4.75%", "Bonus for new Chase current account customers within 31 days"], ["Earl Shilton BS", "Reward Saver Online", "4.70%", "Minimum £20,000; 2% bonus for 12 months"], ["Santander", "Edge Saver", "6.00%", "Balances up to £4,000 only"]], "note": "Moneyfacts, 4 Dec 2026. Most top easy-access rates rely on a bonus that ends. Set a reminder to move money when it drops."}, "Fixed bonds": {"rows": [["Ziraat Bank (via Raisin)", "1 Year Fixed Term Deposit", "5.32%", "£1,000 to £120,000; no access until maturity"], ["United Trust Bank", "UTB 1 Year Bond", "5.31%", "Minimum £5,000"], ["Morgan Stanley (via Raisin)", "1 Year Fixed Term Deposit", "5.30%", "Via Raisin platform"], ["Hampshire Trust Bank", "6 Month Bond Issue 30", "4.71%", "From £1; good for money needed within 6 months"]], "note": "MoneySuperMarket 30 Nov 2026 and money.co.uk Dec 2026. Interest is taxable outside an ISA. With rates rising, a shorter fix keeps your options open."}, "Cash ISAs": {"rows": [["Kent Reliance", "1 Year Exclusive Fixed Rate Cash ISA - Issue 10", "5.06%", "Tax-free; check transfers in"], ["Tandem Bank", "Fixed Rate Cash ISA (1 year)", "5.03%", "App only; from £0"], ["UBL UK", "2 Year Fixed Rate Cash ISA", "5.12%", "Accepts transfers in"], ["Tandem Bank", "Fixed Rate Cash ISA (2 year)", "5.12%", "App only"], ["UBL UK", "5 Year Fixed Rate Cash ISA", "5.30%", "Minimum £2,000"]], "note": "Moneyfacts 20 Nov and Which? 9 Nov 2026. For a higher-rate taxpayer a 5.06% ISA is worth the same as about 8.4% in a taxable account once the £500 allowance is used up."}, "NS&I": {"rows": [["NS&I", "Premium Bonds", "4.35%", "Prize fund rate, tax-free. Odds 21,000 to 1 per £1; typical luck earns less. Max £50,000"], ["NS&I", "Direct Saver", "3.75%", "Easy access, Treasury-backed, taxable"], ["NS&I", "Income Bonds", "3.75%", "Monthly interest, taxable"]], "note": "NS&I rates from the September 2026 draw and 18 Aug 2026. Best for balances above the FSCS £85,000 limit, or higher-rate taxpayers using Premium Bonds."}, "Regular savers": {"rows": [["Tembo Money", "Regular Saver", "8.00%", "Includes bonus; limited monthly deposits"], ["Santander", "Regular Saver", "8.00%", "Includes bonus; usually needs a Santander current account"]], "note": "Moneyfacts, 23 Nov 2026. You pay in a fixed monthly sum, so you only earn the headline rate on the average balance, about half of the total paid in over the year."}}, "presets": [["1-yr bond", 5.32, 12, "tax"], ["1-yr cash ISA", 5.06, 12, "isa"], ["6-mth bond", 4.71, 6, "tax"], ["Top easy access", 4.76, 12, "tax"], ["Premium Bonds", 4.35, 12, "isa"]], "dates": [{"d": "16 Dec 2026", "t": "November inflation figures (ONS)", "s": "October was 3.6%, driven by record diesel prices."}, {"d": "17 Dec 2026", "t": "Bank of England rate decision", "s": "Markets priced roughly a 50% chance of another rise after November's vote."}, {"d": "Each month", "t": "Premium Bonds draw", "s": "New bonds must be held one full calendar month before entering a draw."}, {"d": "5 Apr 2027", "t": "Last day for 2026/27 ISA allowance", "s": "£20,000 across all ISAs. Unused allowance is lost. The cash ISA limit stays at £20,000 from April 2027."}, {"d": "6 Apr 2027", "t": "Savings income tax rises 2 points", "s": "To 22% basic, 42% higher, 47% additional, per the 2025 Budget. Makes ISAs and low-coupon gilts more valuable."}], "sources": [{"t": "Moneyfacts easy access, 4 Dec 2026", "u": "https://moneyfactscompare.co.uk/savings/easy-access-savings-accounts"}, {"t": "MoneySuperMarket 1-year bonds, 30 Nov 2026", "u": "https://www.moneysupermarket.com/savings/1-year-fixed-rate-bonds/"}, {"t": "Moneyfacts fixed cash ISAs, 20 Nov 2026", "u": "https://moneyfactscompare.co.uk/isa/fixed-rate-isas"}, {"t": "Which? cash ISAs, 9 Nov 2026", "u": "https://www.which.co.uk/money/savings-and-isas/isas/cash-isas"}, {"t": "NS&I December 2026 draw", "u": "https://www.nsandi.com/about-us/press-releases/2026/december-premium-bonds-two-millionaires-east-riding-yorkshire-and-wiltshire"}, {"t": "Bank of England Bank Rate", "u": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"}, {"t": "ONS CPI October 2026", "u": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026"}, {"t": "MSE: cash ISA cut scrapped", "u": "https://www.moneysavingexpert.com/news/2026/10/cash-isa-limit-cut-cancelled/"}]}</script>
+<script type="application/json" id="seed">{"updated": "2026-12-04", "bank_rate": 4, "bank_rate_note": "Bank Rate, up from 3.75% on 5 Nov", "cpi": 3.6, "cpi_note": "CPI inflation, Oct 2026 (Sep 3.5%)", "best_1yr": 5.32, "best_easy": 5.25, "easy_range": "4.7% to 5.25%", "six_month": 4.71, "cisa_1yr": 5.06, "cisa_2yr": 5.12, "cisa_5yr": 5.3, "best_cisa": 5.3, "premium_bonds": 4.35, "regsaver": 8, "hero_lede": "The Bank of England raised rates to 4% in November, so fixed bonds and cash ISAs are paying their best in two years. The average easy-access account still pays far less. Here's where the best rates are.", "ideas_lede": "General ideas for December 2026, with the Bank expecting inflation to reach about 5% by mid-2027 and rates now rising.", "ladder": [{"k": "Average easy access", "v": 2.53, "n": "Moneyfacts average, Sep 2026"}, {"k": "NS&I Direct Saver", "v": 3.75}, {"k": "Premium Bonds", "v": 4.35, "n": "prize fund rate, tax-free"}, {"k": "6-month fixed bond", "v": 4.71}, {"k": "Top easy access", "v": 5.25, "n": "includes 1-month bonus"}, {"k": "1-year cash ISA", "v": 5.06, "n": "tax-free"}, {"k": "2-year cash ISA", "v": 5.12, "n": "tax-free"}, {"k": "5-year cash ISA", "v": 5.3, "n": "tax-free"}, {"k": "1-year fixed bond", "v": 5.32}, {"k": "Regular saver", "v": 8, "n": "small monthly sums only"}], "tabs": {"Easy access": {"rows": [["Revolut", "Promotion Rate Instant Access - Standard", "5.25%", "Includes 2.01% bonus for 1 month only; 3.15% after. Bonus on up to £25k"], ["LemFi", "Instant Access Savings", "5.00%", "1.14% bonus for 6 months; 3.82% after"], ["Chip", "Everyday Savings Account", "4.76%", "1.01% bonus for 12 months; 3.82% after"], ["Chase", "Saver with Boosted Rate", "4.75%", "Bonus for new Chase current account customers within 31 days"], ["Earl Shilton BS", "Reward Saver Online", "4.70%", "Minimum £20,000; 2% bonus for 12 months"], ["Santander", "Edge Saver", "6.00%", "Balances up to £4,000 only"]], "note": "Moneyfacts, 4 Dec 2026. Most top easy-access rates rely on a bonus that ends. Set a reminder to move money when it drops."}, "Fixed bonds": {"rows": [["Ziraat Bank (via Raisin)", "1 Year Fixed Term Deposit", "5.32%", "£1,000 to £120,000; no access until maturity", "https://raisin.co.uk/bank/ziraat-bank/ZIR001"], ["United Trust Bank", "UTB 1 Year Bond", "5.31%", "Minimum £5,000", "https://www.utbank.co.uk/?p=291"], ["Morgan Stanley (via Raisin)", "1 Year Fixed Term Deposit", "5.30%", "Via Raisin platform", "https://raisin.com/en-gb/savings-accounts/fixed-rate-bonds/1-year/"], ["Hampshire Trust Bank", "6 Month Bond Issue 30", "4.71%", "From £1; good for money needed within 6 months", "https://www.htb.co.uk/personal-savings/fixed-rate-accounts"]], "note": "MoneySuperMarket 30 Nov 2026 and money.co.uk Dec 2026. Interest is taxable outside an ISA. With rates rising, a shorter fix keeps your options open. Apply links go to each provider’s own page; check the rate there before you apply, as fixed rates change often."}, "Cash ISAs": {"rows": [["Kent Reliance", "1 Year Exclusive Fixed Rate Cash ISA - Issue 10", "5.06%", "Tax-free; check transfers in", "https://www.kentreliance.co.uk/products/isas/cash-isa-fixed-rate-1-year"], ["Tandem Bank", "Fixed Rate Cash ISA (1 year)", "5.03%", "App only; from £0", "https://www.tandem.co.uk/save/fixed-rate-cash-isa"], ["UBL UK", "2 Year Fixed Rate Cash ISA", "5.12%", "Accepts transfers in"], ["Tandem Bank", "Fixed Rate Cash ISA (2 year)", "5.12%", "App only"], ["UBL UK", "5 Year Fixed Rate Cash ISA", "5.30%", "Minimum £2,000"]], "note": "Moneyfacts 20 Nov and Which? 9 Nov 2026. For a higher-rate taxpayer a 5.06% ISA is worth the same as about 8.4% in a taxable account once the £500 allowance is used up. Apply links are shown for the 1-year ISAs."}, "NS&I": {"rows": [["NS&I", "Premium Bonds", "4.35%", "Prize fund rate, tax-free. Odds 21,000 to 1 per £1; typical luck earns less. Max £50,000"], ["NS&I", "Direct Saver", "3.75%", "Easy access, Treasury-backed, taxable"], ["NS&I", "Income Bonds", "3.75%", "Monthly interest, taxable"]], "note": "NS&I rates from the September 2026 draw and 18 Aug 2026. Best for balances above the FSCS £85,000 limit, or higher-rate taxpayers using Premium Bonds."}, "Regular savers": {"rows": [["Tembo Money", "Regular Saver", "8.00%", "Includes bonus; limited monthly deposits"], ["Santander", "Regular Saver", "8.00%", "Includes bonus; usually needs a Santander current account"]], "note": "Moneyfacts, 23 Nov 2026. You pay in a fixed monthly sum, so you only earn the headline rate on the average balance, about half of the total paid in over the year."}}, "presets": [["1-yr bond", 5.32, 12, "tax"], ["1-yr cash ISA", 5.06, 12, "isa"], ["6-mth bond", 4.71, 6, "tax"], ["Top easy access", 4.76, 12, "tax"], ["Premium Bonds", 4.35, 12, "isa"]], "dates": [{"d": "16 Dec 2026", "t": "November inflation figures (ONS)", "s": "October was 3.6%, driven by record diesel prices."}, {"d": "17 Dec 2026", "t": "Bank of England rate decision", "s": "Markets priced roughly a 50% chance of another rise after November's vote."}, {"d": "Each month", "t": "Premium Bonds draw", "s": "New bonds must be held one full calendar month before entering a draw."}, {"d": "5 Apr 2027", "t": "Last day for 2026/27 ISA allowance", "s": "£20,000 across all ISAs. Unused allowance is lost. The cash ISA limit stays at £20,000 from April 2027."}, {"d": "6 Apr 2027", "t": "Savings income tax rises 2 points", "s": "To 22% basic, 42% higher, 47% additional, per the 2025 Budget. Makes ISAs and low-coupon gilts more valuable."}], "sources": [{"t": "Moneyfacts easy access, 4 Dec 2026", "u": "https://moneyfactscompare.co.uk/savings/easy-access-savings-accounts"}, {"t": "MoneySuperMarket 1-year bonds, 30 Nov 2026", "u": "https://www.moneysupermarket.com/savings/1-year-fixed-rate-bonds/"}, {"t": "Moneyfacts fixed cash ISAs, 20 Nov 2026", "u": "https://moneyfactscompare.co.uk/isa/fixed-rate-isas"}, {"t": "Which? cash ISAs, 9 Nov 2026", "u": "https://www.which.co.uk/money/savings-and-isas/isas/cash-isas"}, {"t": "NS&I December 2026 draw", "u": "https://www.nsandi.com/about-us/press-releases/2026/december-premium-bonds-two-millionaires-east-riding-yorkshire-and-wiltshire"}, {"t": "Bank of England Bank Rate", "u": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"}, {"t": "ONS CPI October 2026", "u": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026"}, {"t": "MSE: cash ISA cut scrapped", "u": "https://www.moneysavingexpert.com/news/2026/10/cash-isa-limit-cut-cancelled/"}]}</script>
 <script>
 {
 const SEED=JSON.parse(document.getElementById('seed').textContent);
@@ -439,7 +668,7 @@ const draw=()=>{
  const L=narrow?128:200,R=narrow?48:70,T=34,B=8,max=8.5;
  const rows=ladder.length,rh=(H-T-B)/rows,x=v=>L+(W-L-R)*v/max;
  let g='';
- [[BANK,`Bank Rate ${BANK}%`,'#e6f5c8'],[CPI,`Inflation ${CPI}%`,'#ff6f59']].forEach(([v,t,c],i)=>{
+ [[BANK,`Bank Rate ${BANK}%`,'#cfe6ff'],[CPI,`Inflation ${CPI}%`,'#ff6f59']].forEach(([v,t,c],i)=>{
   g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T-6}" y2="${H-B}" stroke="${c}" stroke-width="2" stroke-dasharray="${i?'0':'5 4'}"/>`;
   g+=`<text x="${x(v)+(i?-6:6)}" y="${i?T-14:T-14}" fill="${c}" text-anchor="${i?'end':'start'}" font-weight="600">${narrow?(i?'CPI':'Bank'):t}</text>`;
  });
@@ -447,7 +676,7 @@ const draw=()=>{
   const y=T+i*rh,bh=Math.min(rh*.62,26),cy=y+rh/2,real=d.v>CPI;
   const label=narrow?d.k.replace('fixed bond','bond').replace('Average','Avg').replace('NS&I Direct Saver','NS&I Saver'):d.k;
   g+=`<text x="${L-10}" y="${cy+5}" fill="#ffffff" text-anchor="end">${label.replace('&','&amp;')}</text>`;
-  g+=`<rect x="${L}" y="${cy-bh/2}" width="${x(d.v)-L}" height="${bh}" rx="3" fill="${real?'#bfe98a':'#ff6f59'}" opacity="${d.k==='Regular saver'?.55:1}"/>`;
+  g+=`<rect x="${L}" y="${cy-bh/2}" width="${x(d.v)-L}" height="${bh}" rx="3" fill="${real?'#9ccfff':'#ff6f59'}" opacity="${d.k==='Regular saver'?.55:1}"/>`;
   g+=`<text x="${x(d.v)+6}" y="${cy+5}" fill="#ffffff" font-weight="700">${d.v.toFixed(2)}%</text>`;
  });
  s.innerHTML=g;
@@ -460,7 +689,7 @@ let cur;try{cur=localStorage.getItem('ci-tab')}catch(e){}
 if(!tabs[cur])cur="Fixed bonds";
 const showTab=k=>{cur=k;try{localStorage.setItem('ci-tab',k)}catch(e){}
  tabEl.innerHTML=Object.keys(tabs).map(t=>`<button role="tab" id="tab-${t.replace(/\W/g,'')}" aria-selected="${t===k}">${esc(t)}</button>`).join('');
- tb.innerHTML=tabs[k].rows.map(r=>`<tr><td data-l="Provider"><b>${esc(r[0])}</b></td><td data-l="Account">${esc(r[1])}</td><td data-l="AER" class="r rate">${esc(r[2])}</td><td data-l="Catch"><small>${esc(r[3])}</small></td></tr>`).join('');
+ tb.innerHTML=tabs[k].rows.map(r=>`<tr><td data-l="Provider"><b>${esc(r[0])}</b></td><td data-l="Account">${esc(r[1])}</td><td data-l="AER" class="r rate">${esc(r[2])}</td><td data-l="Catch"><small>${esc(r[3])}</small></td><td data-l="Apply">${r[4]&&/^https:\/\//.test(r[4])?`<a class="apply" href="${esc(r[4])}" rel="noopener">Apply<span class="vh"> for ${esc(r[1])} at ${esc(r[0])}</span></a>`:''}</td></tr>`).join('');
  tn.textContent=tabs[k].note;
 };
 tabEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.textContent)});
@@ -522,7 +751,7 @@ calc();gcalc();
 // ---- live data ----
 const fmt=(v,f)=>{if(v==null)return null;if(f==='raw')return String(v);if(f==='date'){const t=new Date(String(v)+'T12:00:00');return isNaN(t)?String(v):t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
  const n=+v;if(isNaN(n))return String(v);return n.toFixed(f==='p1'?1:f==='p0'?0:2)+'%'};
-const applyData=X=>{D=X;CPI=+X.cpi||CPI;BANK=+X.bank_rate||BANK;if(Array.isArray(X.ladder))ladder=X.ladder;if(X.tabs)tabs=X.tabs;if(Array.isArray(X.presets))presetList=X.presets;
+const applyData=X=>{D=X;window.__siteData=X;CPI=+X.cpi||CPI;BANK=+X.bank_rate||BANK;if(Array.isArray(X.ladder))ladder=X.ladder;if(X.tabs)tabs=X.tabs;if(Array.isArray(X.presets))presetList=X.presets;
  document.querySelectorAll('[data-d]').forEach(el=>{const v=fmt(X[el.dataset.d],el.dataset.f||'p2');if(v!=null)el.textContent=v});
  const top=Math.max(...ladder.filter(r=>!/regular/i.test(r.k)).map(r=>+r.v)),gap=top-CPI;
  $('heroH1').textContent=gap>=0?`Top cash now pays about ${top.toFixed(1)}%, beating ${CPI}% inflation by ${gap.toFixed(1)} points`:`Top cash pays ${top.toFixed(1)}%, still below ${CPI}% inflation`;
@@ -536,17 +765,17 @@ applyData(SEED);
 if(typeof fetch==='function')fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(X=>{if(X&&X.updated)applyData(X)}).catch(()=>{});
 
 const ideas=[
- ["Money market funds",1,"Hold a basket of very short-term loans and track Bank Rate closely, so they rise when rates rise. Useful for cash inside an ISA or SIPP.","Examples people use: Royal London Short Term Money Market, Vanguard Sterling Short-Term Money Market, Fidelity Cash, L&G Cash Trust."],
- ["Low-coupon gilt ladder",1,"Buy UK government bonds maturing in the years you need money. Mostly CGT-free return, so strong for higher-rate taxpayers outside an ISA.","Use the calculator above. HL, AJ Bell and ii sell individual gilts; Vanguard UK only offers gilt funds."],
- ["Index-linked gilts",2,"Capital and coupons rise with RPI/CPI. Worth a look with the Bank forecasting about 5% inflation by mid-2027. Prices fall if real yields rise, so hold to maturity or use short-dated funds.","Short-dated index-linked gilt funds lower the price swings."],
- ["Global tracker beyond the US",3,"An all-world fund spreads money across about 50 countries. If most of your shares sit in an S&P 500 fund, adding ex-US or all-world exposure cuts reliance on a few US tech giants.","Typical choices: FTSE All-World, MSCI ACWI, FTSE Developed ex-US trackers; fees under 0.25%."],
- ["UK equity income",3,"Large UK companies paying dividends, often of 3.5% to 5%. Income for drawdown without selling units, and less US-heavy than global indices.","Income funds and investment trusts with long dividend records; trusts can hold back reserves to smooth payouts."],
- ["Infrastructure trusts",3,"Toll roads, power networks, renewables. Many have inflation-linked contracts. Shares often trade below asset value when rates rise, which can mean higher yields for new buyers.","Check discount to NAV, gearing and how much income is inflation-linked."],
- ["Short-dated corporate bond funds",2,"Bonds from companies, maturing in 1 to 5 years. A little more yield than gilts with modest price swings. Suits money for 2 to 4 years.","Look for investment-grade, sterling-hedged, low duration."],
- ["Commodities and gold",4,"Can protect against an energy-driven inflation spike like the current one, but pays no income and swings sharply. Usually kept to 5% or less of a portfolio.","Physical gold ETCs or broad commodity ETFs; gold coins from the Royal Mint are CGT-free."],
- ["Use your wrappers first",1,"Not an asset but the biggest win: £20,000 ISA each year, SIPP contributions with tax relief, and Premium Bonds up to £50,000. Tax saved is a guaranteed return.","Use the 2026/27 ISA allowance before 5 April 2027."]
+ ["Money market funds",1,"Hold a basket of very short-term loans and track Bank Rate closely, so they rise when rates rise. Useful for cash inside an ISA or SIPP.","Examples people use: Royal London Short Term Money Market, Vanguard Sterling Short-Term Money Market, Fidelity Cash, L&G Cash Trust.",[["Royal London Short Term Money Market", "https://www.fidelity.co.uk/factsheet-data/factsheet/GB00B8XYYQ86/key-statistics"]]],
+ ["Low-coupon gilt ladder",1,"Buy UK government bonds maturing in the years you need money. Mostly CGT-free return, so strong for higher-rate taxpayers outside an ISA.","Use the calculator above. HL, AJ Bell and ii sell individual gilts; Vanguard UK only offers gilt funds.",[["iShares Core UK Gilts (IGLT)", "https://www.ishares.com/uk/individual/en/products/251806/IGLT"]]],
+ ["Index-linked gilts",2,"Capital and coupons rise with RPI/CPI. Worth a look with the Bank forecasting about 5% inflation by mid-2027. Prices fall if real yields rise, so hold to maturity or use short-dated funds.","Short-dated index-linked gilt funds lower the price swings.",[["iShares £ Index-Linked Gilts (INXG)", "https://www.ishares.com/uk/individual/en/products/251717/ishares-indexlinked-gilts-ucits-etf"]]],
+ ["Global tracker beyond the US",3,"An all-world fund spreads money across about 50 countries. US companies are already about 60% of world markets, so a portfolio built only on a US fund relies heavily on a handful of large tech firms. A global fund spreads that risk.","Typical choices: FTSE All-World, MSCI ACWI, FTSE Developed ex-US trackers; fees under 0.25%.",[["Vanguard FTSE All-World (VWRL)", "https://www.vanguard.co.uk/uk-fund-directory/product/etf/equity/9505/ftse-all-world-ucits-etf-usd-distributing"], ["Vanguard S&P 500 (VUSA), for comparison", "https://www.justetf.com/uk/etf-profile.html?isin=IE00B3XXRP09"]]],
+ ["UK equity income",3,"Large UK companies paying dividends, often of 3.5% to 5%. Income for drawdown without selling units, and less US-heavy than global indices.","Income funds and investment trusts with long dividend records; trusts can hold back reserves to smooth payouts.",[["iShares UK Dividend (IUKD)", "https://www.ishares.com/uk/individual/en/products/251807/ishares-uk-dividend-ucits-etf"]]],
+ ["Infrastructure trusts",3,"Toll roads, power networks, renewables. Many have inflation-linked contracts. Shares often trade below asset value when rates rise, which can mean higher yields for new buyers.","Check discount to NAV, gearing and how much income is inflation-linked.",[["iShares Global Infrastructure (INFR)", "https://www.ishares.com/uk/individual/en/products/251809/ishares-global-infrastructure-ucits-etf-infr"]]],
+ ["Short-dated corporate bond funds",2,"Bonds from companies, maturing in 1 to 5 years. A little more yield than gilts with modest price swings. Suits money for 2 to 4 years.","Look for investment-grade, sterling-hedged, low duration.",[["iShares £ Corp Bond 0-5yr (IS15)", "https://www.justetf.com/uk/etf-profile.html?isin=IE00B4L5ZG21"]]],
+ ["Commodities and gold",4,"Can protect against an energy-driven inflation spike like the current one, but pays no income and swings sharply. Usually kept to 5% or less of a portfolio.","Physical gold ETCs or broad commodity ETFs; gold coins from the Royal Mint are CGT-free.",[["iShares Physical Gold (SGLN)", "https://www.justetf.com/uk/etf-profile.html?isin=IE00B4ND3602"]]],
+ ["Use your wrappers first",1,"Not an asset but the biggest win: £20,000 ISA each year, SIPP contributions with tax relief, and Premium Bonds up to £50,000. Tax saved is a guaranteed return.","Use the 2026/27 ISA allowance before 5 April 2027.",[["GOV.UK: Individual Savings Accounts", "https://www.gov.uk/individual-savings-accounts"]]]
 ];
-$('cards').innerHTML=ideas.map(d=>`<div class="card"><h3>${esc(d[0])}</h3><p>${esc(d[2])}</p><div class="risk">Swing ${[1,2,3,4,5].map(n=>`<i class="${n<=d[1]?(d[1]>=4?'hot':'on'):''}"></i>`).join('')} ${['','Low','Low to medium','Medium to high','High'][d[1]]}</div><p class="how">${esc(d[3])}</p></div>`).join('');
+$('cards').innerHTML=ideas.map(d=>`<div class="card"><h3>${esc(d[0])}</h3><p>${esc(d[2])}</p><div class="risk">Swing ${[1,2,3,4,5].map(n=>`<i class="${n<=d[1]?(d[1]>=4?'hot':'on'):''}"></i>`).join('')} ${['','Low','Low to medium','Medium to high','High'][d[1]]}</div><p class="how">${esc(d[3])}</p>${d[4]?`<p class="links">Funds to look at: ${d[4].map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join(' · ')}</p>`:''}</div>`).join('');
 }
 </script>
 <script>
@@ -555,17 +784,12 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K=v=>{v=Math.round(v);const a=Math.abs(v);return (v<0?'-':'')+(a>=1e6?'£'+(a/1e6).toFixed(2)+'m':a>=1e4?'£'+Math.round(a/1000)+'k':'£'+a.toLocaleString('en-GB'))};
 const TYPES={cash:'Cash',cisa:'Cash ISA',isa:'S&S ISA',gia:'Shares (no wrapper)',pen:'Pension',gold:'Gold'};
-const BK=[['cash','Cash and cash ISAs','#b9e08f'],['isa','S&S ISAs','#00634f'],['gia','Shares outside ISA','#4fb08c'],['pen','Pensions','#1d6fa5'],['gold','Gold','#d9a520']];
+const BK=[['cash','Cash and cash ISAs','#b8dcff'],['isa','S&S ISAs','#2457c5'],['gia','Shares outside ISA','#3d8bfd'],['pen','Pensions','#14b8a6'],['gold','Gold','#d9a520']];
 const bucket=t=>t==='cisa'?'cash':t;
-const P0={age:55,retire:63,end:95,infl:3,tax:12,order:'cash',step:5,
- hold:[{n:'Easy access savings',t:'cash',v:25000,c:0,g:4.5},{n:'Cash ISA',t:'cisa',v:20000,c:0,g:4.5},{n:'Stocks and shares ISA',t:'isa',v:60000,c:500,g:6},{n:'Shares outside ISA',t:'gia',v:15000,c:0,g:6},{n:'Workplace pension',t:'pen',v:180000,c:600,g:5.5},{n:'Personal SIPP',t:'pen',v:40000,c:200,g:6},{n:'Gold',t:'gold',v:0,c:0,g:3}],
- inc:[{n:'Part-time work',m:1000,from:63,to:66},{n:'State Pension',m:1045,from:67,to:95}],
- lump:[{n:'Downsize home, equity released',v:80000,age:72}],
- goals:[{n:'Retirement income (net)',k:'inc',v:2800,from:63,to:95},{n:'Help children with house deposits',k:'lump',v:25000,from:60,to:60},{n:'Replace car',k:'lump',v:20000,from:64,to:64}]};
-const BLANK={age:60,retire:67,end:95,infl:3,tax:15,order:'cash',step:5,hold:[{n:'Cash savings',t:'cash',v:0,c:0,g:4}],inc:[],lump:[],goals:[{n:'Retirement income (net)',k:'inc',v:0,from:67,to:95}]};
+const BLANK={age:60,retire:67,end:95,infl:3,tax:15,order:'cash',step:5,hold:[],inc:[],lump:[],goals:[]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S;try{S=JSON.parse(localStorage.getItem('ci-plan'))}catch(e){}
-if(!S||!Array.isArray(S.hold))S=clone(P0);
+if(!S||!Array.isArray(S.hold)||S.ex)S=clone(BLANK);
 const save=()=>{try{localStorage.setItem('ci-plan',JSON.stringify(S))}catch(e){}};
 const on=(r,a)=>a>=+r.from&&a<=+r.to;
 
@@ -631,6 +855,8 @@ const results=()=>{
  const start=S.hold.reduce((s,h)=>s+(+h.v||0),0),at=age=>(rows.find(r=>r.a===age)||rows[rows.length-1]||{tot:0}).tot;
  const sus=sustain(),incGoal=S.goals.filter(g=>g.k==='inc'&&on(g,+S.retire)).reduce((s,g)=>s+(+g.v||0),0);
  const end=rows.length?rows[rows.length-1].tot:0;
+ const empty=!S.hold.length&&!S.inc.length&&!S.lump.length&&!S.goals.length;
+ if(empty){$('pfind').textContent='Add what you own, your income and your goals below to see whether your money will last.';}else
  $('pfind').textContent=c.first===null?`On these numbers every goal is paid for to age ${S.end}, with ${K(end)} left over in today's money.`:`On these numbers your money runs short at age ${c.first}. Spend less, sell more, or retire later to close the gap.`;
  const m=[[c.first===null?`${S.end}+`:c.first,c.first===null?'Money lasts to age':'Runs short at age',c.first!==null],[K(start),'Your pots today'],[K(at(75)),'Left at 75'],[K(at(85)),'Left at 85'],[K(end),`Left at ${S.end}`],['£'+(Math.round(sus/10)*10).toLocaleString('en-GB')+'/m','Most you could spend each month, '+S.retire+' to '+S.end]];
  if(R.p.first!==null)m.push([R.p.first,'Runs short if markets do 2% worse',true]);
@@ -671,7 +897,7 @@ $('ped').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  save();renderEd();results()});
 $('pstep').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.step=+b.dataset.step;save();results()}});
 $('pclear').addEventListener('click',()=>{S=clone(BLANK);save();renderEd();results()});
-$('preset').addEventListener('click',()=>{S=clone(P0);save();renderEd();results()});
+window.addEventListener('plan-add-income',e=>{const d=e.detail||{};S.inc.push({n:String(d.n||'Income'),m:+d.m||0,from:+S.retire||+S.age,to:+S.end});save();renderEd();results()});
 renderEd();results();
 
 // ---- CSV import / export ----
@@ -686,10 +912,10 @@ const toCSV=P=>{const r=[HEAD];
  P.goals.forEach(g=>r.push(['goal',g.n,g.k==='inc'?'monthly':'one-off',g.v,'','',g.from,g.to]));
  return r.map(x=>HEAD.map((_,i)=>q(x[i])).join(',')).join('\r\n')+'\r\n'};
 const TPL={age:60,retire:67,end:95,infl:3,tax:15,order:'cash',
- hold:[{n:'Easy access savings',t:'cash',v:20000,c:0,g:4.5},{n:'Cash ISA',t:'cisa',v:10000,c:0,g:4.5},{n:'Stocks and shares ISA',t:'isa',v:50000,c:500,g:6},{n:'Shares outside ISA',t:'gia',v:15000,c:0,g:6},{n:'Workplace pension',t:'pen',v:150000,c:400,g:5.5},{n:'Gold',t:'gold',v:0,c:0,g:3}],
- inc:[{n:'State Pension',m:1045,from:67,to:95},{n:'Rental profit',m:0,from:60,to:95}],
- lump:[{n:'House sale',v:0,age:67}],
- goals:[{n:'Retirement income (net)',k:'inc',v:2500,from:67,to:95},{n:'New car',k:'lump',v:20000,from:68,to:68}]};
+ hold:[{n:'Easy access savings',t:'cash',v:0,c:0,g:4.5},{n:'Cash ISA',t:'cisa',v:0,c:0,g:4.5},{n:'Stocks and shares ISA',t:'isa',v:0,c:0,g:6},{n:'Shares outside ISA',t:'gia',v:0,c:0,g:6},{n:'Workplace pension',t:'pen',v:0,c:0,g:5.5},{n:'Gold',t:'gold',v:0,c:0,g:3}],
+ inc:[{n:'State Pension',m:0,from:67,to:95}],
+ lump:[{n:'House sale or other lump sum',v:0,age:67}],
+ goals:[{n:'Retirement income (net)',k:'inc',v:0,from:67,to:95}]};
 let dl=null;
 const plainDownload=(name,blob)=>{try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch(e){return false}};
 const inClaude=!!(window.claude&&window.claude.use);
@@ -748,14 +974,14 @@ const loadPDF=()=>window.jspdf?Promise.resolve(window.jspdf):new Promise((ok,no)
 const hex=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
 const buildPDF=jsPDF=>{
  const d=new jsPDF({unit:'mm',format:'a4'}),PW=210,M=16,CW=PW-2*M;let y=0;
- const GREEN=[0,70,60],INK=[20,32,28],MUTE=[90,105,100],LINE=[215,225,220];
+ const GREEN=[10,47,107],INK=[15,26,46],MUTE=[77,91,115],LINE=[216,225,239];
  const ensure=hgt=>{if(y+hgt>282){d.addPage();y=M}};
  const txt=(s,size=10,col=INK,bold=false,w=CW,x=M)=>{d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(size);d.setTextColor(...col);const lines=d.splitTextToSize(String(s),w);const lh=size*0.42;ensure(lines.length*lh);d.text(lines,x,y+size*0.35);y+=lines.length*lh;return lines.length*lh};
  const head=s=>{y+=5;ensure(14);txt(s,14,GREEN,true);y+=1.5;d.setDrawColor(...INK);d.setLineWidth(.4);d.line(M,y,PW-M,y);y+=4};
  const table=(cols,rows,widths,right=[])=>{const lh=5.6;
   const row=(cells,bold,fill)=>{d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(9);
    const wrapped=cells.map((c,i)=>d.splitTextToSize(String(c),widths[i]-2));const hh=Math.max(...wrapped.map(w=>w.length))*4.2+1.6;ensure(hh);
-   if(fill){d.setFillColor(242,247,244);d.rect(M,y,CW,hh,'F')}
+   if(fill){d.setFillColor(241,245,252);d.rect(M,y,CW,hh,'F')}
    let x=M;wrapped.forEach((w,i)=>{d.setTextColor(...(bold?MUTE:INK));
     if(!bold&&row.color&&row.color[i])d.setTextColor(...row.color[i]);
     if(right.includes(i))d.text(w,x+widths[i]-1,y+4.2,{align:'right'});else d.text(w,x+1,y+4.2);x+=widths[i]});
@@ -764,7 +990,7 @@ const buildPDF=jsPDF=>{
  const c=R.c,rows=REP.rows;
  // cover band
  d.setFillColor(...GREEN);d.rect(0,0,PW,40,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(22);d.text('Retirement plan report',M,18);
- d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(207,227,218);
+ d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(207,224,245);
  const now=new Date();d.text(`Prepared ${now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}  |  All figures in today's money, inflation ${S.infl}% a year`,M,27);
  d.text('Cash and Ideas planner. General information only, not financial advice.',M,33);
  y=50;txt(REP.find,13,INK,true);y+=3;
@@ -784,10 +1010,10 @@ const buildPDF=jsPDF=>{
  // goals
  head('Your goals');
  table(['Goal','Age','Cost','Status'],S.goals.map(g=>{let st,bad=false;if(g.k==='lump'){const s=c.short[+g.from];st=s?`Short by ${K(s)}`:'Covered';bad=!!s}else{let f=null;for(let a=+g.from;a<=+g.to;a++)if(c.short[a]){f=a;break}st=f===null?'Covered throughout':`Runs short at ${f}`;bad=f!==null}
-  return {cells:[g.n,g.k==='lump'?String(g.from):`${g.from}–${g.to}`,K(+g.v)+(g.k==='inc'?'/month':''),st],color:[null,null,null,bad?[214,73,51]:[0,99,79]]}}),[78,24,36,40],[1,2]);
+  return {cells:[g.n,g.k==='lump'?String(g.from):`${g.from}–${g.to}`,K(+g.v)+(g.k==='inc'?'/month':''),st],color:[null,null,null,bad?[214,73,51]:[29,95,196]]}}),[78,24,36,40],[1,2]);
  // checks
  head('Health check');
- REP.ck.forEach(([k,t,dsc])=>{ensure(12);const col=k==='warn'?[214,73,51]:k==='info'?[200,150,20]:[0,99,79];d.setFillColor(...col);d.circle(M+1.8,y+2.2,1.6,'F');txt(t,10,INK,true,CW-8,M+6);txt(dsc,9,MUTE,false,CW-8,M+6);y+=2.5});
+ REP.ck.forEach(([k,t,dsc])=>{ensure(12);const col=k==='warn'?[214,73,51]:k==='info'?[200,150,20]:[29,95,196];d.setFillColor(...col);d.circle(M+1.8,y+2.2,1.6,'F');txt(t,10,INK,true,CW-8,M+6);txt(dsc,9,MUTE,false,CW-8,M+6);y+=2.5});
  // milestones
  head('Where you\'ll be, by age');
  const st=+S.step||5;table(['Age','Cash','ISA','Shares','Pension','Total'],rows.filter((r,i)=>i%st===0||i===rows.length-1).map(r=>[String(r.a)+(r.short?' (short)':''),K(r.b.cash),K(r.b.isa),K(r.b.gia+r.b.gold),K(r.b.pen),K(r.tot)]),[28,30,30,30,30,30],[1,2,3,4,5]);
@@ -813,13 +1039,203 @@ $('pdfBtn').addEventListener('click',async()=>{const note=$('pdfNote'),b=$('pdfB
 </script>
 <script>
 {
+const $=id=>document.getElementById(id);
+const gbp=v=>(v<0?'-£':'£')+Math.round(Math.abs(v)).toLocaleString('en-GB');
+const YEARS={2025:{label:'2025/26',prop:[.2,.4,.45],fin:.2,due:'31 January 2027',poa:'31 July 2027'},2026:{label:'2026/27',prop:[.2,.4,.45],fin:.2,due:'31 January 2028',poa:'31 July 2028'},2027:{label:'2027/28',prop:[.22,.42,.47],fin:.22,due:'31 January 2029',poa:'31 July 2029'}};
+const STD=[.2,.4,.45],BASIC=37700,ADD=125140,PA0=12570;
+const BANDCOL=['#9ccfff','#5aa2f5','#ff9f43'];
+// tax on other income + property profit; property stacked on top
+const engine=(other,prop,Y)=>{
+ const ani=other+prop,pa=Math.max(0,PA0-Math.max(0,(ani-100000)/2));
+ const oT=Math.max(0,other-pa),paLeft=Math.max(0,pa-other),pT=Math.max(0,prop-paLeft);
+ const edges=[0,BASIC,ADD,Infinity];
+ const ov=(a,b,lo,hi)=>Math.max(0,Math.min(b,hi)-Math.max(a,lo));
+ let oTax=0,pTax=0;const bands=[];
+ for(let i=0;i<3;i++){const oa=ov(0,oT,edges[i],edges[i+1]),pa_=ov(oT,oT+pT,edges[i],edges[i+1]);oTax+=oa*STD[i];pTax+=pa_*Y.prop[i];bands.push({amt:pa_,rate:Y.prop[i],tax:pa_*Y.prop[i]})}
+ return {pa,oTax,pTax,bands,paUsedOnProp:Math.min(paLeft,prop),ati:Math.max(0,ani-pa)};
+};
+const st={type:'btl'};
+const ids=['ltYear','ltShare','ltRent','ltMonths','ltOther','ltAgent','ltRepairs','ltIns','ltService','ltBills','ltOtherExp','ltInterest','ltCarry'];
+try{const s=JSON.parse(localStorage.getItem('ci-landlord'));if(s){ids.forEach(k=>{if(s[k]!=null&&$(k))$(k).value=s[k]});if(s.type)st.type=s.type}}catch(e){}
+const save=()=>{try{const o={type:st.type};ids.forEach(k=>o[k]=$(k).value);localStorage.setItem('ci-landlord',JSON.stringify(o))}catch(e){}};
+const n=id=>Math.max(0,+$(id).value||0);
+const row=(t,v,ex,cls='')=>`<dt>${t}${ex?`<small>${ex}</small>`:''}</dt><dd class="${cls}">${v}</dd>`;
+let last=null;
+const compute=yr=>{
+ const Y=YEARS[yr],sh=Math.min(100,Math.max(1,+$('ltShare').value||100))/100;
+ const rent=n('ltRent')*Math.min(12,n('ltMonths'))*sh,other=n('ltOther');
+ const exp=(n('ltAgent')+n('ltRepairs')+n('ltIns')+n('ltService')+n('ltBills')+n('ltOtherExp'))*sh;
+ const interest=n('ltInterest')*sh,carry=n('ltCarry');
+ const methods=[],base=engine(other,0,Y).oTax;
+ // A: actual costs + finance credit
+ {const profit=Math.max(0,rent-exp),loss=Math.max(0,exp-rent),e=engine(other,profit,Y);
+  const fin=interest+carry,cap=Math.min(fin,profit,e.ati),credit=Math.min(cap*Y.fin,e.oTax+e.pTax);
+  const xo=e.oTax-base;methods.push({key:'costs',name:'Actual costs',deduct:exp,profit,loss,e,credit,fin,unrelieved:fin-cap,xo,tax:e.pTax+xo-credit})}
+ if(st.type==='btl'){const allow=Math.min(1000,rent),profit=rent-allow,e=engine(other,profit,Y);
+  const xo=e.oTax-base;methods.push({key:'allow',name:'£1,000 property allowance',deduct:allow,profit,loss:0,e,credit:0,fin:interest+carry,unrelieved:interest+carry,xo,tax:e.pTax+xo})}
+ else{const th=sh<1?3750:7500,allow=Math.min(th,rent),profit=rent-allow,e=engine(other,profit,Y);
+  const xo=e.oTax-base;methods.push({key:'rar',name:`Rent a Room (${gbp(th)} tax-free)`,deduct:allow,profit,loss:0,e,credit:0,fin:interest+carry,unrelieved:interest+carry,xo,tax:e.pTax+xo})}
+ const best=methods.reduce((a,b)=>b.tax<a.tax-0.5?b:a);
+ return {Y,sh,rent,other,exp,interest,methods,best};
+};
+const render=()=>{
+ const yr=+$('ltYear').value,R=compute(yr),b=R.best,Y=R.Y;last=R;
+ $('ltAnnual').textContent=`Rent for the year: ${gbp(n('ltRent')*Math.min(12,n('ltMonths')))}`+(R.sh<1?`, your ${Math.round(R.sh*100)}% share ${gbp(R.rent)}`:'');
+ const keep=R.rent-R.exp-R.interest-b.tax,taxN=Math.max(0,b.tax);
+ $('ltTax').textContent=gbp(taxN);
+ const realProfit=R.rent-R.exp-R.interest;
+ const eff=realProfit>0?b.tax/realProfit*100:0;
+ let v;
+ if(R.rent<=0)v='Enter your rent to see the tax.';
+ else if(taxN<1)v=b.key==='costs'&&b.loss>0?`No tax to pay: your costs are more than your rent, so you have a loss of ${gbp(b.loss)} to carry forward.`:`No tax to pay on your rent this year.`;
+ else v=`You keep ${gbp(keep)} a year (${gbp(keep/12)} a month) after costs, mortgage interest and tax. Tax takes ${eff.toFixed(0)}% of your real profit of ${gbp(realProfit)}.`;
+ $('ltVerdict').textContent=v;
+ // band bar
+ const tot=b.e.paUsedOnProp+b.e.bands.reduce((s,x)=>s+x.amt,0)||1;
+ const seg=[[b.e.paUsedOnProp,'#ffffff55','Personal Allowance 0%']].concat(b.e.bands.map((x,i)=>[x.amt,BANDCOL[i],`${['Basic','Higher','Additional'][i]} ${Math.round(x.rate*100)}%`]));
+ $('ltBar').innerHTML=seg.filter(s=>s[0]>0).map(s=>`<i style="width:${s[0]/tot*100}%;background:${s[1]}"></i>`).join('');
+ $('ltKey').innerHTML=seg.filter(s=>s[0]>0).map(s=>`<span><i style="background:${s[1]}"></i>${s[2]}: ${gbp(s[0])}</span>`).join('')||'';
+ let o=row('Rent received',gbp(R.rent),`${R.sh<1?`Your ${Math.round(R.sh*100)}% share of `:''}${n('ltMonths')} months at ${gbp(n('ltRent'))} a month.`);
+ const other=R.methods.find(m=>m!==b);
+ o+=row(b.key==='costs'?'Allowable costs':b.name,'−'+gbp(b.deduct),b.key==='costs'?`Agent, repairs, insurance and other running costs. This beats the ${other.name} by ${gbp(other.tax-b.tax)} of tax${other.tax-b.tax<1?' (they come out the same)':''}.`:`Better than claiming your ${gbp(R.exp)} of costs${R.interest?` and interest relief`:''}, saving ${gbp(other.tax-b.tax)} of tax. You can't also claim costs or mortgage interest relief.`);
+ o+=row('Taxable rental profit',gbp(b.profit),'Added on top of your other income of '+gbp(R.other)+', so it is taxed at your highest rates.');
+ b.e.bands.forEach((x,i)=>{if(x.amt>0)o+=row(`${['Basic','Higher','Additional'][i]} rate ${Math.round(x.rate*100)}%`,gbp(x.tax),`${gbp(x.amt)} of your profit falls in this band.`)});
+ if(b.xo>0.5)o+=row('Personal Allowance lost',gbp(b.xo),`Your total income goes over £100,000, so you lose £1 of allowance for every £2 above it. The extra tax on your other income is caused by the rent.`);
+ if(b.e.paUsedOnProp>0)o+=row('Personal Allowance used','£0',`${gbp(b.e.paUsedOnProp)} of profit is covered by the part of your ${gbp(b.e.pa)} allowance your other income didn't use.`);
+ if(b.key==='costs'&&b.fin>0)o+=row(`Mortgage interest relief (${Math.round(Y.fin*100)}%)`,'−'+gbp(b.credit),`${Math.round(Y.fin*100)}% of ${gbp(b.fin-b.unrelieved)} of interest. It's a tax credit, not a deduction, so higher-rate taxpayers get less relief than the tax they pay on it.`);
+ o+=row('Tax on your rent',gbp(b.tax),b.tax<0?'The interest relief also reduces the tax on your other income.':`Extra tax caused by your rent, for ${Y.label}.`);
+ o+=row('What you keep after everything',gbp(keep),`Rent minus costs, ${gbp(R.interest)} of mortgage interest and tax: ${gbp(keep/12)} a month.`,keep>=0?'good':'warn');
+ if(yr!==2027&&b.tax>0){const N=compute(2027);const d=N.best.tax-b.tax;o+=row('Same figures in 2027/28',gbp(N.best.tax),`Property rates rise to 22/42/47% from 6 April 2027, with relief at 22%: ${d>=0?gbp(d)+' more':gbp(-d)+' less'} a year.`,d>0?'warn':'')}
+ $('ltOut').innerHTML=o;
+ // flags
+ const f=[];
+ if(taxN>0)f.push(`<b>Pay by ${Y.due}.</b> Set aside about ${gbp(taxN/12)} a month (${gbp(taxN/52)} a week).${taxN>1000?` As the bill is over £1,000 you'll probably also pay two payments on account of ${gbp(taxN/2)} each towards next year, on ${Y.due} and ${Y.poa}, unless most of your tax is already taken through PAYE.`:''}`);
+ if(b.key==='costs'&&b.unrelieved>1)f.push(`<b>${gbp(b.unrelieved)} of interest not used this year.</b> It carries forward to next year's calculation; enter it in "unrelieved interest" then.`);
+ if(b.key==='costs'&&b.loss>0)f.push(`<b>Rental loss of ${gbp(b.loss)}.</b> It carries forward against future rental profits, not against your salary or pension.`);
+ const gross=R.rent;
+ if(gross>50000)f.push('<b>Making Tax Digital applies now.</b> Gross property income over £50,000 means quarterly digital updates from April 2026.');
+ else if(gross>30000)f.push('<b>Making Tax Digital from April 2027.</b> Gross property income over £30,000 will need quarterly digital updates.');
+ else if(gross>20000)f.push('<b>Making Tax Digital from April 2028.</b> Gross property income over £20,000 will need quarterly digital updates.');
+ if(R.other+b.profit>100000&&R.other+b.profit<125140)f.push('<b>Your Personal Allowance is being reduced.</b> Income between £100,000 and £125,140 loses £1 of allowance for every £2, an effective 60% rate. Pension contributions can bring it back.');
+ if(R.sh===1&&b.tax>2000)f.push('<b>Married or in a civil partnership?</b> If your partner pays a lower rate, owning jointly could cut the tax. Moving a share between spouses is usually free of Capital Gains Tax, but take advice on mortgage and Stamp Duty first.');
+ $('ltFlags').innerHTML=f.map(x=>`<li>${x}</li>`).join('');
+ document.querySelectorAll('#ltType button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===st.type));
+};
+ids.forEach(k=>$(k).addEventListener('input',()=>{save();render()}));
+$('ltYear').addEventListener('change',()=>{save();render()});
+$('ltType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.type=b.dataset.v;save();render()});
+$('ltAdd').addEventListener('click',()=>{if(!last)return;const b=last.best,keep=last.rent-last.exp-last.interest-b.tax;
+ window.dispatchEvent(new CustomEvent('plan-add-income',{detail:{n:'Rental income after tax (from landlord calculator)',m:Math.round(keep/12)}}));
+ $('ltMsg').textContent=`Added ${gbp(keep/12)} a month to My plan's income. Check its start and end ages there.`});
+render();
+}
+</script>
+<script>
+{
+const FUNDS=[{"id": "MM", "n": "Royal London Short Term Money Market", "t": "Money market", "u": "https://www.fidelity.co.uk/factsheet-data/factsheet/GB00B8XYYQ86/key-statistics", "y": [0.3, 0.24, 0.65, 0.73, 0.07, 0.03, 2.27, 5.2, 5.13], "a3": 4.4, "a5": 2.7, "f": 3.8, "note": "Years to 31 March; Fidelity"}, {"id": "IS15", "n": "iShares £ Corp Bond 0-5yr (IS15)", "t": "Short-dated bonds", "u": "https://www.justetf.com/uk/etf-profile.html?isin=IE00B4L5ZG21", "y": [1.76, -0.48, 4.54, 3.38, -0.84, -6.09, 7.15, 4.89, 6.24], "a3": 4.3, "a5": 2.2, "f": 4.5, "note": ""}, {"id": "IGLT", "n": "iShares Core UK Gilts (IGLT)", "t": "UK government bonds", "u": "https://www.ishares.com/uk/individual/en/products/251806/IGLT", "y": [1.39, 0.53, 6.7, 8.08, -5.03, -23.71, 3.56, -3.33, 4.69], "a3": 2.4, "a5": -4.8, "f": 4.5, "note": ""}, {"id": "INXG", "n": "iShares £ Index-Linked Gilts (INXG)", "t": "Inflation-linked gilts", "u": "https://www.ishares.com/uk/individual/en/products/251717/ishares-indexlinked-gilts-ucits-etf", "y": [2.45, -0.39, 6.34, 11.31, 4.01, -34.48, 0.61, -8.59, 1.33], "a3": -2.5, "a5": -7.8, "f": 3.5, "note": "Index calendar returns, iShares; 3/5 yrs to 31 Mar 2026"}, {"id": "VWRL", "n": "Vanguard FTSE All-World (VWRL)", "t": "Global shares", "u": "https://www.vanguard.co.uk/uk-fund-directory/product/etf/equity/9505/ftse-all-world-ucits-etf-usd-distributing", "y": [13.22, -4.7, 22.03, 12.13, 20.04, -8.44, 15.61, 19.59, 13.99], "a3": 16.5, "a5": 10.3, "f": 6.5, "note": ""}, {"id": "VUSA", "n": "Vanguard S&P 500 (VUSA)", "t": "US shares", "u": "https://www.justetf.com/uk/etf-profile.html?isin=IE00B3XXRP09", "y": [10.69, -0.1, 26.53, 13.65, 30.98, -9.02, 19.81, 27.33, 9.39], "a3": 17.4, "a5": 11.5, "f": 6.5, "note": ""}, {"id": "IUKD", "n": "iShares UK Dividend (IUKD)", "t": "UK equity income", "u": "https://www.ishares.com/uk/individual/en/products/251807/ishares-uk-dividend-ucits-etf", "y": [6.92, -14.11, 18.86, -17.92, 23.43, -1.44, 5.81, 12.27, 32.12], "a3": 21.2, "a5": 13.1, "f": 6.0, "note": ""}, {"id": "INFR", "n": "iShares Global Infrastructure (INFR)", "t": "Infrastructure", "u": "https://www.ishares.com/uk/individual/en/products/251809/ishares-global-infrastructure-ucits-etf-infr", "y": [4.23, 3.61, 20.12, -5.27, 18.61, 5.25, -5.53, 10.76, 5.13], "a3": 12.3, "a5": 7.1, "f": 6.0, "note": ""}, {"id": "SGLN", "n": "iShares Physical Gold (SGLN)", "t": "Gold", "u": "https://www.justetf.com/uk/etf-profile.html?isin=IE00B4ND3602", "y": [1.68, 4.36, 14.63, 19.93, -2.82, 11.84, 7.24, 28.2, 53.66], "a3": 21.3, "a5": 16.4, "f": 3.0, "note": ""}];
+const $=id=>document.getElementById(id);
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+const K=v=>v>=1e6?'£'+(v/1e6).toFixed(2)+'m':v>=1e4?'£'+Math.round(v/1000)+'k':gbp(v);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const YRS=[2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const PRESETS={'Cautious':{MM:20,IS15:30,IGLT:20,VWRL:20,IUKD:10},'Balanced':{MM:10,IS15:20,IGLT:10,VWRL:40,IUKD:10,INFR:10},'Adventurous':{IS15:10,VWRL:60,IUKD:10,INFR:10,SGLN:10},'All global shares':{VWRL:100},'Cash-like':{MM:100}};
+const st={basis:'p9',w:{...PRESETS.Balanced},preset:'Balanced'};
+try{const s=JSON.parse(localStorage.getItem('ci-scen'));if(s&&s.w){Object.assign(st,s);['scAmt','scMon','scYrs','scFee'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}}catch(e){}
+const save=()=>{try{const o={basis:st.basis,w:st.w,preset:st.preset};['scAmt','scMon','scYrs','scFee'].forEach(k=>o[k]=$(k).value);localStorage.setItem('ci-scen',JSON.stringify(o))}catch(e){}};
+const pc=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';
+const renderFunds=()=>{
+ $('scFunds').innerHTML=FUNDS.map(f=>{const worst=Math.min(...f.y);return `<tr><td><a href="${esc(f.u)}">${esc(f.n)}</a><small>${esc(f.t)}${f.note?' · '+esc(f.note):''}</small></td><td class="r nw ${f.a3<0?'neg':''}">${pc(f.a3)}</td><td class="r nw ${f.a5<0?'neg':''}">${pc(f.a5)}</td><td class="r nw ${worst<0?'neg':''}">${pc(worst)} <small>${YRS[f.y.indexOf(worst)]}</small></td><td class="r"><input type="number" min="0" max="100" step="5" data-f="${f.id}" aria-label="Percentage in ${esc(f.n)}" value="${st.w[f.id]||0}"></td></tr>`}).join('');
+ $('scPresets').innerHTML=Object.keys(PRESETS).map(p=>`<button type="button" data-p="${p}" aria-pressed="${st.preset===p}">${p}</button>`).join('');
+ document.querySelectorAll('#scBasis button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.basis));
+};
+// seeded normal
+const rng=seed=>{let s=seed;return()=>{s=s*16807%2147483647;return s/2147483647}};
+const normal=r=>{let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const calc=()=>{
+ const tot=Object.values(st.w).reduce((a,b)=>a+(+b||0),0);
+ $('scSum').innerHTML=tot===100?'Your mix adds up to <b>100%</b>.':`Your mix adds up to <b class="bad">${tot}%</b>. ${tot?'It is scaled to 100% in the results.':'Add some percentages to see results.'}`;
+ if(!tot)return null;
+ const w=FUNDS.map(f=>(+st.w[f.id]||0)/tot);
+ const rate=f=>f.id==='MM'?f.f/100:null;
+ const yearly=YRS.map((_,i)=>FUNDS.reduce((s,f,j)=>s+w[j]*(rate(f)!=null?rate(f):f.y[i]/100),0));
+ const yearlyHist=YRS.map((_,i)=>FUNDS.reduce((s,f,j)=>s+w[j]*f.y[i]/100,0));
+ const geo=a=>Math.pow(a.reduce((p,r)=>p*(1+r),1),1/a.length)-1;
+ const mean=yearly.reduce((a,b)=>a+b,0)/yearly.length;
+ const sd=Math.max(.005,Math.sqrt(yearly.reduce((a,b)=>a+(b-mean)**2,0)/(yearly.length-1)));
+ let mu=st.basis==='p9'?geo(yearly):st.basis==='p5'?geo(yearly.slice(4)):FUNDS.reduce((s,f,j)=>s+w[j]*f.f/100,0);
+ const fee=(+$('scFee').value||0)/100;mu=(1+mu)*(1-fee)-1;
+ const A=Math.max(0,+$('scAmt').value||0),M=Math.max(0,+$('scMon').value||0),Y=Math.min(10,Math.max(1,Math.round(+$('scYrs').value||3)));
+ const N=Y*12,P=2000,r=rng(12345),m=Math.log(1+mu)/12,s=sd/Math.sqrt(12);
+ const paths=[];const atM=Array.from({length:N+1},()=>[]);
+ for(let p=0;p<P;p++){let v=A;atM[0].push(v);for(let t=1;t<=N;t++){v=(v+M)*Math.exp(m+s*normal(r));atM[t].push(v)}paths.push(v)}
+ const q=(arr,x)=>{const a=[...arr].sort((a,b)=>a-b);return a[Math.min(a.length-1,Math.floor(x*a.length))]};
+ const bands=atM.map(a=>({p10:q(a,.1),p25:q(a,.25),p50:q(a,.5),p75:q(a,.75),p90:q(a,.9)}));
+ const cashR=(+((window.__siteData&&window.__siteData.best_1yr)||5.32))/100;
+ const cash=[A];for(let t=1;t<=N;t++)cash.push((cash[t-1]+M)*Math.pow(1+cashR,1/12));
+ const paid=Array.from({length:N+1},(_,t)=>A+M*t);
+ const end=bands[N],paidEnd=paid[N],cashEnd=cash[N];
+ const pLoss=paths.filter(v=>v<paidEnd).length/P,pCash=paths.filter(v=>v>cashEnd).length/P;
+ // history windows
+ const hist=[];for(let s0=0;s0+Y<=YRS.length;s0++){let v=A;for(let k=0;k<Y;k++){v=(v+12*M)*(1+yearlyHist[s0+k])*(1-fee)}hist.push({from:YRS[s0],to:YRS[s0+Y-1],v})}
+ return {w,yearly,mu,sd,A,M,Y,N,bands,cash,paid,end,paidEnd,cashEnd,pLoss,pCash,hist,cashR,fee};
+};
+const svg=$('scChart');let R=null;
+const draw=()=>{if(!R){svg.innerHTML='';return}
+ const W=svg.clientWidth,H=svg.clientHeight,L=W<520?48:62,Rr=12,T=16,B=26,nar=W<520;
+ const max=Math.max(...R.bands.map(b=>b.p90),...R.cash)*1.06,min=Math.min(...R.bands.map(b=>b.p10),R.A*0.98)*0.94;
+ const x=t=>L+(W-L-Rr)*t/R.N,y=v=>T+(H-T-B)*(1-(v-min)/(max-min));
+ let g='';for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${K(v)}</text>`}
+ for(let yr=0;yr<=R.Y;yr++){if(nar&&R.Y>5&&yr%2)continue;g+=`<text x="${x(yr*12)}" y="${H-6}" text-anchor="middle">${yr===0?'Now':yr+'y'}</text>`}
+ const area=(a,b,c)=>`<polygon fill="${c}" points="${R.bands.map((d,t)=>`${x(t)},${y(d[a])}`).join(' ')} ${R.bands.map((d,t)=>`${x(t)},${y(d[b])}`).reverse().join(' ')}"/>`;
+ g+=area('p90','p10','#cfe6ff')+area('p75','p25','#7fb6f5');
+ const line=(arr,c,wd,dash='')=>`<polyline fill="none" stroke="${c}" stroke-width="${wd}" stroke-dasharray="${dash}" points="${arr.map((v,t)=>`${x(t)},${y(v)}`).join(' ')}"/>`;
+ g+=line(R.paid,'var(--mute)',1.5,'4 4')+line(R.cash,'#ff9f43',2.5)+line(R.bands.map(b=>b.p50),'#0a2f6b',3);
+ const ex=x(R.N);g+=`<text x="${ex-6}" y="${y(R.end.p50)-8}" text-anchor="end" style="fill:#0a2f6b;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:4px">${K(R.end.p50)}</text>`;
+ svg.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const render=()=>{
+ R=calc();renderFunds();
+ const bn={p9:'Uses the mix\'s average yearly return from 2017 to 2025, a strong period for shares and gold and a poor one for gilts.',p5:'Uses 2021 to 2025 only, which includes the 2022 bond crash and the 2023 to 2025 share rally.',fwd:'Uses our own cautious long-run estimates (for example 6.5% a year for global shares, 4.5% for gilts and short bonds, 3.8% for money market), not fund data. Ups and downs still come from 2017 to 2025.'};
+ bn.p9+=' The money market fund always uses today\'s rate of about 3.8%, because rates were near zero for much of that time.';bn.p5+=' The money market fund uses today\'s rate of about 3.8%.';
+ $('scBasisNote').textContent=bn[st.basis];
+ if(!R){$('scMid').textContent='–';$('scVerdict').textContent='Choose a mix below.';$('scOut').innerHTML='';$('scKp').innerHTML='';$('scHist').innerHTML='';draw();return}
+ const e=R.end,yl=R.Y===1?'1 year':R.Y+' years';$('scYrsL').textContent=yl;
+ $('scMid').textContent=gbp(e.p50);
+ const gain=e.p50-R.paidEnd,vsCash=e.p50-R.cashEnd;
+ $('scVerdict').textContent=`Typically you'd have ${gbp(e.p50)}, ${gain>=0?gbp(gain)+' more than':gbp(-gain)+' less than'} you paid in, and ${vsCash>=0?gbp(vsCash)+' more':gbp(-vsCash)+' less'} than in the best fixed-rate cash account. In a bad run of years (1 in 10) you'd have ${gbp(e.p10)}.`;
+ const row=(t,v,ex,c='')=>`<dt>${t}<small>${ex}</small></dt><dd class="${c}">${v}</dd>`;
+ $('scOut').innerHTML=row('Paid in',gbp(R.paidEnd),`${gbp(R.A)} now${R.M?` plus ${gbp(R.M)} a month`:''}.`)
+  +row('Bad case (1 in 10)',gbp(e.p10),'Only 1 in 10 outcomes in the model were lower than this.',e.p10<R.paidEnd?'warn':'')
+  +row('Good case (1 in 10)',gbp(e.p90),'Only 1 in 10 outcomes were higher.','good')
+  +row('In cash instead',gbp(R.cashEnd),`At ${(R.cashR*100).toFixed(2)}% a year, today's best 1-year fixed rate. Tax on interest not deducted.`)
+  +row('Expected return used',(R.mu*100).toFixed(1)+'% a year',`After ${(R.fee*100).toFixed(2)}% charges. Typical yearly swing: about ±${(R.sd*100).toFixed(0)}%.`);
+ const pct=v=>Math.round(v*100)+'%';
+ $('scKp').innerHTML=[[gbp(e.p50),'Typical value',''],[gbp(e.p10),'Bad case, 1 in 10','lo'],[gbp(e.p90),'Good case, 1 in 10','hi'],[pct(R.pLoss),'Chance of ending below what you paid in',R.pLoss>.2?'lo':''],[pct(R.pCash),'Chance of beating cash',R.pCash>.6?'hi':'']].map(([v,l,c])=>`<div><strong class="${c}">${v}</strong><span>${l}</span></div>`).join('');
+ if(R.hist.length){const s=[...R.hist].sort((a,b)=>a.v-b.v),w=s[0],b=s[s.length-1];
+  const lab=h=>R.Y===1?`${h.from}`:`${h.from} to ${h.to}`;
+  $('scHist').innerHTML=`<div><b>${gbp(b.v)}</b><span>Best: invested ${lab(b)}</span></div><div><b class="${w.v<R.paidEnd?'neg':''}" style="${w.v<R.paidEnd?'color:var(--coral)':''}">${gbp(w.v)}</b><span>Worst: invested ${lab(w)}</span></div><div><b>${R.hist.filter(h=>h.v>R.paidEnd).length} of ${R.hist.length}</b><span>${R.Y}-year periods ended above what was paid in</span></div>`}
+ else $('scHist').innerHTML=`<div><span>Not enough history for ${R.Y}-year periods; the data covers 2017 to 2025.</span></div>`;
+ draw();
+};
+$('scFunds').addEventListener('input',e=>{const i=e.target.closest('input[data-f]');if(!i)return;st.w[i.dataset.f]=Math.max(0,+i.value||0);st.preset='';save();const f=document.activeElement&&document.activeElement.dataset.f;render();if(f){const n=document.querySelector(`#scFunds input[data-f="${f}"]`);if(n){n.focus();const l=n.value.length;try{n.setSelectionRange(l,l)}catch(err){}}}});
+$('scPresets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.w={...PRESETS[b.dataset.p]};st.preset=b.dataset.p;save();render()});
+$('scBasis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.basis=b.dataset.v;save();render()});
+['scAmt','scMon','scYrs','scFee'].forEach(k=>$(k).addEventListener('input',()=>{save();render()}));
+render();
+}
+</script>
+<script>
+{
 const pages=[...document.querySelectorAll('[data-page]')],names=new Set(pages.map(p=>p.dataset.page));
 const navs=[...document.querySelectorAll('#nav a')];
 let pendingSub=null,pendingTab=null;
 const show=()=>{const h=location.hash.slice(1),pg=names.has(h)?h:'home';
  pages.forEach(p=>p.hidden=p.dataset.page!==pg);
  navs.forEach(a=>{if(a.getAttribute('href')==='#'+pg&&!a.classList.contains('logo'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=pg==='home'?'Cash and Ideas':(navs.find(a=>a.getAttribute('href')==='#'+pg&&!a.classList.contains('logo'))?.textContent||'')+' | Cash and Ideas';
+ const GRP={rates:['Short-term cash','Best rates'],calc:['Short-term cash','Calculator'],timeline:['Short-term cash','Match your timeline'],ideas:['Medium-term investing','Investment ideas'],plan:['Long-term planning','My plan'],landlord:['Long-term planning','Rental income tax calculator'],dates:['All options','Key dates']};
+ const cr=document.getElementById('crumb');if(GRP[pg]){cr.hidden=false;cr.innerHTML='<a href="#home">Home</a> › '+GRP[pg][0]+' › <b>'+GRP[pg][1]+'</b>'}else cr.hidden=true;
+ document.title=pg==='home'?'Cash and Ideas':((GRP[pg]?GRP[pg][1]:''))+' | Cash and Ideas';
  requestAnimationFrame(()=>{
   if(pendingTab){const b=[...document.querySelectorAll('#tabs button')].find(x=>x.textContent===pendingTab);b?.click()}
   const el=pendingSub&&document.getElementById(pendingSub);

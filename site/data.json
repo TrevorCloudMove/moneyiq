@@ -113,28 +113,32 @@
      "Ziraat Bank (via Raisin)",
      "1 Year Fixed Term Deposit",
      "5.32%",
-     "£1,000 to £120,000; no access until maturity"
+     "£1,000 to £120,000; no access until maturity",
+     "https://raisin.co.uk/bank/ziraat-bank/ZIR001"
     ],
     [
      "United Trust Bank",
      "UTB 1 Year Bond",
      "5.31%",
-     "Minimum £5,000"
+     "Minimum £5,000",
+     "https://www.utbank.co.uk/?p=291"
     ],
     [
      "Morgan Stanley (via Raisin)",
      "1 Year Fixed Term Deposit",
      "5.30%",
-     "Via Raisin platform"
+     "Via Raisin platform",
+     "https://raisin.com/en-gb/savings-accounts/fixed-rate-bonds/1-year/"
     ],
     [
      "Hampshire Trust Bank",
      "6 Month Bond Issue 30",
      "4.71%",
-     "From £1; good for money needed within 6 months"
+     "From £1; good for money needed within 6 months",
+     "https://www.htb.co.uk/personal-savings/fixed-rate-accounts"
     ]
    ],
-   "note": "MoneySuperMarket 30 Nov 2026 and money.co.uk Dec 2026. Interest is taxable outside an ISA. With rates rising, a shorter fix keeps your options open."
+   "note": "MoneySuperMarket 30 Nov 2026 and money.co.uk Dec 2026. Interest is taxable outside an ISA. With rates rising, a shorter fix keeps your options open. Apply links go to each provider’s own page; check the rate there before you apply, as fixed rates change often."
   },
   "Cash ISAs": {
    "rows": [
@@ -142,13 +146,15 @@
      "Kent Reliance",
      "1 Year Exclusive Fixed Rate Cash ISA - Issue 10",
      "5.06%",
-     "Tax-free; check transfers in"
+     "Tax-free; check transfers in",
+     "https://www.kentreliance.co.uk/products/isas/cash-isa-fixed-rate-1-year"
     ],
     [
      "Tandem Bank",
      "Fixed Rate Cash ISA (1 year)",
      "5.03%",
-     "App only; from £0"
+     "App only; from £0",
+     "https://www.tandem.co.uk/save/fixed-rate-cash-isa"
     ],
     [
      "UBL UK",
@@ -169,7 +175,7 @@
      "Minimum £2,000"
     ]
    ],
-   "note": "Moneyfacts 20 Nov and Which? 9 Nov 2026. For a higher-rate taxpayer a 5.06% ISA is worth the same as about 8.4% in a taxable account once the £500 allowance is used up."
+   "note": "Moneyfacts 20 Nov and Which? 9 Nov 2026. For a higher-rate taxpayer a 5.06% ISA is worth the same as about 8.4% in a taxable account once the £500 allowance is used up. Apply links are shown for the 1-year ISAs."
   },
   "NS&I": {
    "rows": [
