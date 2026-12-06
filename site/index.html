@@ -408,6 +408,8 @@ input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid v
 .ed input.n{width:6.5em;text-align:right}.ed input.a{width:4.2em;text-align:right}.ed input.t{min-width:11em}
 .ed .x{min-height:40px;width:40px;padding:0;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
 .ed .add{margin-top:6px}
+.ed small.linked{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}.ed small.linked a{color:var(--g2)}
+.ed input[readonly]{background:var(--panel);color:var(--mute)}
 .sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
 .sets label{font-size:14px}
 .chk ul{list-style:none;padding:0;margin:0}
@@ -497,8 +499,8 @@ goal,New car,one-off,20000,,,62,62</pre>
 <details><summary>CSV columns and allowed values</summary>
 <div class="scroll"><table><thead><tr><th>section</th><th>name</th><th>type</th><th>value</th><th>monthly</th><th>growth</th><th>from_age</th><th>to_age</th></tr></thead><tbody>
 <tr><td>setting</td><td>age, retire, end, inflation, pension_tax, spend_order</td><td></td><td>number, or cash / pension for spend_order</td><td></td><td></td><td></td><td></td></tr>
-<tr><td>holding</td><td>your label</td><td>cash, cash isa, s&amp;s isa, shares, pension, gold</td><td>£ value now</td><td>£ added a month</td><td>% a year</td><td></td><td></td></tr>
-<tr><td>income</td><td>your label</td><td></td><td>£ a month</td><td></td><td></td><td>start age</td><td>end age</td></tr>
+<tr><td>holding</td><td>your label</td><td>cash, cash isa, s&amp;s isa, shares, pension, gold, property</td><td>£ value now</td><td>£ added a month</td><td>% a year</td><td></td><td></td></tr>
+<tr><td>income</td><td>your label</td><td>blank, or landlord to link to the landlord calculator</td><td>£ a month</td><td></td><td></td><td>start age</td><td>end age</td></tr>
 <tr><td>inflow</td><td>your label</td><td></td><td>£ once</td><td></td><td></td><td>age received</td><td></td></tr>
 <tr><td>goal</td><td>your label</td><td>one-off or monthly</td><td>£ (or £ a month)</td><td></td><td></td><td>start age</td><td>end age</td></tr>
 </tbody></table></div>
@@ -512,7 +514,7 @@ goal,New car,one-off,20000,,,62,62</pre>
 <h3>Goals</h3><div class="scroll"><table><thead><tr><th>Goal</th><th class="r">Age</th><th class="r">Cost</th><th>Status</th></tr></thead><tbody id="pgoals"></tbody></table></div>
 <h3>Where you'll be, by age</h3>
 <div class="stepsel" id="pstep"></div>
-<div class="scroll"><table><thead><tr><th>Age</th><th class="r">Cash</th><th class="r">ISA</th><th class="r">Shares</th><th class="r">Pension</th><th class="r">Total</th></tr></thead><tbody id="pmile"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Age</th><th class="r">Cash</th><th class="r">ISA</th><th class="r">Shares</th><th class="r">Pension</th><th class="r">Property</th><th class="r">Total</th></tr></thead><tbody id="pmile"></tbody></table></div>
 </div>
 </div>
 </div></section>
@@ -772,7 +774,7 @@ goal,New car,one-off,20000,,,62,62</pre>
 <div class="bandkey" id="ltKey"></div>
 <dl id="ltOut"></dl>
 <ul class="flags" id="ltFlags"></ul>
-<button class="btn2" id="ltAdd" type="button">Add what you keep to My plan</button>
+<button class="btn2" id="ltAdd" type="button">Use this as rental income in My plan</button>
 <p id="ltMsg" aria-live="polite"></p>
 <p>Estimate only. It assumes your other income is taxed first and has no Scottish rates, savings or dividend income, Gift Aid or pension contributions. Check with HMRC or an accountant before you file.</p>
 </div>
@@ -987,8 +989,8 @@ $('cards').innerHTML=ideas.map(d=>`<div class="card"><h3>${esc(d[0])}</h3><p>${e
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K=v=>{v=Math.round(v);const a=Math.abs(v);return (v<0?'-':'')+(a>=1e6?'£'+(a/1e6).toFixed(2)+'m':a>=1e4?'£'+Math.round(a/1000)+'k':'£'+a.toLocaleString('en-GB'))};
-const TYPES={cash:'Cash',cisa:'Cash ISA',isa:'S&S ISA',gia:'Shares (no wrapper)',pen:'Pension',gold:'Gold'};
-const BK=[['cash','Cash and cash ISAs','#b8dcff'],['isa','S&S ISAs','#2457c5'],['gia','Shares outside ISA','#3d8bfd'],['pen','Pensions','#14b8a6'],['gold','Gold','#d9a520']];
+const TYPES={cash:'Cash',cisa:'Cash ISA',isa:'S&S ISA',gia:'Shares (no wrapper)',pen:'Pension',gold:'Gold',prop:'Property equity (not spent)'};
+const BK=[['cash','Cash and cash ISAs','#b8dcff'],['isa','S&S ISAs','#2457c5'],['gia','Shares outside ISA','#3d8bfd'],['pen','Pensions','#14b8a6'],['prop','Property equity','#9b8afb'],['gold','Gold','#d9a520']];
 const bucket=t=>t==='cisa'?'cash':t;
 const BLANK={age:60,retire:67,end:95,infl:3,tax:15,order:'cash',step:5,hold:[],inc:[],lump:[],goals:[]};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -996,6 +998,8 @@ let S;try{S=JSON.parse(localStorage.getItem('ci-plan'))}catch(e){}
 if(!S||!Array.isArray(S.hold)||S.ex)S=clone(BLANK);
 const save=()=>{try{localStorage.setItem('ci-plan',JSON.stringify(S))}catch(e){}};
 const on=(r,a)=>a>=+r.from&&a<=+r.to;
+const ltKeep=()=>{const v=window.__ltKeepMonthly;if(typeof v==='number'&&isFinite(v))return v;try{const s=+localStorage.getItem('ci-landlord-keep');if(isFinite(s))return s}catch(e){}return 0};
+const incM=r=>r.src==='landlord'?ltKeep():(+r.m||0);
 
 const sim=(shift,incOver)=>{
  const H=S.hold.map(h=>({t:h.t,v:+h.v||0,c:+h.c||0,g:+h.g||0}));
@@ -1006,7 +1010,7 @@ const sim=(shift,incOver)=>{
   H[ci].v+=S.lump.filter(l=>+l.age===a).reduce((s,l)=>s+(+l.v||0),0);
   const lumpNeed=S.goals.filter(g=>g.k==='lump'&&on(g,a)).reduce((s,g)=>s+(+g.v||0),0);
   const incNeed=incOver!=null?(a>=+S.retire?incOver*12:0):S.goals.filter(g=>g.k==='inc'&&on(g,a)).reduce((s,g)=>s+12*(+g.v||0),0);
-  const other=S.inc.filter(r=>on(r,a)).reduce((s,r)=>s+12*(+r.m||0),0);
+  const other=S.inc.filter(r=>on(r,a)).reduce((s,r)=>s+12*incM(r),0);
   let need=lumpNeed+incNeed-other,pen=0;
   if(need<0){H[ci].v-=need;need=0}
   for(const t of ord){if(need<=0.5)break;if(t==='pen'&&a<57)continue;
@@ -1016,8 +1020,8 @@ const sim=(shift,incOver)=>{
   if(need>1){short[a]=need;if(first===null)first=a}
   if(a<+S.retire)H.forEach(h=>h.v+=12*h.c);
   H.forEach(h=>{h.v=Math.max(0,h.v*(1+(h.g-(+S.infl||0)+shift)/100))});
-  const b={cash:0,isa:0,gia:0,pen:0,gold:0};H.forEach(h=>b[bucket(h.t)]+=h.v);
-  rows.push({a,b,tot:b.cash+b.isa+b.gia+b.pen+b.gold,need:lumpNeed+incNeed-other,pen,short:short[a]||0});
+  const b={cash:0,isa:0,gia:0,pen:0,gold:0,prop:0};H.forEach(h=>b[bucket(h.t)]+=h.v);
+  rows.push({a,b,tot:b.cash+b.isa+b.gia+b.pen+b.gold+b.prop,need:lumpNeed+incNeed-other,pen,short:short[a]||0});
  }
  return {rows,short,first};
 };
@@ -1030,7 +1034,7 @@ const renderEd=()=>{
  $('ped').innerHTML=`<h3>Starting point</h3><p class="tipx"><b>Tip:</b> start with your age today and the age you want to stop work. Plan to 95 or 100, since running out at 85 is the bigger risk. Long-run UK inflation is about 2% to 3%. For tax on pension withdrawals, 10% to 15% suits most basic-rate taxpayers, because the first 25% usually comes out tax-free. Use 25% to 30% if you'll pay higher-rate tax.</p><div class="sets">${sets.map(([k,l])=>`<label for="ps-${k}">${l}<input id="ps-${k}" type="number" data-p="${k}" value="${esc(S[k])}"></label>`).join('')}
  <label for="ps-order">Spend from<select id="ps-order" data-p="order"><option value="cash"${S.order==='cash'?' selected':''}>Cash, shares, ISA, then pension</option><option value="pen"${S.order==='pen'?' selected':''}>Pension first, keep ISAs</option></select></label></div>
  <h3>What you own</h3><p class="tipx"><b>Tip:</b> take values from your latest statements or app. Add one row per account, or group similar ones. Under "Add £/mth", put what you pay in each month until you retire, including employer pension contributions. Typical growth before inflation: cash 4% to 4.5%, bonds 4% to 5%, a mixed fund 5% to 6%, global shares 6% to 7%. Lower them if you want to be cautious. A final-salary pension doesn't go here: add it under income.</p><div class="scroll"><table><thead><tr><th>Holding</th><th>Type</th><th class="r">Value £</th><th class="r">Add £/mth</th><th class="r">Growth %</th><th></th></tr></thead><tbody>${S.hold.map((h,i)=>`<tr><td>${cell(`hold.${i}.n`,h.n,'t','t')}</td><td><select data-p="hold.${i}.t" aria-label="Type">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}"${h.t===k?' selected':''}>${l}</option>`).join('')}</select></td><td>${cell(`hold.${i}.v`,h.v,'n')}</td><td>${cell(`hold.${i}.c`,h.c,'n')}</td><td>${cell(`hold.${i}.g`,h.g,'a')}</td><td>${rmBtn('hold',i)}</td></tr>`).join('')}${S.hold.length?'':'<tr class="egrow"><td colspan="6">Example: Workplace pension · Pension · £180,000 · £600 a month · 5.5%. Press “Add holding” to add your first pot.</td></tr>'}</tbody></table></div><button class="btn add" data-add="hold">Add holding</button>
- <h3>Income you'll receive</h3><p class="tipx"><b>Tip:</b> enter take-home amounts per month in today's money. Check your State Pension amount and age at gov.uk/check-state-pension (the full new State Pension is about £1,045 a month in 2026/27). For rent, use profit after mortgage, agent fees and repairs. For a final-salary pension, use the yearly figure from your statement divided by 12.</p><div class="scroll"><table><thead><tr><th>Source</th><th class="r">£/month</th><th class="r">From age</th><th class="r">To age</th><th></th></tr></thead><tbody>${S.inc.map((r,i)=>`<tr><td>${cell(`inc.${i}.n`,r.n,'t','t')}</td><td>${cell(`inc.${i}.m`,r.m,'n')}</td><td>${cell(`inc.${i}.from`,r.from,'a')}</td><td>${cell(`inc.${i}.to`,r.to,'a')}</td><td>${rmBtn('inc',i)}</td></tr>`).join('')}${S.inc.length?'':'<tr class="egrow"><td colspan="5">Example: State Pension · £1,045 a month · from 67 to 95. Press “Add income” to add one.</td></tr>'}</tbody></table></div><button class="btn add" data-add="inc">Add income</button>
+ <h3>Income you'll receive</h3><p class="tipx"><b>Tip:</b> enter take-home amounts per month in today's money. Check your State Pension amount and age at gov.uk/check-state-pension (the full new State Pension is about £1,045 a month in 2026/27). For rental property, use <b>Add rental income from landlord calculator</b>: it fills in what you keep after costs, mortgage interest and tax, and updates whenever you change the calculator. Add the properties themselves under What you own as Property equity if you want them in your net worth. For a final-salary pension, use the yearly figure from your statement divided by 12.</p><div class="scroll"><table><thead><tr><th>Source</th><th class="r">£/month</th><th class="r">From age</th><th class="r">To age</th><th></th></tr></thead><tbody>${S.inc.map((r,i)=>`<tr><td>${cell(`inc.${i}.n`,r.n,'t','t')}${r.src==='landlord'?'<small class="linked">Linked to the <a href="#landlord">landlord calculator</a></small>':''}</td><td>${r.src==='landlord'?`<input class="n" type="number" value="${Math.round(ltKeep())}" readonly aria-label="Rental income per month, from landlord calculator" title="Change this in the landlord calculator">`:cell(`inc.${i}.m`,r.m,'n')}</td><td>${cell(`inc.${i}.from`,r.from,'a')}</td><td>${cell(`inc.${i}.to`,r.to,'a')}</td><td>${rmBtn('inc',i)}</td></tr>`).join('')}${S.inc.length?'':'<tr class="egrow"><td colspan="5">Example: State Pension · £1,045 a month · from 67 to 95. Press “Add income” to add one.</td></tr>'}</tbody></table></div><button class="btn add" data-add="inc">Add income</button> <button class="btn add" data-add="rent">Add rental income from landlord calculator</button>
  <h3>Money coming in once</h3><p class="tipx"><b>Tip:</b> add things like a property sale, downsizing, an inheritance you're sure of, or a work bonus. Use the figure after selling costs, capital gains tax and paying off any mortgage, not the sale price. Leave out money you're only hoping for.</p><div class="scroll"><table><thead><tr><th>Item</th><th class="r">Amount £</th><th class="r">At age</th><th></th></tr></thead><tbody>${S.lump.map((r,i)=>`<tr><td>${cell(`lump.${i}.n`,r.n,'t','t')}</td><td>${cell(`lump.${i}.v`,r.v,'n')}</td><td>${cell(`lump.${i}.age`,r.age,'a')}</td><td>${rmBtn('lump',i)}</td></tr>`).join('')}${S.lump.length?'':'<tr class="egrow"><td colspan="4">Example: Downsizing · £80,000 · at 70. Leave empty if you don’t expect any.</td></tr>'}</tbody></table></div><button class="btn add" data-add="lump">Add sale or windfall</button>
  <h3>Your goals</h3><p class="tipx"><b>Tip:</b> for income, put the full take-home amount you want to live on each month. The income you entered above is taken off it automatically. Many people need about two-thirds of their working take-home pay. For one-off goals (a car, a wedding, helping children), set the from and to age to the same year. Add a buffer of 10% or so for repairs and surprises.</p><div class="scroll"><table><thead><tr><th>Goal</th><th>Kind</th><th class="r">£</th><th class="r">From age</th><th class="r">To age</th><th></th></tr></thead><tbody>${S.goals.map((g,i)=>`<tr><td>${cell(`goals.${i}.n`,g.n,'t','t')}</td><td><select data-p="goals.${i}.k" aria-label="Kind"><option value="lump"${g.k==='lump'?' selected':''}>One-off</option><option value="inc"${g.k==='inc'?' selected':''}>Per month</option></select></td><td>${cell(`goals.${i}.v`,g.v,'n')}</td><td>${cell(`goals.${i}.from`,g.from,'a')}</td><td>${cell(`goals.${i}.to`,g.to,'a')}</td><td>${rmBtn('goals',i)}</td></tr>`).join('')}${S.goals.length?'':'<tr class="egrow"><td colspan="6">Example: Living costs · Per month · £2,400 · from 62 to 95, or New car · One-off · £20,000 · 62 to 62.</td></tr>'}</tbody></table></div><button class="btn add" data-add="goals">Add goal</button>`;
 };
@@ -1072,7 +1076,7 @@ const results=()=>{
   return `<tr><td>${esc(g.n)}</td><td class="r nw">${g.k==='lump'?esc(g.from):esc(g.from)+'–'+esc(g.to)}</td><td class="r nw">${K(+g.v)}${g.k==='inc'?'/m':''}</td><td>${st}</td></tr>`}).join('')||'<tr><td colspan="4">Add a goal to test it.</td></tr>';
  // checks
  const tot=t=>S.hold.filter(h=>t.includes(h.t)).reduce((s,h)=>s+(+h.v||0),0);
- const cashNow=tot(['cash','cisa']),inv=tot(['isa','gia','pen']),all=start||1;
+ const cashNow=tot(['cash','cisa']),inv=tot(['isa','gia','pen']),all=(start-tot(['prop']))||1;
  const next3=rows.slice(0,3).reduce((s,r)=>s+Math.max(0,r.need),0),inflow3=S.lump.filter(l=>+l.age<+S.age+3).reduce((s,l)=>s+(+l.v||0),0);
  const ck=[];
  ck.push(next3<1?['ok','No big withdrawals in the next 3 years','Your income covers your spending for now, so your pots can stay invested.']:cashNow+inflow3>=next3?['ok','Short-term money is safe',`You need about ${K(next3)} in the next 3 years. Cash plus money coming in (${K(cashNow+inflow3)}) covers it, so a market fall won't force you to sell shares.`]:['warn','Not enough cash for the next 3 years',`You need about ${K(next3)} but have ${K(cashNow+inflow3)} in cash and sale proceeds. Consider moving ${K(next3-cashNow-inflow3)} into cash or short fixed bonds.`]);
@@ -1083,12 +1087,13 @@ const results=()=>{
  const penEnd=rows.length?rows[rows.length-1].b.pen:0;
  if(S.order==='cash'&&penEnd>50000)ck.push(['info','Large pension left at the end',`About ${K(penEnd)} of pension is left at ${S.end}. From April 2027 unused pensions are due to count for inheritance tax. Try 'Pension first' to spend it down and keep ISAs.`]);
  if(+S.retire>+S.age&&!S.hold.some(h=>+h.c>0))ck.push(['info','No regular contributions entered','If you are still paying into your SIPP or ISA before retiring, add the monthly amount to see its effect.']);
+ if(tot(['prop'])>0&&c.first!==null)ck.push(['info','Property equity is not spent','Your property counts in your net worth but is never sold to pay for goals. To use it, add the sale (after costs and tax) under Money coming in once, at the age you would sell.']);
  const gold=tot(['gold'])/all*100;if(gold>10)ck.push(['warn','Over 10% in gold','Gold pays no income and swings a lot. Most portfolios keep it to 5% or less.']);
  REP={find:$('pfind').textContent,m,ck,rows,sus};
  $('pchecks').innerHTML=ck.map(([k,t,d])=>`<li class="${k}"><b>${esc(t)}</b>${esc(d)}</li>`).join('');
  // milestones
  const st=+S.step||5;$('pstep').innerHTML=[1,2,5,10].map(n=>`<button class="btn" data-step="${n}" aria-pressed="${n===st}">Every ${n} yr${n>1?'s':''}</button>`).join('');
- $('pmile').innerHTML=rows.filter((r,i)=>i%st===0||i===rows.length-1).map(r=>`<tr><td>${r.a}${r.short?' <span class="no">short</span>':''}</td><td class="r nw">${K(r.b.cash)}</td><td class="r nw">${K(r.b.isa)}</td><td class="r nw">${K(r.b.gia+r.b.gold)}</td><td class="r nw">${K(r.b.pen)}</td><td class="r nw"><b>${K(r.tot)}</b></td></tr>`).join('');
+ $('pmile').innerHTML=rows.filter((r,i)=>i%st===0||i===rows.length-1).map(r=>`<tr><td>${r.a}${r.short?' <span class="no">short</span>':''}</td><td class="r nw">${K(r.b.cash)}</td><td class="r nw">${K(r.b.isa)}</td><td class="r nw">${K(r.b.gia+r.b.gold)}</td><td class="r nw">${K(r.b.pen)}</td><td class="r nw">${K(r.b.prop)}</td><td class="r nw"><b>${K(r.tot)}</b></td></tr>`).join('');
 };
 
 const upd=e=>{const p=e.target.dataset.p;if(!p)return;const k=p.split('.');const v=e.target.type==='number'?(e.target.value===''?0:+e.target.value):e.target.value;
@@ -1097,6 +1102,7 @@ $('ped').addEventListener('input',upd);
 $('ped').addEventListener('change',e=>{if(e.target.tagName==='SELECT')upd(e)});
 $('ped').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.rm){const [a,i]=b.dataset.rm.split('.');S[a].splice(+i,1)}
+ if(b.dataset.add==='rent'){addRent();return}
  if(b.dataset.add){const a=b.dataset.add,ag=+S.retire||67;S[a].push({hold:{n:'New holding',t:'cash',v:0,c:0,g:4},inc:{n:'New income',m:0,from:ag,to:+S.end},lump:{n:'Sale or windfall',v:0,age:ag},goals:{n:'New goal',k:'lump',v:0,from:ag,to:ag}}[a])}
  save();renderEd();results()});
 $('pstep').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.step=+b.dataset.step;save();results()}});
@@ -1110,17 +1116,19 @@ let prevPlan=null;
 window.addEventListener('plan-example',e=>{const d=e.detail||{};
  if(d.undo){if(!prevPlan)return;S=prevPlan;prevPlan=null}else{if(!prevPlan)prevPlan=clone(S);S=clone(EXPLAN)}
  save();renderEd();results()});
-window.addEventListener('plan-add-income',e=>{const d=e.detail||{};S.inc.push({n:String(d.n||'Income'),m:+d.m||0,from:+S.retire||+S.age,to:+S.end});save();renderEd();results()});
+const addRent=()=>{if(S.inc.some(r=>r.src==='landlord'))return false;S.inc.push({n:'Rental income after tax',src:'landlord',m:Math.round(ltKeep()),from:+S.age,to:+S.end});save();renderEd();results();return true};
+window.addEventListener('plan-add-income',e=>{const ok=addRent();if(e.detail&&e.detail.cb)e.detail.cb(ok)});
+window.addEventListener('landlord-updated',()=>{if(S.inc.some(r=>r.src==='landlord')){renderEd();results()}});
 renderEd();results();
 
 // ---- CSV import / export ----
 const HEAD=['section','name','type','value','monthly','growth','from_age','to_age'];
-const TOUT={cash:'cash',cisa:'cash isa',isa:'s&s isa',gia:'shares',pen:'pension',gold:'gold'};
+const TOUT={cash:'cash',cisa:'cash isa',isa:'s&s isa',gia:'shares',pen:'pension',gold:'gold',prop:'property'};
 const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const toCSV=P=>{const r=[HEAD];
  [['age',P.age],['retire',P.retire],['end',P.end],['inflation',P.infl],['pension_tax',P.tax],['spend_order',P.order==='pen'?'pension':'cash']].forEach(([n,v])=>r.push(['setting',n,'',v]));
  P.hold.forEach(h=>r.push(['holding',h.n,TOUT[h.t]||h.t,h.v,h.c,h.g]));
- P.inc.forEach(i=>r.push(['income',i.n,'',i.m,'','',i.from,i.to]));
+ P.inc.forEach(i=>r.push(['income',i.n,i.src==='landlord'?'landlord':'',i.src==='landlord'?Math.round(ltKeep()):i.m,'','',i.from,i.to]));
  P.lump.forEach(l=>r.push(['inflow',l.n,'',l.v,'','',l.age]));
  P.goals.forEach(g=>r.push(['goal',g.n,g.k==='inc'?'monthly':'one-off',g.v,'','',g.from,g.to]));
  return r.map(x=>HEAD.map((_,i)=>q(x[i])).join(',')).join('\r\n')+'\r\n'};
@@ -1149,7 +1157,7 @@ const parseCSV=t=>{const rows=[];let row=[],f='',i=0,inq=false;t=t.replace(/^﻿
  if(f!==''||row.length){row.push(f);rows.push(row)}
  return rows.filter(r=>r.some(x=>x.trim()!==''))};
 const num=v=>{const s=String(v||'').replace(/[£,%\s]/g,'');if(s==='')return 0;const n=+s;return isNaN(n)?null:n};
-const TIN={'cash':'cash','savings':'cash','cash isa':'cisa','cisa':'cisa','s&s isa':'isa','stocks and shares isa':'isa','isa':'isa','shares':'gia','gia':'gia','investments':'gia','pension':'pen','sipp':'pen','pen':'pen','gold':'gold'};
+const TIN={'cash':'cash','savings':'cash','cash isa':'cisa','cisa':'cisa','s&s isa':'isa','stocks and shares isa':'isa','isa':'isa','shares':'gia','gia':'gia','investments':'gia','pension':'pen','sipp':'pen','pen':'pen','gold':'gold','property':'prop','property equity':'prop','rental property':'prop','buy-to-let':'prop','btl':'prop'};
 const importCSV=text=>{const msg=$('impMsg');msg.className='';
  const rows=parseCSV(text);if(!rows.length){msg.className='err';msg.textContent='That file is empty.';return}
  const h=rows[0].map(x=>x.trim().toLowerCase().replace(/\s+/g,'_'));const ix=k=>h.indexOf(k);
@@ -1164,7 +1172,7 @@ const importCSV=text=>{const msg=$('impMsg');msg.className='';
   if(sec==='setting'){const k=SET[name.toLowerCase()];if(!k)return bad(`unknown setting "${name}"`);
    if(k==='order'){N.order=/pen/i.test(get(r,'value'))?'pen':'cash'}else{if(v===null)return bad('value is not a number');N[k]=v}cnt.setting=(cnt.setting||0)+1}
   else if(sec==='holding'){const t=TIN[get(r,'type').toLowerCase()];if(!t)return bad(`unknown holding type "${get(r,'type')}"`);const c=num(get(r,'monthly')),g=num(get(r,'growth'));if(v===null||c===null||g===null)return bad('a number is not valid');reset('hold');N.hold.push({n:name,t,v,c,g:get(r,'growth')===''?5:g})}
-  else if(sec==='income'){if(v===null||fa===null||ta===null)return bad('a number is not valid');reset('inc');N.inc.push({n:name,m:v,from:fa||N.age,to:ta||N.end})}
+  else if(sec==='income'){if(v===null||fa===null||ta===null)return bad('a number is not valid');reset('inc');N.inc.push({n:name,m:v,...(/landlord/i.test(get(r,'type'))?{src:'landlord'}:{}),from:fa||N.age,to:ta||N.end})}
   else if(sec==='inflow'||sec==='lump'){if(v===null||fa===null)return bad('a number is not valid');reset('lump');N.lump.push({n:name,v,age:fa||N.age})}
   else if(sec==='goal'){if(v===null||fa===null||ta===null)return bad('a number is not valid');const k=/month|inc/i.test(get(r,'type'))?'inc':'lump';reset('goals');N.goals.push({n:name,k,v,from:fa||N.retire,to:k==='inc'?(ta||N.end):(fa||N.retire)})}
   else bad(`unknown section "${sec}"`)});
@@ -1229,7 +1237,7 @@ const buildPDF=jsPDF=>{
  REP.ck.forEach(([k,t,dsc])=>{ensure(12);const col=k==='warn'?[214,73,51]:k==='info'?[200,150,20]:[29,95,196];d.setFillColor(...col);d.circle(M+1.8,y+2.2,1.6,'F');txt(t,10,INK,true,CW-8,M+6);txt(dsc,9,MUTE,false,CW-8,M+6);y+=2.5});
  // milestones
  head('Where you\'ll be, by age');
- const st=+S.step||5;table(['Age','Cash','ISA','Shares','Pension','Total'],rows.filter((r,i)=>i%st===0||i===rows.length-1).map(r=>[String(r.a)+(r.short?' (short)':''),K(r.b.cash),K(r.b.isa),K(r.b.gia+r.b.gold),K(r.b.pen),K(r.tot)]),[28,30,30,30,30,30],[1,2,3,4,5]);
+ const st=+S.step||5;table(['Age','Cash','ISA','Shares','Pension','Property','Total'],rows.filter((r,i)=>i%st===0||i===rows.length-1).map(r=>[String(r.a)+(r.short?' (short)':''),K(r.b.cash),K(r.b.isa),K(r.b.gia+r.b.gold),K(r.b.pen),K(r.b.prop),K(r.tot)]),[24,26,26,26,26,24,26],[1,2,3,4,5,6]);
  // inputs
  head('What you entered');
  txt(`Starting age ${S.age}, retiring at ${S.retire}, planning to age ${S.end}. Inflation ${S.infl}%. Tax on pension withdrawals ${S.tax}%. Spending taken from ${S.order==='pen'?'pensions first, keeping ISAs':'cash, then shares, ISAs and pensions last'}. Pensions can be drawn from 57.`,9.5);y+=3;
@@ -1295,6 +1303,7 @@ const render=()=>{
  const yr=+$('ltYear').value,R=compute(yr),b=R.best,Y=R.Y;last=R;
  $('ltAnnual').textContent=`Rent for the year: ${gbp(n('ltRent')*Math.min(12,n('ltMonths')))}`+(R.sh<1?`, your ${Math.round(R.sh*100)}% share ${gbp(R.rent)}`:'');
  const keep=R.rent-R.exp-R.interest-b.tax,taxN=Math.max(0,b.tax);
+ window.__ltKeepMonthly=Math.round(keep/12);try{localStorage.setItem('ci-landlord-keep',String(Math.round(keep/12)))}catch(e){}
  $('ltTax').textContent=gbp(taxN);
  const realProfit=R.rent-R.exp-R.interest;
  const eff=realProfit>0?b.tax/realProfit*100:0;
@@ -1333,13 +1342,13 @@ const render=()=>{
  if(R.sh===1&&b.tax>2000)f.push('<b>Married or in a civil partnership?</b> If your partner pays a lower rate, owning jointly could cut the tax. Moving a share between spouses is usually free of Capital Gains Tax, but take advice on mortgage and Stamp Duty first.');
  $('ltFlags').innerHTML=f.map(x=>`<li>${x}</li>`).join('');
  document.querySelectorAll('#ltType button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===st.type));
+ window.dispatchEvent(new Event('landlord-updated'));
 };
 ids.forEach(k=>$(k).addEventListener('input',()=>{save();render()}));
 $('ltYear').addEventListener('change',()=>{save();render()});
 $('ltType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.type=b.dataset.v;save();render()});
-$('ltAdd').addEventListener('click',()=>{if(!last)return;const b=last.best,keep=last.rent-last.exp-last.interest-b.tax;
- window.dispatchEvent(new CustomEvent('plan-add-income',{detail:{n:'Rental income after tax (from landlord calculator)',m:Math.round(keep/12)}}));
- $('ltMsg').textContent=`Added ${gbp(keep/12)} a month to My plan's income. Check its start and end ages there.`});
+$('ltAdd').addEventListener('click',()=>{if(!last)return;
+ window.dispatchEvent(new CustomEvent('plan-add-income',{detail:{cb:ok=>{$('ltMsg').textContent=ok?`Linked to My plan: ${gbp(window.__ltKeepMonthly)} a month of rental income. It updates whenever you change these figures.`:`Already linked to My plan. It now uses ${gbp(window.__ltKeepMonthly)} a month.`}}}));});
 render();
 }
 </script>
