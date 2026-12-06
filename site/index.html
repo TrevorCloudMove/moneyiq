@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash and Ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool, newspaper graphics-desk standard
+   IDEA a station departure board for your cash: where each pound can go, at what rate, until when
+   PICTURE the rate ladder: every option as a bar against Bank Rate and inflation lines
+   COLOUR deep green ground up top, white below, lime-white highlights, coral for what loses to inflation
+   TYPE Inter Tight 700 + Inter
+   LAYOUT finding across the top, wide ladder chart, figure row at the foot; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1714);--ink:light-dark(#10201c,#e7f1ec);--mute:light-dark(#4f625c,#9fb4ad);--line:light-dark(#d9e4e0,#24372f);--panel:light-dark(#f2f7f4,#13221d);--g:#00463c;--g2:light-dark(#00634f,#3fbf97);--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00634f,#bfe98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:.6em 0 1.4em}
+.scroll{overflow-x:auto}
+.nw{white-space:nowrap}
+.stale{background:#ff6f59;color:#1a0d0a;font-weight:600;font-size:15px;padding:10px max(5vw,16px)}
+.tipx{font-size:14px;line-height:1.5;color:var(--ink);background:light-dark(#fbf3dc,#2a2414);padding:10px 14px;border-radius:8px;margin:0 0 16px;max-width:90ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--g);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px);background:var(--g);color:#fff;border-bottom:1px solid #ffffff22}
+nav .logo{font:700 19px "Inter Tight";color:#fff;margin-right:auto}
+nav a[aria-current=page]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+nav{position:sticky;top:0;z-index:5}
+nav a{color:#e6f5c8;text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+.hero .lede{color:#cfe3da}
+.fig{position:relative;min-height:400px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:14px Inter,sans-serif}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:1px solid #ffffff33;margin-top:22px}
+.figs div{padding:14px 16px 4px 0}
+.figs strong{display:block;font:700 clamp(26px,3vw,36px) "Inter Tight";color:var(--lime)}
+.figs span{color:#cfe3da;font-size:14px}
+.asof{font-size:13px;color:#a9c8bc;margin-top:14px}
+</style>
+<div id="stale" class="stale" role="status" hidden></div>
+<nav id="nav"><a class="logo" href="#home">Cash and Ideas</a><a href="#home">Home</a><a href="#rates">Best rates</a><a href="#calc">Calculator</a><a href="#plan">My plan</a><a href="#timeline">Match your timeline</a><a href="#ideas">Investment ideas</a><a href="#dates">Key dates</a></nav>
+<style>
+#home .hband{background:var(--g);color:#fff}
+#home h1{font-size:clamp(34px,5vw,56px);max-width:18ch}
+#home .hband .lede{color:#cfe3da;font-size:17px}
+.today{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px;color:#cfe3da;margin:0 0 6px}
+.today b{color:var(--lime);font:700 20px "Inter Tight";margin-right:6px}
+.route{list-style:none;margin:30px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:8.33%;right:8.33%;top:21px;height:8px;border-radius:4px;background:var(--lime)}
+.route li{position:relative;text-align:center;padding:0 6px}
+.route a{color:#fff;text-decoration:none;display:grid;justify-items:center;gap:8px;padding-bottom:6px}
+.route .stop{width:50px;height:50px;border-radius:50%;background:var(--g);border:7px solid var(--lime);display:grid;place-items:center;font:700 16px "Inter Tight";color:#fff;transition:transform .2s}
+.route a:hover .stop,.route a:focus-visible .stop{transform:scale(1.12);background:var(--coral);border-color:#fff}
+.route a:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:8px}
+.route strong{font:700 17px "Inter Tight"}
+.route span{font-size:14px;color:#cfe3da;max-width:16ch}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:14px}.route::before{left:21px;right:auto;top:20px;bottom:20px;width:8px;height:auto}.route li{text-align:left;padding:0}.route a{grid-template-columns:50px minmax(0,1fr);justify-items:start;align-items:center;column-gap:16px;row-gap:0}.route .stop{grid-row:span 2}.route span{max-width:none}}
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+@media(max-width:760px){.start{grid-template-columns:minmax(0,1fr)}}
+.start div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+.start em{font-style:normal;font:700 36px "Inter Tight";color:var(--g2);display:block;line-height:1}
+.start p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.start a{color:var(--g2);font-weight:600}
+.idx{columns:3 250px;column-gap:40px;margin-top:8px}
+.idx section{break-inside:avoid;margin:0 0 26px}
+.idx h3{font-size:19px;padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.idx h3 a{color:var(--ink);text-decoration:none}
+.idx ul{list-style:none;margin:0;padding:0}
+.idx li a{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.idx li a:hover{color:var(--g2)}
+.idx li a span{color:var(--mute);font-size:13px;text-align:right}
+.idx a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+</style>
+<div id="home" data-page="home">
+<section class="band hband"><div class="wrap">
+<h1>Your cash, your investments, your retirement plan</h1>
+<p class="lede">A free UK guide that finds the best savings rates, shows what you keep after tax, and tests whether your savings, ISAs and pensions will pay for your goals. Rates last checked <span data-d="updated" data-f="date">4 December 2026</span>.</p>
+<p class="today"><span><b><span data-d="bank_rate" data-f="p2">4.00%</span></b>Bank Rate</span><span><b><span data-d="cpi" data-f="p1">3.6%</span></b>inflation</span><span><b><span data-d="best_1yr" data-f="p2">5.32%</span></b>best 1-year bond</span><span><b><span data-d="premium_bonds" data-f="p2">4.35%</span></b>Premium Bonds</span></p>
+<ol class="route" aria-label="Pages on this site">
+<li><a href="#rates"><i class="stop">1</i><strong>Best rates</strong><span>Top accounts for your cash right now</span></a></li>
+<li><a href="#calc"><i class="stop">2</i><strong>Calculator</strong><span>Interest after tax, and gilts</span></a></li>
+<li><a href="#plan"><i class="stop">3</i><strong>My plan</strong><span>Will your money last? Import, PDF</span></a></li>
+<li><a href="#timeline"><i class="stop">4</i><strong>Your timeline</strong><span>Match cash to when you need it</span></a></li>
+<li><a href="#ideas"><i class="stop">5</i><strong>Ideas</strong><span>Investments worth researching</span></a></li>
+<li><a href="#dates"><i class="stop">6</i><strong>Key dates</strong><span>What will move rates next</span></a></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Start here</h2>
+<p class="lede">Three steps that take about 15 minutes. Have your latest savings, ISA and pension statements to hand.</p>
+<div class="start">
+<div><em>1</em><h3>Check your cash is earning</h3><p>Compare what you're paid with the <a href="#rates">best rates</a>. If your easy-access account pays below about 4.5%, you're probably leaving money on the table.</p></div>
+<div><em>2</em><h3>See what you'd keep</h3><p>Put your balance into the <a href="#calc">calculator</a> to see interest after tax, and whether a cash ISA or a low-coupon gilt beats a normal account.</p></div>
+<div><em>3</em><h3>Test your plan</h3><p>Enter what you own and your goals in <a href="#plan">My plan</a>, or import a spreadsheet, then download a PDF report to keep.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Site index</h2>
+<p class="lede">Every page and tool on the site.</p>
+<div class="idx">
+<section><h3><a href="#rates">Best rates</a></h3><ul>
+<li><a href="#rates" data-sub="ladderBox">Rate ladder chart<span>vs Bank Rate and inflation</span></a></li>
+<li><a href="#rates" data-sub="rateTable" data-tab="Easy access">Easy access accounts<span>up to <span data-d="best_easy" data-f="p2">5.25%</span></span></a></li>
+<li><a href="#rates" data-sub="rateTable" data-tab="Fixed bonds">Fixed-rate bonds<span>up to <span data-d="best_1yr" data-f="p2">5.32%</span></span></a></li>
+<li><a href="#rates" data-sub="rateTable" data-tab="Cash ISAs">Cash ISAs<span>tax-free, up to <span data-d="best_cisa" data-f="p2">5.30%</span></span></a></li>
+<li><a href="#rates" data-sub="rateTable" data-tab="NS&amp;I">NS&amp;I and Premium Bonds<span>Treasury-backed</span></a></li>
+<li><a href="#rates" data-sub="rateTable" data-tab="Regular savers">Regular savers<span>up to <span data-d="regsaver" data-f="p0">8%</span></span></a></li>
+</ul></section>
+<section><h3><a href="#calc">Calculator</a></h3><ul>
+<li><a href="#calc" data-sub="calc">Interest after tax<span>with ISA comparison</span></a></li>
+<li><a href="#calc" data-sub="gilt">Low-coupon gilt yield<span>after tax</span></a></li>
+</ul></section>
+<section><h3><a href="#plan">My plan</a></h3><ul>
+<li><a href="#plan" data-sub="pfind">Results and chart<span>does your money last?</span></a></li>
+<li><a href="#plan" data-sub="import">Import a CSV<span>and download the template</span></a></li>
+<li><a href="#plan" data-sub="pdfBtn">PDF report<span>download your results</span></a></li>
+<li><a href="#plan" data-sub="ped">Enter your figures<span>pots, income, goals</span></a></li>
+<li><a href="#plan" data-sub="pchecks">Health check<span>what to look at</span></a></li>
+<li><a href="#plan" data-sub="pmile">Where you'll be by age<span>1 to 10 year steps</span></a></li>
+</ul></section>
+<section><h3><a href="#timeline">Match your timeline</a></h3><ul>
+<li><a href="#timeline">Cash by time horizon<span>now to 5+ years</span></a></li>
+</ul></section>
+<section><h3><a href="#ideas">Investment ideas</a></h3><ul>
+<li><a href="#ideas" data-sub="cards">Nine ideas with risk levels<span>gilts to gold</span></a></li>
+</ul></section>
+<section><h3><a href="#dates">Key dates</a></h3><ul>
+<li><a href="#dates">Rate decisions, inflation, ISA deadline<span>Dec 2026 to Apr 2027</span></a></li>
+</ul></section>
+</div>
+</div></section>
+</div>
+
+<div class="top" data-page="rates">
+<section class="band hero"><div class="wrap">
+<h1 id="heroH1">Top cash now pays about 5.3%, beating 3.6% inflation by 1.7 points</h1>
+<p class="lede" data-d="hero_lede" data-f="raw">The Bank of England raised rates to 4% in November, so fixed bonds and cash ISAs are paying their best in two years. The average easy-access account still pays far less. Here's where the best rates are.</p>
+<div class="fig" id="ladderBox"><svg id="ladder" role="img" aria-label="Best rate by type of account compared with Bank Rate and inflation"></svg></div>
+<div class="figs">
+<div><strong><span data-d="bank_rate" data-f="p2">4.00%</span></strong><span data-d="bank_rate_note" data-f="raw">Bank Rate, up from 3.75% on 5 Nov</span></div>
+<div><strong><span data-d="cpi" data-f="p1">3.6%</span></strong><span data-d="cpi_note" data-f="raw">CPI inflation, Oct 2026 (Sep 3.5%)</span></div>
+<div><strong><span data-d="best_1yr" data-f="p2">5.32%</span></strong><span>Best 1-year fixed bond</span></div>
+<div><strong>£20,000</strong><span>Cash ISA limit stays, cut scrapped</span></div>
+</div>
+<p class="asof">Rates last checked <span data-d="updated" data-f="date">4 December 2026</span> from Moneyfacts, Which?, MoneySuperMarket and NS&amp;I. They change daily, so check with the provider before you apply.</p>
+</div></section>
+</div>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tabs button{font:600 15px Inter;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+.tabs button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:11px 10px 11px 0;vertical-align:top}
+td.r,th.r{text-align:right}
+td.rate{font:700 19px "Inter Tight";color:var(--acc);white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:13px}
+.note{font-size:14px;color:var(--mute);margin-top:12px;max-width:80ch}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+</style>
+<section class="band" id="rates" data-page="rates"><div class="wrap">
+<h2>Best places for your cash right now</h2>
+<p class="lede">The top accounts in each category. All are covered by the FSCS up to £85,000 per person per banking licence, except NS&amp;I, which is backed 100% by the Treasury.</p>
+<p class="tipx"><b>Tip:</b> check the "Catch" column before you apply. Many top easy-access rates include a bonus that drops off after a few months. Several banks share one licence, so keep no more than £85,000 per banking group. Platforms such as Raisin let you open several fixed bonds with one login.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="scroll"><table class="stack" id="rateTable"><thead><tr><th>Provider</th><th>Account</th><th class="r">AER</th><th>Catch</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="tabNote"></p>
+</div></section>
+
+<style>
+#calc{background:var(--panel)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:16px Inter;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.res{background:var(--g);color:#fff;border-radius:14px;padding:clamp(18px,3vw,30px)}
+.res .big{font:700 clamp(40px,6vw,64px) "Inter Tight";color:var(--lime);line-height:1}
+.res dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:20px 0 0;font-size:15px}
+.res dt{color:#fff}.res dt small{display:block;color:#a9c8bc;font-size:13px;line-height:1.45;margin-top:2px;max-width:46ch}.res dl{gap:14px 16px!important}.res .good{color:var(--lime)}.res p.verdict{color:#fff;font-size:16px;margin:12px 0 0;max-width:52ch}.res dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res .warn{color:#ffb2a6}
+.res p{color:#cfe3da;font-size:14px;margin:14px 0 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 14px Inter;min-height:44px;padding:0 12px;border-radius:8px;border:1px dashed var(--g2);background:transparent;color:var(--ink);cursor:pointer}
+.gilt{margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
+</style>
+<section class="band" id="calc" data-page="calc"><div class="wrap">
+<h2>What you'd actually keep</h2>
+<p class="lede">Interest above your Personal Savings Allowance is taxed at your income tax rate. Put in an amount and a rate to see the take-home figure and whether it beats inflation.</p>
+<p class="tipx"><b>Tip:</b> tap a preset to load a real rate from the tables above. Your tax band is your highest income tax rate including salary, pension and rent. Under "other savings interest", add interest you already earn elsewhere this tax year (6 April to 5 April), because it uses up the same allowance: £1,000 for basic rate, £500 for higher rate, nothing for additional rate.</p>
+<div class="calc">
+<div class="form">
+<div class="presets" id="presets"></div>
+<label for="amt">Amount (£)<input id="amt" type="number" min="0" step="500" value="50000"></label>
+<div class="row2">
+<label for="aer">Rate (AER %)<input id="aer" type="number" min="0" step="0.01" value="5.32"></label>
+<label for="mon">Term (months)<input id="mon" type="number" min="1" max="120" step="1" value="12"></label>
+</div>
+<div class="row2">
+<label for="band">Income tax band<select id="band"><option value="b">Basic 20%</option><option value="h" selected>Higher 40%</option><option value="a">Additional 45%</option></select></label>
+<label for="wrap">Held in<select id="wrap"><option value="tax">Taxable account</option><option value="isa">Cash ISA (tax-free)</option></select></label>
+</div>
+<label for="other">Other savings interest this tax year (£)<input id="other" type="number" min="0" step="50" value="0"></label>
+</div>
+<div class="res" aria-live="polite">
+<div>Interest you keep after tax</div>
+<div class="big" id="net">£0</div>
+<p class="verdict" id="verdict"></p>
+<dl id="out"></dl>
+<p>Assumes interest is paid within one tax year and inflation stays at <span data-d="cpi" data-f="p1">3.6%</span>. Tax rates on savings income are due to rise by 2 points from April 2027, as announced in the 2025 Budget.</p>
+</div>
+</div>
+
+<div class="gilt calc" id="gilt">
+<div class="form">
+<h3>Low-coupon gilt: what it's worth after tax</h3>
+<p class="lede" style="margin:0">Gilts are free of capital gains tax. On a low-coupon gilt most of the return is the price rising to £100 at maturity, so only the small coupon is taxed. Find yield-to-maturity and coupon on your platform.</p>
+<div class="row2">
+<label for="ytm">Yield to maturity (%)<input id="ytm" type="number" step="0.01" value="4.16"></label>
+<label for="cpn">Coupon (%)<input id="cpn" type="number" step="0.001" value="0.125"></label>
+</div>
+</div>
+<div class="res" aria-live="polite">
+<div>Yield you keep after tax, a year</div>
+<div class="big" id="gnet">0%</div>
+<p class="verdict" id="gverdict"></p>
+<dl id="gout"></dl>
+<p>Example: UK Treasury 0.125% 31 Jan 2028, yield about 4.16% (1 Sep 2026). Gilt prices move day to day; hold to maturity to lock in the yield.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+#plan h3.find{font-size:clamp(22px,2.6vw,30px);max-width:34ch;margin:4px 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));border-top:2px solid var(--ink)}
+.kpis div{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.kpis strong{display:block;font:700 clamp(22px,2.6vw,30px) "Inter Tight";white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mute)}
+.kpis .bad{color:var(--coral)}
+#plan .fig{min-height:360px;margin-top:18px}
+#plan .fig text{font:13px Inter,sans-serif;fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0 0;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend i.dash{height:0;border-top:2px dashed var(--ink);width:18px}
+.sample{font-size:14px;color:var(--mute);margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:600 14px Inter;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:30px;align-items:start}
+@media(max-width:960px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.ed h3,.chk h3{margin:26px 0 8px}.ed h3:first-child,.chk h3:first-child{margin-top:0}
+.ed table{font-size:14px}.ed th{font-size:13px;padding:6px 8px 6px 0}.ed td{padding:4px 6px 4px 0;border:0}
+.ed input,.ed select{min-height:40px;padding:6px 8px;border-radius:6px}
+.ed input.n{width:6.5em;text-align:right}.ed input.a{width:4.2em;text-align:right}.ed input.t{min-width:11em}
+.ed .x{min-height:40px;width:40px;padding:0;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.ed .add{margin-top:6px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.sets label{font-size:14px}
+.chk ul{list-style:none;padding:0;margin:0}
+.chk li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.chk li::before{content:"";position:absolute;left:0;top:16px;width:16px;height:16px;border-radius:50%;background:var(--g2)}
+.chk li.warn::before{background:var(--coral)}.chk li.info::before{background:#d9a520}
+.chk li b{display:block}
+.chk table td,.chk table th{font-size:14px;padding:8px 8px 8px 0}
+.chk .ok{color:var(--g2);font-weight:600}.chk .no{color:var(--coral);font-weight:600}
+.stepsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.stepsel button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+</style>
+<section class="band" id="plan" data-page="plan"><div class="wrap">
+<h2>My plan: am I invested right for my goals?</h2>
+<p class="lede">Enter what you own, the income you'll get and what you want to pay for. The model runs year by year from your starting age, draws spending from your pots in the order you choose, and shows where each goal is met or falls short. All figures are in today's money: growth rates are reduced by your inflation figure.</p>
+<h3 class="find" id="pfind">Working out your plan…</h3>
+<div class="kpis" id="pk"></div>
+<div class="fig"><svg id="pchart" role="img" aria-label="Projected value of each pot by age"></svg></div>
+<div class="legend" id="plegend"></div>
+<p class="sample">The figures shown are a made-up example to show how it works. Replace them with your own; your edits stay in your browser and are never sent anywhere. <button class="btn" id="pclear">Clear all figures</button><button class="btn" id="preset">Load example</button><button class="btn" id="pdfBtn">Download PDF report</button></p>
+<p id="pdfNote" class="sample" aria-live="polite" style="margin-top:4px"></p>
+
+<style>
+.imp{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--panel)}
+@media(max-width:760px){.imp{grid-template-columns:minmax(0,1fr)}}
+.imp h3{margin:0 0 6px}.imp p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.drop{border:2px dashed var(--g2);border-radius:10px;padding:18px;text-align:center;cursor:pointer;display:grid;gap:8px;place-items:center;min-height:120px}
+.drop.over{background:color-mix(in srgb,var(--g2) 12%,transparent)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop b{font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+#impMsg{font-size:14px;margin:10px 0 0;white-space:pre-line}
+#impMsg.ok{color:var(--g2)}#impMsg.err{color:var(--coral)}
+.imp code{font-size:13px}
+.imp details{font-size:14px;color:var(--mute);grid-column:1/-1}
+.imp details table{font-size:13px;margin-top:8px}
+</style>
+<div class="imp" id="import">
+<div>
+<h3>Update from a spreadsheet</h3>
+<p>Download the template, fill it in with Excel or Google Sheets, save as CSV, then drop it here. Any section in your file replaces that section of the plan; sections you leave out stay as they are.</p>
+<p class="tipx"><b>Tip:</b> keep the header row and the first column exactly as in the template. Type numbers without words; £ signs and commas are fine. In Excel, use File, Save As, "CSV UTF-8".</p>
+<div class="btns">
+<button class="btn" id="dlTpl">Download blank template</button>
+<button class="btn" id="dlMine">Export my current figures</button>
+</div>
+<p id="dlNote" style="margin-top:10px"></p>
+</div>
+<div>
+<label class="drop" id="drop" for="csvIn"><b>Drop a CSV file here</b><span>or click to choose one</span><input id="csvIn" type="file" accept=".csv,text/csv"></label>
+<p id="impMsg" aria-live="polite"></p>
+</div>
+<details><summary>CSV columns and allowed values</summary>
+<div class="scroll"><table><thead><tr><th>section</th><th>name</th><th>type</th><th>value</th><th>monthly</th><th>growth</th><th>from_age</th><th>to_age</th></tr></thead><tbody>
+<tr><td>setting</td><td>age, retire, end, inflation, pension_tax, spend_order</td><td></td><td>number, or cash / pension for spend_order</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>holding</td><td>your label</td><td>cash, cash isa, s&amp;s isa, shares, pension, gold</td><td>£ value now</td><td>£ added a month</td><td>% a year</td><td></td><td></td></tr>
+<tr><td>income</td><td>your label</td><td></td><td>£ a month</td><td></td><td></td><td>start age</td><td>end age</td></tr>
+<tr><td>inflow</td><td>your label</td><td></td><td>£ once</td><td></td><td></td><td>age received</td><td></td></tr>
+<tr><td>goal</td><td>your label</td><td>one-off or monthly</td><td>£ (or £ a month)</td><td></td><td></td><td>start age</td><td>end age</td></tr>
+</tbody></table></div>
+</details>
+</div>
+
+<div class="pgrid">
+<div class="ed" id="ped"></div>
+<div class="chk">
+<h3>Health check</h3><p class="tipx"><b>Tip:</b> green means fine, yellow is worth a look, red needs attention. Change one thing at a time, such as retirement age, spending or growth, and watch how the results change.</p><ul id="pchecks"></ul>
+<h3>Goals</h3><div class="scroll"><table><thead><tr><th>Goal</th><th class="r">Age</th><th class="r">Cost</th><th>Status</th></tr></thead><tbody id="pgoals"></tbody></table></div>
+<h3>Where you'll be, by age</h3>
+<div class="stepsel" id="pstep"></div>
+<div class="scroll"><table><thead><tr><th>Age</th><th class="r">Cash</th><th class="r">ISA</th><th class="r">Shares</th><th class="r">Pension</th><th class="r">Total</th></tr></thead><tbody id="pmile"></tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:4px solid var(--g2)}
+@media(max-width:820px){.tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.tl{grid-template-columns:minmax(0,1fr)}}
+.tl div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.tl em{font-style:normal;font:700 15px "Inter Tight";color:var(--g2);display:block;margin-bottom:4px}
+.tl p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.tl ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+</style>
+<section class="band" id="timeline" data-page="timeline"><div class="wrap">
+<h2>Match the cash to when you'll need it</h2>
+<p class="lede">The simplest rule: money you need soon stays in cash. Lock up money only until the date you need it. Shares are for money you can leave for five years or more.</p>
+<p class="tipx"><b>Tip:</b> list your big spends with their dates (house, car, gifts), then put each one in the column for how far away it is. Keep 3 to 6 months of spending in instant access before you lock anything away.</p>
+<div class="tl">
+<div><em>Now to 3 months</em><h3>Instant access</h3><ul><li>Top easy access <span data-d="easy_range" data-f="raw">4.7% to 5.25%</span> (watch bonus expiry)</li><li>Premium Bonds <span data-d="premium_bonds" data-f="p2">4.35%</span> tax-free (average luck)</li><li>Money market fund in an ISA or SIPP</li></ul><p>Emergency fund, deposit money, bills.</p></div>
+<div><em>3 to 12 months</em><h3>Short fixes</h3><ul><li>6-month bond <span data-d="six_month" data-f="p2">4.71%</span></li><li>1-year bond up to <span data-d="best_1yr" data-f="p2">5.32%</span></li><li>Gilt maturing just before your date</li></ul><p>A house purchase or a known bill. Make sure the fix ends before completion.</p></div>
+<div><em>1 to 5 years</em><h3>Ladder it</h3><ul><li>2-year cash ISA <span data-d="cisa_2yr" data-f="p2">5.12%</span></li><li>5-year cash ISA <span data-d="cisa_5yr" data-f="p2">5.30%</span></li><li>Gilt ladder, one maturing each year</li></ul><p>Split across terms so something matures every year.</p></div>
+<div><em>5 years and more</em><h3>Invest</h3><ul><li>Stocks and shares ISA (£20k a year)</li><li>SIPP with tax relief</li><li>Global, diversified funds</li></ul><p>See the ideas below. Expect years when it falls.</p></div>
+</div>
+</div></section>
+
+<style>
+#ideas{background:var(--g);color:#fff}
+#ideas .lede{color:#cfe3da}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff26;border:1px solid #ffffff26}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--g);padding:22px}
+.card h3{color:var(--lime);margin-bottom:8px}
+.card p{margin:0 0 12px;font-size:15px;color:#e1eee8}
+.risk{display:flex;gap:4px;align-items:center;font-size:13px;color:#cfe3da}
+.risk i{width:18px;height:8px;border-radius:2px;background:#ffffff2e}
+.risk i.on{background:var(--lime)}
+.risk i.hot{background:var(--coral)}
+.card .how{font-size:14px;color:#a9c8bc;margin:12px 0 0}
+.disc{margin-top:22px;font-size:14px;color:#cfe3da;max-width:90ch}
+</style>
+<section class="band" id="ideas" data-page="ideas"><div class="wrap">
+<h2>Investment ideas worth a look</h2>
+<p class="lede"><span data-d="ideas_lede" data-f="raw">General ideas for December 2026, with the Bank expecting inflation to reach about 5% by mid-2027 and rates now rising.</span> These are starting points to research, not recommendations. The bars show how much the value can swing.</p>
+<p class="tipx" style="background:#ffffff14;color:#e1eee8"><b>Tip:</b> decide first how long the money can stay invested, then pick ideas whose swing you could live through. Fill your ISA and pension allowances before investing outside them, and compare platform fees: on £100,000 the gap between 0.15% and 0.45% a year is £300.</p>
+<div class="cards" id="cards"></div>
+<p class="disc">This page is general information, not personal financial advice, and the site is not run by a regulated financial adviser. Investments can fall as well as rise and you may get back less than you put in. For decisions about pensions or large sums, consider a regulated adviser (unbiased.co.uk lists them) or the free government MoneyHelper service.</p>
+</div></section>
+
+<style>
+.dates{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px}
+.dates dt{font:700 18px "Inter Tight";padding:14px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.dates dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.dates dd small{display:block;color:var(--mute);font-size:14px}
+footer{background:var(--g);color:#cfe3da;font-size:14px}
+footer a{color:#e6f5c8}
+footer ul{columns:2 260px;padding-left:18px;margin:10px 0 0}
+</style>
+<section class="band" id="dates" data-page="dates"><div class="wrap">
+<h2>Dates that move rates</h2>
+<p class="lede">Fixed rates usually move ahead of these announcements, so a good fix can disappear before the news.</p>
+<dl class="dates" id="datesList">
+<dt>16 Dec 2026</dt><dd>November inflation figures (ONS)<small>October was 3.6%, driven by record diesel prices.</small></dd>
+<dt>17 Dec 2026</dt><dd>Bank of England rate decision<small>Markets priced roughly a 50% chance of another rise after November's vote.</small></dd>
+<dt>Each month</dt><dd>Premium Bonds draw<small>New bonds must be held one full calendar month before entering a draw.</small></dd>
+<dt>5 Apr 2027</dt><dd>Last day for 2026/27 ISA allowance<small>£20,000 across all ISAs. Unused allowance is lost. The cash ISA limit stays at £20,000 from April 2027.</small></dd>
+<dt>6 Apr 2027</dt><dd>Savings income tax rises 2 points<small>To 22% basic, 42% higher, 47% additional, per the 2025 Budget. Makes ISAs and low-coupon gilts more valuable.</small></dd>
+</dl>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<strong style="color:#fff">Sources</strong>
+<ul id="srcList">
+<li><a href="https://moneyfactscompare.co.uk/savings/easy-access-savings-accounts">Moneyfacts easy access, 4 Dec 2026</a></li>
+<li><a href="https://www.moneysupermarket.com/savings/1-year-fixed-rate-bonds/">MoneySuperMarket 1-year bonds, 30 Nov 2026</a></li>
+<li><a href="https://moneyfactscompare.co.uk/isa/fixed-rate-isas">Moneyfacts fixed cash ISAs, 20 Nov 2026</a></li>
+<li><a href="https://www.which.co.uk/money/savings-and-isas/isas/cash-isas">Which? cash ISAs, 9 Nov 2026</a></li>
+<li><a href="https://www.nsandi.com/about-us/press-releases/2026/december-premium-bonds-two-millionaires-east-riding-yorkshire-and-wiltshire">NS&amp;I December 2026 draw</a></li>
+<li><a href="https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate">Bank of England Bank Rate</a></li>
+<li><a href="https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026">ONS CPI October 2026</a></li>
+<li><a href="https://www.moneysavingexpert.com/news/2026/10/cash-isa-limit-cut-cancelled/">MSE: cash ISA cut scrapped</a></li>
+</ul>
+<p>Rates last checked <span data-d="updated" data-f="date">4 December 2026</span>. The site updates itself weekly. Not financial advice.</p>
+</div></footer>
+
+<script type="application/json" id="seed">{"updated": "2026-12-04", "bank_rate": 4, "bank_rate_note": "Bank Rate, up from 3.75% on 5 Nov", "cpi": 3.6, "cpi_note": "CPI inflation, Oct 2026 (Sep 3.5%)", "best_1yr": 5.32, "best_easy": 5.25, "easy_range": "4.7% to 5.25%", "six_month": 4.71, "cisa_1yr": 5.06, "cisa_2yr": 5.12, "cisa_5yr": 5.3, "best_cisa": 5.3, "premium_bonds": 4.35, "regsaver": 8, "hero_lede": "The Bank of England raised rates to 4% in November, so fixed bonds and cash ISAs are paying their best in two years. The average easy-access account still pays far less. Here's where the best rates are.", "ideas_lede": "General ideas for December 2026, with the Bank expecting inflation to reach about 5% by mid-2027 and rates now rising.", "ladder": [{"k": "Average easy access", "v": 2.53, "n": "Moneyfacts average, Sep 2026"}, {"k": "NS&I Direct Saver", "v": 3.75}, {"k": "Premium Bonds", "v": 4.35, "n": "prize fund rate, tax-free"}, {"k": "6-month fixed bond", "v": 4.71}, {"k": "Top easy access", "v": 5.25, "n": "includes 1-month bonus"}, {"k": "1-year cash ISA", "v": 5.06, "n": "tax-free"}, {"k": "2-year cash ISA", "v": 5.12, "n": "tax-free"}, {"k": "5-year cash ISA", "v": 5.3, "n": "tax-free"}, {"k": "1-year fixed bond", "v": 5.32}, {"k": "Regular saver", "v": 8, "n": "small monthly sums only"}], "tabs": {"Easy access": {"rows": [["Revolut", "Promotion Rate Instant Access - Standard", "5.25%", "Includes 2.01% bonus for 1 month only; 3.15% after. Bonus on up to £25k"], ["LemFi", "Instant Access Savings", "5.00%", "1.14% bonus for 6 months; 3.82% after"], ["Chip", "Everyday Savings Account", "4.76%", "1.01% bonus for 12 months; 3.82% after"], ["Chase", "Saver with Boosted Rate", "4.75%", "Bonus for new Chase current account customers within 31 days"], ["Earl Shilton BS", "Reward Saver Online", "4.70%", "Minimum £20,000; 2% bonus for 12 months"], ["Santander", "Edge Saver", "6.00%", "Balances up to £4,000 only"]], "note": "Moneyfacts, 4 Dec 2026. Most top easy-access rates rely on a bonus that ends. Set a reminder to move money when it drops."}, "Fixed bonds": {"rows": [["Ziraat Bank (via Raisin)", "1 Year Fixed Term Deposit", "5.32%", "£1,000 to £120,000; no access until maturity"], ["United Trust Bank", "UTB 1 Year Bond", "5.31%", "Minimum £5,000"], ["Morgan Stanley (via Raisin)", "1 Year Fixed Term Deposit", "5.30%", "Via Raisin platform"], ["Hampshire Trust Bank", "6 Month Bond Issue 30", "4.71%", "From £1; good for money needed within 6 months"]], "note": "MoneySuperMarket 30 Nov 2026 and money.co.uk Dec 2026. Interest is taxable outside an ISA. With rates rising, a shorter fix keeps your options open."}, "Cash ISAs": {"rows": [["Kent Reliance", "1 Year Exclusive Fixed Rate Cash ISA - Issue 10", "5.06%", "Tax-free; check transfers in"], ["Tandem Bank", "Fixed Rate Cash ISA (1 year)", "5.03%", "App only; from £0"], ["UBL UK", "2 Year Fixed Rate Cash ISA", "5.12%", "Accepts transfers in"], ["Tandem Bank", "Fixed Rate Cash ISA (2 year)", "5.12%", "App only"], ["UBL UK", "5 Year Fixed Rate Cash ISA", "5.30%", "Minimum £2,000"]], "note": "Moneyfacts 20 Nov and Which? 9 Nov 2026. For a higher-rate taxpayer a 5.06% ISA is worth the same as about 8.4% in a taxable account once the £500 allowance is used up."}, "NS&I": {"rows": [["NS&I", "Premium Bonds", "4.35%", "Prize fund rate, tax-free. Odds 21,000 to 1 per £1; typical luck earns less. Max £50,000"], ["NS&I", "Direct Saver", "3.75%", "Easy access, Treasury-backed, taxable"], ["NS&I", "Income Bonds", "3.75%", "Monthly interest, taxable"]], "note": "NS&I rates from the September 2026 draw and 18 Aug 2026. Best for balances above the FSCS £85,000 limit, or higher-rate taxpayers using Premium Bonds."}, "Regular savers": {"rows": [["Tembo Money", "Regular Saver", "8.00%", "Includes bonus; limited monthly deposits"], ["Santander", "Regular Saver", "8.00%", "Includes bonus; usually needs a Santander current account"]], "note": "Moneyfacts, 23 Nov 2026. You pay in a fixed monthly sum, so you only earn the headline rate on the average balance, about half of the total paid in over the year."}}, "presets": [["1-yr bond", 5.32, 12, "tax"], ["1-yr cash ISA", 5.06, 12, "isa"], ["6-mth bond", 4.71, 6, "tax"], ["Top easy access", 4.76, 12, "tax"], ["Premium Bonds", 4.35, 12, "isa"]], "dates": [{"d": "16 Dec 2026", "t": "November inflation figures (ONS)", "s": "October was 3.6%, driven by record diesel prices."}, {"d": "17 Dec 2026", "t": "Bank of England rate decision", "s": "Markets priced roughly a 50% chance of another rise after November's vote."}, {"d": "Each month", "t": "Premium Bonds draw", "s": "New bonds must be held one full calendar month before entering a draw."}, {"d": "5 Apr 2027", "t": "Last day for 2026/27 ISA allowance", "s": "£20,000 across all ISAs. Unused allowance is lost. The cash ISA limit stays at £20,000 from April 2027."}, {"d": "6 Apr 2027", "t": "Savings income tax rises 2 points", "s": "To 22% basic, 42% higher, 47% additional, per the 2025 Budget. Makes ISAs and low-coupon gilts more valuable."}], "sources": [{"t": "Moneyfacts easy access, 4 Dec 2026", "u": "https://moneyfactscompare.co.uk/savings/easy-access-savings-accounts"}, {"t": "MoneySuperMarket 1-year bonds, 30 Nov 2026", "u": "https://www.moneysupermarket.com/savings/1-year-fixed-rate-bonds/"}, {"t": "Moneyfacts fixed cash ISAs, 20 Nov 2026", "u": "https://moneyfactscompare.co.uk/isa/fixed-rate-isas"}, {"t": "Which? cash ISAs, 9 Nov 2026", "u": "https://www.which.co.uk/money/savings-and-isas/isas/cash-isas"}, {"t": "NS&I December 2026 draw", "u": "https://www.nsandi.com/about-us/press-releases/2026/december-premium-bonds-two-millionaires-east-riding-yorkshire-and-wiltshire"}, {"t": "Bank of England Bank Rate", "u": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"}, {"t": "ONS CPI October 2026", "u": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026"}, {"t": "MSE: cash ISA cut scrapped", "u": "https://www.moneysavingexpert.com/news/2026/10/cash-isa-limit-cut-cancelled/"}]}</script>
+<script>
+{
+const SEED=JSON.parse(document.getElementById('seed').textContent);
+let D=SEED,CPI=D.cpi,BANK=D.bank_rate,ladder=D.ladder,tabs=D.tabs,presetList=D.presets;
+const s=document.getElementById('ladder');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+ const L=narrow?128:200,R=narrow?48:70,T=34,B=8,max=8.5;
+ const rows=ladder.length,rh=(H-T-B)/rows,x=v=>L+(W-L-R)*v/max;
+ let g='';
+ [[BANK,`Bank Rate ${BANK}%`,'#e6f5c8'],[CPI,`Inflation ${CPI}%`,'#ff6f59']].forEach(([v,t,c],i)=>{
+  g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T-6}" y2="${H-B}" stroke="${c}" stroke-width="2" stroke-dasharray="${i?'0':'5 4'}"/>`;
+  g+=`<text x="${x(v)+(i?-6:6)}" y="${i?T-14:T-14}" fill="${c}" text-anchor="${i?'end':'start'}" font-weight="600">${narrow?(i?'CPI':'Bank'):t}</text>`;
+ });
+ ladder.forEach((d,i)=>{
+  const y=T+i*rh,bh=Math.min(rh*.62,26),cy=y+rh/2,real=d.v>CPI;
+  const label=narrow?d.k.replace('fixed bond','bond').replace('Average','Avg').replace('NS&I Direct Saver','NS&I Saver'):d.k;
+  g+=`<text x="${L-10}" y="${cy+5}" fill="#ffffff" text-anchor="end">${label.replace('&','&amp;')}</text>`;
+  g+=`<rect x="${L}" y="${cy-bh/2}" width="${x(d.v)-L}" height="${bh}" rx="3" fill="${real?'#bfe98a':'#ff6f59'}" opacity="${d.k==='Regular saver'?.55:1}"/>`;
+  g+=`<text x="${x(d.v)+6}" y="${cy+5}" fill="#ffffff" font-weight="700">${d.v.toFixed(2)}%</text>`;
+ });
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const tabEl=document.getElementById('tabs'),tb=document.querySelector('#rateTable tbody'),tn=document.getElementById('tabNote');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur;try{cur=localStorage.getItem('ci-tab')}catch(e){}
+if(!tabs[cur])cur="Fixed bonds";
+const showTab=k=>{cur=k;try{localStorage.setItem('ci-tab',k)}catch(e){}
+ tabEl.innerHTML=Object.keys(tabs).map(t=>`<button role="tab" id="tab-${t.replace(/\W/g,'')}" aria-selected="${t===k}">${esc(t)}</button>`).join('');
+ tb.innerHTML=tabs[k].rows.map(r=>`<tr><td data-l="Provider"><b>${esc(r[0])}</b></td><td data-l="Account">${esc(r[1])}</td><td data-l="AER" class="r rate">${esc(r[2])}</td><td data-l="Catch"><small>${esc(r[3])}</small></td></tr>`).join('');
+ tn.textContent=tabs[k].note;
+};
+tabEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.textContent)});
+showTab(cur);
+
+const $=id=>document.getElementById(id);
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+const RATE={b:.2,h:.4,a:.45},PSA={b:1000,h:500,a:0};
+const renderPresets=()=>{$('presets').innerHTML=presetList.map((p,i)=>`<button data-i="${i}">${esc(p[0])}</button>`).join('')};renderPresets();
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=presetList[b.dataset.i];$('aer').value=p[1];$('mon').value=p[2];$('wrap').value=p[3];calc()});
+const BANDN={b:'basic-rate',h:'higher-rate',a:'additional-rate'};
+const row=(t,v,ex,cls='')=>`<dt>${t}<small>${ex}</small></dt><dd class="${cls}">${v}</dd>`;
+const calc=()=>{
+ const A=+$('amt').value||0,r=(+$('aer').value||0)/100,m=+$('mon').value||12,band=$('band').value,isa=$('wrap').value==='isa',other=+$('other').value||0;
+ const gross=A*(Math.pow(1+r,m/12)-1);
+ const psaLeft=Math.max(0,PSA[band]-other);
+ const taxable=isa?0:Math.max(0,gross-psaLeft);
+ const tax=taxable*RATE[band];
+ const net=gross-tax;
+ const netPa=A?(Math.pow(1+net/A,12/m)-1)*100:0;
+ const real=netPa-CPI;
+ const loss=A*(Math.pow(1+CPI/100,m/12)-1);
+ const term=m===12?'a year':m%12===0?`${m/12} years`:`${m} months`;
+ const pct=(r*100).toFixed(2)+'%';
+ $('net').textContent=gbp(net);
+ let verdict;
+ if(Math.abs(real)<0.15)verdict=`After tax this pays ${netPa.toFixed(2)}% a year, about the same as inflation (${CPI}%). Your money keeps its buying power but doesn't really grow.`;
+ else if(real>0)verdict=`After tax this pays ${netPa.toFixed(2)}% a year, ${real.toFixed(2)} points more than inflation. Your money grows in real terms: it will buy about ${gbp(net-loss)} more than it does today.`;
+ else verdict=`After tax this pays ${netPa.toFixed(2)}% a year, less than inflation (${CPI}%). Your balance goes up, but it will buy about ${gbp(loss-net)} less than today.`;
+ $('verdict').textContent=verdict;
+ let html=row('Gross interest',gbp(gross),`What the bank pays before tax: ${gbp(A)} at ${pct} for ${term}.`);
+ if(isa)html+=row('Tax','£0','Interest in a cash ISA is tax-free and does not use your Personal Savings Allowance.');
+ else if(PSA[band]===0)html+=row('Tax',gbp(tax),`Additional-rate taxpayers have no tax-free allowance, so all interest is taxed at 45%.`);
+ else html+=row('Tax',gbp(tax),tax>0?`The first ${gbp(psaLeft)} of interest is tax-free (your ${BANDN[band]} allowance of ${gbp(PSA[band])}${other?`, less ${gbp(Math.min(other,PSA[band]))} already used elsewhere`:''}). The other ${gbp(taxable)} is taxed at ${RATE[band]*100}%.`:`All of it is within your ${gbp(PSA[band])} tax-free allowance, so there's nothing to pay.`);
+ html+=row('Net rate a year',netPa.toFixed(2)+'%',`What you really earn after tax, as a yearly rate. Compare this with inflation, not the ${pct} headline.`);
+ html+=row(`Lost to ${CPI}% inflation`,gbp(loss),`How much more the same shopping will cost after ${term} if prices keep rising at ${CPI}%. Your interest needs to beat this.`);
+ html+=row('Real return',`${real>=0?'+':''}${real.toFixed(2)}% a year`,'Net rate minus inflation. Above zero your savings grow in buying power; below zero they shrink.',real<-0.005?'warn':'');
+ if(isa)html+=row('Same as a taxable rate of',((r*100)/(1-RATE[band])).toFixed(2)+'%',`A normal account would need to pay this to match the ISA once your allowance is used up.`);
+ else if(tax>0&&D.cisa_1yr){const ir=+D.cisa_1yr/100,ip=Math.min(A,20000),rest=A-ip,g=x=>Math.pow(1+x,m/12)-1;
+  const restGross=rest*g(r),keep=ip*g(ir)+restGross-Math.max(0,restGross-psaLeft)*RATE[band],diff=keep-net;
+  const lab=rest>0?`Best cash ISA for £20,000 of it`:'In the best cash ISA instead';
+  const how=rest>0?`Put £20,000 (this year's ISA limit) in a ${(+D.cisa_1yr).toFixed(2)}% tax-free cash ISA and the other ${gbp(rest)} in this account.`:`At ${(+D.cisa_1yr).toFixed(2)}% tax-free, even though the headline rate is lower.`;
+  html+=row(lab,gbp(keep),diff>0?`${how} You'd keep ${gbp(diff)} more.`:`${how} You'd keep ${gbp(-diff)} less, so this account wins.`,diff>0?'good':'')}
+ $('out').innerHTML=html;
+};
+const gcalc=()=>{
+ const y=+$('ytm').value||0,c=+$('cpn').value||0,band=$('band').value,t=RATE[band];
+ const net=y-c*t,eq=net/(1-t);
+ $('gnet').textContent=net.toFixed(2)+'%';
+ $('gverdict').textContent=`Of the ${y.toFixed(2)}% yield, only the ${c}% coupon is taxed; the rest is the price rising to £100 at maturity, which is free of capital gains tax. So you keep ${net.toFixed(2)}% a year.`;
+ $('gout').innerHTML=row(`Tax on coupon (${t*100}% band)`,(c*t).toFixed(3)+'%',`${t*100}% of the ${c}% coupon. Uses your ${BANDN[band]} income tax rate (set in the calculator above).`)
+  +row('Savings rate needed to match',eq.toFixed(2)+'%',`A normal taxable savings account would need to pay this to leave you with the same after tax.`)
+  +row(`Real return after ${CPI}% inflation`,`${net-CPI>=0?'+':''}${(net-CPI).toFixed(2)}%`,'After-tax yield minus inflation.',net<CPI?'warn':'');
+};
+['amt','aer','mon','band','wrap','other'].forEach(id=>$(id).addEventListener('input',()=>{calc();gcalc()}));
+['ytm','cpn'].forEach(id=>$(id).addEventListener('input',gcalc));
+calc();gcalc();
+
+// ---- live data ----
+const fmt=(v,f)=>{if(v==null)return null;if(f==='raw')return String(v);if(f==='date'){const t=new Date(String(v)+'T12:00:00');return isNaN(t)?String(v):t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+ const n=+v;if(isNaN(n))return String(v);return n.toFixed(f==='p1'?1:f==='p0'?0:2)+'%'};
+const applyData=X=>{D=X;CPI=+X.cpi||CPI;BANK=+X.bank_rate||BANK;if(Array.isArray(X.ladder))ladder=X.ladder;if(X.tabs)tabs=X.tabs;if(Array.isArray(X.presets))presetList=X.presets;
+ document.querySelectorAll('[data-d]').forEach(el=>{const v=fmt(X[el.dataset.d],el.dataset.f||'p2');if(v!=null)el.textContent=v});
+ const top=Math.max(...ladder.filter(r=>!/regular/i.test(r.k)).map(r=>+r.v)),gap=top-CPI;
+ $('heroH1').textContent=gap>=0?`Top cash now pays about ${top.toFixed(1)}%, beating ${CPI}% inflation by ${gap.toFixed(1)} points`:`Top cash pays ${top.toFixed(1)}%, still below ${CPI}% inflation`;
+ if(Array.isArray(X.dates))$('datesList').innerHTML=X.dates.map(d=>`<dt>${esc(d.d)}</dt><dd>${esc(d.t)}<small>${esc(d.s||'')}</small></dd>`).join('');
+ if(Array.isArray(X.sources))$('srcList').innerHTML=X.sources.filter(s=>/^https:\/\//.test(s.u)).map(s=>`<li><a href="${esc(s.u)}">${esc(s.t)}</a></li>`).join('');
+ const age=Math.floor((Date.now()-new Date(String(X.updated)+'T12:00:00'))/864e5),st=$('stale');
+ if(age>14){st.hidden=false;st.textContent=`These rates were last checked ${age} days ago and may be out of date. Check with providers before you apply.`}else st.hidden=true;
+ if(!tabs[cur])cur=Object.keys(tabs)[0];showTab(cur);renderPresets();draw();calc();gcalc();
+};
+applyData(SEED);
+if(typeof fetch==='function')fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(X=>{if(X&&X.updated)applyData(X)}).catch(()=>{});
+
+const ideas=[
+ ["Money market funds",1,"Hold a basket of very short-term loans and track Bank Rate closely, so they rise when rates rise. Useful for cash inside an ISA or SIPP.","Examples people use: Royal London Short Term Money Market, Vanguard Sterling Short-Term Money Market, Fidelity Cash, L&G Cash Trust."],
+ ["Low-coupon gilt ladder",1,"Buy UK government bonds maturing in the years you need money. Mostly CGT-free return, so strong for higher-rate taxpayers outside an ISA.","Use the calculator above. HL, AJ Bell and ii sell individual gilts; Vanguard UK only offers gilt funds."],
+ ["Index-linked gilts",2,"Capital and coupons rise with RPI/CPI. Worth a look with the Bank forecasting about 5% inflation by mid-2027. Prices fall if real yields rise, so hold to maturity or use short-dated funds.","Short-dated index-linked gilt funds lower the price swings."],
+ ["Global tracker beyond the US",3,"An all-world fund spreads money across about 50 countries. If most of your shares sit in an S&P 500 fund, adding ex-US or all-world exposure cuts reliance on a few US tech giants.","Typical choices: FTSE All-World, MSCI ACWI, FTSE Developed ex-US trackers; fees under 0.25%."],
+ ["UK equity income",3,"Large UK companies paying dividends, often of 3.5% to 5%. Income for drawdown without selling units, and less US-heavy than global indices.","Income funds and investment trusts with long dividend records; trusts can hold back reserves to smooth payouts."],
+ ["Infrastructure trusts",3,"Toll roads, power networks, renewables. Many have inflation-linked contracts. Shares often trade below asset value when rates rise, which can mean higher yields for new buyers.","Check discount to NAV, gearing and how much income is inflation-linked."],
+ ["Short-dated corporate bond funds",2,"Bonds from companies, maturing in 1 to 5 years. A little more yield than gilts with modest price swings. Suits money for 2 to 4 years.","Look for investment-grade, sterling-hedged, low duration."],
+ ["Commodities and gold",4,"Can protect against an energy-driven inflation spike like the current one, but pays no income and swings sharply. Usually kept to 5% or less of a portfolio.","Physical gold ETCs or broad commodity ETFs; gold coins from the Royal Mint are CGT-free."],
+ ["Use your wrappers first",1,"Not an asset but the biggest win: £20,000 ISA each year, SIPP contributions with tax relief, and Premium Bonds up to £50,000. Tax saved is a guaranteed return.","Use the 2026/27 ISA allowance before 5 April 2027."]
+];
+$('cards').innerHTML=ideas.map(d=>`<div class="card"><h3>${esc(d[0])}</h3><p>${esc(d[2])}</p><div class="risk">Swing ${[1,2,3,4,5].map(n=>`<i class="${n<=d[1]?(d[1]>=4?'hot':'on'):''}"></i>`).join('')} ${['','Low','Low to medium','Medium to high','High'][d[1]]}</div><p class="how">${esc(d[3])}</p></div>`).join('');
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=v=>{v=Math.round(v);const a=Math.abs(v);return (v<0?'-':'')+(a>=1e6?'£'+(a/1e6).toFixed(2)+'m':a>=1e4?'£'+Math.round(a/1000)+'k':'£'+a.toLocaleString('en-GB'))};
+const TYPES={cash:'Cash',cisa:'Cash ISA',isa:'S&S ISA',gia:'Shares (no wrapper)',pen:'Pension',gold:'Gold'};
+const BK=[['cash','Cash and cash ISAs','#b9e08f'],['isa','S&S ISAs','#00634f'],['gia','Shares outside ISA','#4fb08c'],['pen','Pensions','#1d6fa5'],['gold','Gold','#d9a520']];
+const bucket=t=>t==='cisa'?'cash':t;
+const P0={age:55,retire:63,end:95,infl:3,tax:12,order:'cash',step:5,
+ hold:[{n:'Easy access savings',t:'cash',v:25000,c:0,g:4.5},{n:'Cash ISA',t:'cisa',v:20000,c:0,g:4.5},{n:'Stocks and shares ISA',t:'isa',v:60000,c:500,g:6},{n:'Shares outside ISA',t:'gia',v:15000,c:0,g:6},{n:'Workplace pension',t:'pen',v:180000,c:600,g:5.5},{n:'Personal SIPP',t:'pen',v:40000,c:200,g:6},{n:'Gold',t:'gold',v:0,c:0,g:3}],
+ inc:[{n:'Part-time work',m:1000,from:63,to:66},{n:'State Pension',m:1045,from:67,to:95}],
+ lump:[{n:'Downsize home, equity released',v:80000,age:72}],
+ goals:[{n:'Retirement income (net)',k:'inc',v:2800,from:63,to:95},{n:'Help children with house deposits',k:'lump',v:25000,from:60,to:60},{n:'Replace car',k:'lump',v:20000,from:64,to:64}]};
+const BLANK={age:60,retire:67,end:95,infl:3,tax:15,order:'cash',step:5,hold:[{n:'Cash savings',t:'cash',v:0,c:0,g:4}],inc:[],lump:[],goals:[{n:'Retirement income (net)',k:'inc',v:0,from:67,to:95}]};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S;try{S=JSON.parse(localStorage.getItem('ci-plan'))}catch(e){}
+if(!S||!Array.isArray(S.hold))S=clone(P0);
+const save=()=>{try{localStorage.setItem('ci-plan',JSON.stringify(S))}catch(e){}};
+const on=(r,a)=>a>=+r.from&&a<=+r.to;
+
+const sim=(shift,incOver)=>{
+ const H=S.hold.map(h=>({t:h.t,v:+h.v||0,c:+h.c||0,g:+h.g||0}));
+ let ci=H.findIndex(h=>h.t==='cash');if(ci<0){H.push({t:'cash',v:0,c:0,g:4});ci=H.length-1}
+ const ord=S.order==='pen'?['pen','cash','cisa','gia','isa','gold']:['cash','cisa','gold','gia','isa','pen'];
+ const tax=Math.min(.6,(+S.tax||0)/100),rows=[],short={};let first=null;
+ for(let a=+S.age;a<=+S.end;a++){
+  H[ci].v+=S.lump.filter(l=>+l.age===a).reduce((s,l)=>s+(+l.v||0),0);
+  const lumpNeed=S.goals.filter(g=>g.k==='lump'&&on(g,a)).reduce((s,g)=>s+(+g.v||0),0);
+  const incNeed=incOver!=null?(a>=+S.retire?incOver*12:0):S.goals.filter(g=>g.k==='inc'&&on(g,a)).reduce((s,g)=>s+12*(+g.v||0),0);
+  const other=S.inc.filter(r=>on(r,a)).reduce((s,r)=>s+12*(+r.m||0),0);
+  let need=lumpNeed+incNeed-other,pen=0;
+  if(need<0){H[ci].v-=need;need=0}
+  for(const t of ord){if(need<=0.5)break;if(t==='pen'&&a<57)continue;
+   for(const h of H){if(h.t!==t||need<=0.5)continue;
+    if(t==='pen'){const take=Math.min(h.v,need/(1-tax));h.v-=take;need-=take*(1-tax);pen+=take}
+    else{const take=Math.min(h.v,need);h.v-=take;need-=take}}}
+  if(need>1){short[a]=need;if(first===null)first=a}
+  if(a<+S.retire)H.forEach(h=>h.v+=12*h.c);
+  H.forEach(h=>{h.v=Math.max(0,h.v*(1+(h.g-(+S.infl||0)+shift)/100))});
+  const b={cash:0,isa:0,gia:0,pen:0,gold:0};H.forEach(h=>b[bucket(h.t)]+=h.v);
+  rows.push({a,b,tot:b.cash+b.isa+b.gia+b.pen+b.gold,need:lumpNeed+incNeed-other,pen,short:short[a]||0});
+ }
+ return {rows,short,first};
+};
+const sustain=()=>{if(sim(0,0).first!==null)return 0;let lo=0,hi=30000;for(let i=0;i<32;i++){const m=(lo+hi)/2;sim(0,m).first===null?lo=m:hi=m}return lo};
+
+const cell=(p,v,cls,type)=>`<input class="${cls}" ${type==='t'?'type="text"':'type="number" inputmode="decimal"'} data-p="${p}" value="${esc(v)}" aria-label="${p}">`;
+const rmBtn=(arr,i)=>`<button class="x" data-rm="${arr}.${i}" aria-label="Remove row">×</button>`;
+const renderEd=()=>{
+ const sets=[['age','Starting age'],['retire','Retire at'],['end','Plan to age'],['infl','Inflation %'],['tax','Tax on pension draws %']];
+ $('ped').innerHTML=`<h3>Starting point</h3><p class="tipx"><b>Tip:</b> start with your age today and the age you want to stop work. Plan to 95 or 100, since running out at 85 is the bigger risk. Long-run UK inflation is about 2% to 3%. For tax on pension withdrawals, 10% to 15% suits most basic-rate taxpayers, because the first 25% usually comes out tax-free. Use 25% to 30% if you'll pay higher-rate tax.</p><div class="sets">${sets.map(([k,l])=>`<label for="ps-${k}">${l}<input id="ps-${k}" type="number" data-p="${k}" value="${esc(S[k])}"></label>`).join('')}
+ <label for="ps-order">Spend from<select id="ps-order" data-p="order"><option value="cash"${S.order==='cash'?' selected':''}>Cash, shares, ISA, then pension</option><option value="pen"${S.order==='pen'?' selected':''}>Pension first, keep ISAs</option></select></label></div>
+ <h3>What you own</h3><p class="tipx"><b>Tip:</b> take values from your latest statements or app. Add one row per account, or group similar ones. Under "Add £/mth", put what you pay in each month until you retire, including employer pension contributions. Typical growth before inflation: cash 4% to 4.5%, bonds 4% to 5%, a mixed fund 5% to 6%, global shares 6% to 7%. Lower them if you want to be cautious. A final-salary pension doesn't go here: add it under income.</p><div class="scroll"><table><thead><tr><th>Holding</th><th>Type</th><th class="r">Value £</th><th class="r">Add £/mth</th><th class="r">Growth %</th><th></th></tr></thead><tbody>${S.hold.map((h,i)=>`<tr><td>${cell(`hold.${i}.n`,h.n,'t','t')}</td><td><select data-p="hold.${i}.t" aria-label="Type">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}"${h.t===k?' selected':''}>${l}</option>`).join('')}</select></td><td>${cell(`hold.${i}.v`,h.v,'n')}</td><td>${cell(`hold.${i}.c`,h.c,'n')}</td><td>${cell(`hold.${i}.g`,h.g,'a')}</td><td>${rmBtn('hold',i)}</td></tr>`).join('')}</tbody></table></div><button class="btn add" data-add="hold">Add holding</button>
+ <h3>Income you'll receive</h3><p class="tipx"><b>Tip:</b> enter take-home amounts per month in today's money. Check your State Pension amount and age at gov.uk/check-state-pension (the full new State Pension is about £1,045 a month in 2026/27). For rent, use profit after mortgage, agent fees and repairs. For a final-salary pension, use the yearly figure from your statement divided by 12.</p><div class="scroll"><table><thead><tr><th>Source</th><th class="r">£/month</th><th class="r">From age</th><th class="r">To age</th><th></th></tr></thead><tbody>${S.inc.map((r,i)=>`<tr><td>${cell(`inc.${i}.n`,r.n,'t','t')}</td><td>${cell(`inc.${i}.m`,r.m,'n')}</td><td>${cell(`inc.${i}.from`,r.from,'a')}</td><td>${cell(`inc.${i}.to`,r.to,'a')}</td><td>${rmBtn('inc',i)}</td></tr>`).join('')}</tbody></table></div><button class="btn add" data-add="inc">Add income</button>
+ <h3>Money coming in once</h3><p class="tipx"><b>Tip:</b> add things like a property sale, downsizing, an inheritance you're sure of, or a work bonus. Use the figure after selling costs, capital gains tax and paying off any mortgage, not the sale price. Leave out money you're only hoping for.</p><div class="scroll"><table><thead><tr><th>Item</th><th class="r">Amount £</th><th class="r">At age</th><th></th></tr></thead><tbody>${S.lump.map((r,i)=>`<tr><td>${cell(`lump.${i}.n`,r.n,'t','t')}</td><td>${cell(`lump.${i}.v`,r.v,'n')}</td><td>${cell(`lump.${i}.age`,r.age,'a')}</td><td>${rmBtn('lump',i)}</td></tr>`).join('')}</tbody></table></div><button class="btn add" data-add="lump">Add sale or windfall</button>
+ <h3>Your goals</h3><p class="tipx"><b>Tip:</b> for income, put the full take-home amount you want to live on each month. The income you entered above is taken off it automatically. Many people need about two-thirds of their working take-home pay. For one-off goals (a car, a wedding, helping children), set the from and to age to the same year. Add a buffer of 10% or so for repairs and surprises.</p><div class="scroll"><table><thead><tr><th>Goal</th><th>Kind</th><th class="r">£</th><th class="r">From age</th><th class="r">To age</th><th></th></tr></thead><tbody>${S.goals.map((g,i)=>`<tr><td>${cell(`goals.${i}.n`,g.n,'t','t')}</td><td><select data-p="goals.${i}.k" aria-label="Kind"><option value="lump"${g.k==='lump'?' selected':''}>One-off</option><option value="inc"${g.k==='inc'?' selected':''}>Per month</option></select></td><td>${cell(`goals.${i}.v`,g.v,'n')}</td><td>${cell(`goals.${i}.from`,g.from,'a')}</td><td>${cell(`goals.${i}.to`,g.to,'a')}</td><td>${rmBtn('goals',i)}</td></tr>`).join('')}</tbody></table></div><button class="btn add" data-add="goals">Add goal</button>`;
+};
+
+const svg=$('pchart');let R=null,REP=null;
+const draw=()=>{if(!R)return;
+ const W=svg.clientWidth,H=svg.clientHeight,nar=W<520,L=nar?46:60,Rm=12,T=22,B=26;
+ const c=R.c.rows,p=R.p.rows,o=R.o.rows,a0=+S.age,a1=+S.end;
+ const ymax=Math.max(1,...c.map(r=>r.tot),...p.map(r=>r.tot))*1.15;
+ const x=a=>L+(W-L-Rm)*(a-a0)/Math.max(1,a1-a0),y=v=>T+(H-T-B)*(1-Math.min(v,ymax*1.02)/ymax);
+ let g=`<defs><clipPath id="pclip"><rect x="${L}" y="${T}" width="${W-L-Rm}" height="${H-T-B}"/></clipPath></defs>`;
+ for(let i=0;i<=4;i++){const v=ymax*i/4;g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${K(v)}</text>`}
+ const stepX=nar?10:5;for(let a=Math.ceil(a0/stepX)*stepX;a<=a1;a+=stepX)g+=`<text x="${x(a)}" y="${H-6}" text-anchor="middle">${a}</text>`;
+ let base=c.map(()=>0);
+ BK.forEach(([k,,col])=>{const top=c.map((r,i)=>base[i]+r.b[k]);if(top.some((v,i)=>v>base[i]+1)){const up=c.map((r,i)=>`${x(r.a)},${y(top[i])}`).join(' ');const dn=c.map((r,i)=>`${x(r.a)},${y(base[i])}`).reverse().join(' ');g+=`<polygon points="${up} ${dn}" fill="${col}" opacity=".92"/>`}base=top});
+ const line=(rs,dash)=>`<polyline clip-path="url(#pclip)" points="${rs.map(r=>`${x(r.a)},${y(r.tot)}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="${dash}"/>`;
+ g+=line(p,'5 4')+line(o,'1 4');
+ if(+S.retire>a0&&+S.retire<=a1)g+=`<line x1="${x(+S.retire)}" x2="${x(+S.retire)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="2 3"/><text x="${x(+S.retire)+5}" y="${T-6}" fill="var(--ink)">Retire</text>`;
+ if(R.c.first!==null){const xs=x(R.c.first);g+=`<line x1="${xs}" x2="${xs}" y1="${T}" y2="${H-B}" stroke="#ff6f59" stroke-width="2"/><text x="${xs-5}" y="${T-6}" text-anchor="end" style="fill:#ff6f59;font-weight:600">Runs short</text>`}
+ svg.innerHTML=g;
+};
+const pro=new ResizeObserver(draw);pro.observe(svg);
+
+const results=()=>{
+ R={c:sim(0),p:sim(-2),o:sim(2)};const c=R.c,rows=c.rows;
+ const start=S.hold.reduce((s,h)=>s+(+h.v||0),0),at=age=>(rows.find(r=>r.a===age)||rows[rows.length-1]||{tot:0}).tot;
+ const sus=sustain(),incGoal=S.goals.filter(g=>g.k==='inc'&&on(g,+S.retire)).reduce((s,g)=>s+(+g.v||0),0);
+ const end=rows.length?rows[rows.length-1].tot:0;
+ $('pfind').textContent=c.first===null?`On these numbers every goal is paid for to age ${S.end}, with ${K(end)} left over in today's money.`:`On these numbers your money runs short at age ${c.first}. Spend less, sell more, or retire later to close the gap.`;
+ const m=[[c.first===null?`${S.end}+`:c.first,c.first===null?'Money lasts to age':'Runs short at age',c.first!==null],[K(start),'Your pots today'],[K(at(75)),'Left at 75'],[K(at(85)),'Left at 85'],[K(end),`Left at ${S.end}`],['£'+(Math.round(sus/10)*10).toLocaleString('en-GB')+'/m','Most you could spend each month, '+S.retire+' to '+S.end]];
+ if(R.p.first!==null)m.push([R.p.first,'Runs short if markets do 2% worse',true]);
+ $('pk').innerHTML=m.map(([v,l,bad])=>`<div><strong class="${bad?'bad':''}">${esc(v)}</strong><span>${esc(l)}</span></div>`).join('');
+ $('plegend').innerHTML=BK.map(([,l,col])=>`<span><i style="background:${col}"></i>${l}</span>`).join('')+`<span><i class="dash"></i>Total if growth is 2% lower</span><span><i class="dash" style="border-top-style:dotted"></i>2% higher</span>`;
+ draw();
+ // goals
+ $('pgoals').innerHTML=S.goals.map(g=>{let st;if(g.k==='lump'){const s=c.short[+g.from];st=s?`<span class="no">Short by ${K(s)}</span>`:'<span class="ok">Covered</span>'}else{let f=null;for(let a=+g.from;a<=+g.to;a++)if(c.short[a]){f=a;break}st=f===null?'<span class="ok">Covered throughout</span>':`<span class="no">Runs short at ${f}</span>`}
+  return `<tr><td>${esc(g.n)}</td><td class="r nw">${g.k==='lump'?esc(g.from):esc(g.from)+'–'+esc(g.to)}</td><td class="r nw">${K(+g.v)}${g.k==='inc'?'/m':''}</td><td>${st}</td></tr>`}).join('')||'<tr><td colspan="4">Add a goal to test it.</td></tr>';
+ // checks
+ const tot=t=>S.hold.filter(h=>t.includes(h.t)).reduce((s,h)=>s+(+h.v||0),0);
+ const cashNow=tot(['cash','cisa']),inv=tot(['isa','gia','pen']),all=start||1;
+ const next3=rows.slice(0,3).reduce((s,r)=>s+Math.max(0,r.need),0),inflow3=S.lump.filter(l=>+l.age<+S.age+3).reduce((s,l)=>s+(+l.v||0),0);
+ const ck=[];
+ ck.push(next3<1?['ok','No big withdrawals in the next 3 years','Your income covers your spending for now, so your pots can stay invested.']:cashNow+inflow3>=next3?['ok','Short-term money is safe',`You need about ${K(next3)} in the next 3 years. Cash plus money coming in (${K(cashNow+inflow3)}) covers it, so a market fall won't force you to sell shares.`]:['warn','Not enough cash for the next 3 years',`You need about ${K(next3)} but have ${K(cashNow+inflow3)} in cash and sale proceeds. Consider moving ${K(next3-cashNow-inflow3)} into cash or short fixed bonds.`]);
+ const eq=inv/all*100;
+ ck.push([eq>85?'warn':eq<30&&+S.end-+S.age>15?'info':'ok',`${Math.round(eq)}% invested, ${Math.round(cashNow/all*100)}% in cash`,eq>85?'Very little cushion if markets fall. Keep 2 to 3 years of spending in cash.':eq<30?'A lot in cash for a plan this long. Inflation will erode it; long-term money could be invested.':'A reasonable split for a plan this long.']);
+ if(end>start*0.5&&sus>incGoal*1.05)ck.push(['info','You could spend more',`You could spend about £${Math.round((sus-incGoal)/10)*10} a month more and still last to ${S.end}.`]);
+ if(c.first!==null&&sus>0)ck.push(['warn','Spending is too high for your pots',`Cutting retirement income to about £${Math.round(sus/10)*10} a month would make the money last to ${S.end}.`]);
+ const penEnd=rows.length?rows[rows.length-1].b.pen:0;
+ if(S.order==='cash'&&penEnd>50000)ck.push(['info','Large pension left at the end',`About ${K(penEnd)} of pension is left at ${S.end}. From April 2027 unused pensions are due to count for inheritance tax. Try 'Pension first' to spend it down and keep ISAs.`]);
+ if(+S.retire>+S.age&&!S.hold.some(h=>+h.c>0))ck.push(['info','No regular contributions entered','If you are still paying into your SIPP or ISA before retiring, add the monthly amount to see its effect.']);
+ const gold=tot(['gold'])/all*100;if(gold>10)ck.push(['warn','Over 10% in gold','Gold pays no income and swings a lot. Most portfolios keep it to 5% or less.']);
+ REP={find:$('pfind').textContent,m,ck,rows,sus};
+ $('pchecks').innerHTML=ck.map(([k,t,d])=>`<li class="${k}"><b>${esc(t)}</b>${esc(d)}</li>`).join('');
+ // milestones
+ const st=+S.step||5;$('pstep').innerHTML=[1,2,5,10].map(n=>`<button class="btn" data-step="${n}" aria-pressed="${n===st}">Every ${n} yr${n>1?'s':''}</button>`).join('');
+ $('pmile').innerHTML=rows.filter((r,i)=>i%st===0||i===rows.length-1).map(r=>`<tr><td>${r.a}${r.short?' <span class="no">short</span>':''}</td><td class="r nw">${K(r.b.cash)}</td><td class="r nw">${K(r.b.isa)}</td><td class="r nw">${K(r.b.gia+r.b.gold)}</td><td class="r nw">${K(r.b.pen)}</td><td class="r nw"><b>${K(r.tot)}</b></td></tr>`).join('');
+};
+
+const upd=e=>{const p=e.target.dataset.p;if(!p)return;const k=p.split('.');const v=e.target.type==='number'?(e.target.value===''?0:+e.target.value):e.target.value;
+ if(k.length===1)S[k[0]]=v;else S[k[0]][+k[1]][k[2]]=v;save();results()};
+$('ped').addEventListener('input',upd);
+$('ped').addEventListener('change',e=>{if(e.target.tagName==='SELECT')upd(e)});
+$('ped').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rm){const [a,i]=b.dataset.rm.split('.');S[a].splice(+i,1)}
+ if(b.dataset.add){const a=b.dataset.add,ag=+S.retire||67;S[a].push({hold:{n:'New holding',t:'cash',v:0,c:0,g:4},inc:{n:'New income',m:0,from:ag,to:+S.end},lump:{n:'Sale or windfall',v:0,age:ag},goals:{n:'New goal',k:'lump',v:0,from:ag,to:ag}}[a])}
+ save();renderEd();results()});
+$('pstep').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.step=+b.dataset.step;save();results()}});
+$('pclear').addEventListener('click',()=>{S=clone(BLANK);save();renderEd();results()});
+$('preset').addEventListener('click',()=>{S=clone(P0);save();renderEd();results()});
+renderEd();results();
+
+// ---- CSV import / export ----
+const HEAD=['section','name','type','value','monthly','growth','from_age','to_age'];
+const TOUT={cash:'cash',cisa:'cash isa',isa:'s&s isa',gia:'shares',pen:'pension',gold:'gold'};
+const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCSV=P=>{const r=[HEAD];
+ [['age',P.age],['retire',P.retire],['end',P.end],['inflation',P.infl],['pension_tax',P.tax],['spend_order',P.order==='pen'?'pension':'cash']].forEach(([n,v])=>r.push(['setting',n,'',v]));
+ P.hold.forEach(h=>r.push(['holding',h.n,TOUT[h.t]||h.t,h.v,h.c,h.g]));
+ P.inc.forEach(i=>r.push(['income',i.n,'',i.m,'','',i.from,i.to]));
+ P.lump.forEach(l=>r.push(['inflow',l.n,'',l.v,'','',l.age]));
+ P.goals.forEach(g=>r.push(['goal',g.n,g.k==='inc'?'monthly':'one-off',g.v,'','',g.from,g.to]));
+ return r.map(x=>HEAD.map((_,i)=>q(x[i])).join(',')).join('\r\n')+'\r\n'};
+const TPL={age:60,retire:67,end:95,infl:3,tax:15,order:'cash',
+ hold:[{n:'Easy access savings',t:'cash',v:20000,c:0,g:4.5},{n:'Cash ISA',t:'cisa',v:10000,c:0,g:4.5},{n:'Stocks and shares ISA',t:'isa',v:50000,c:500,g:6},{n:'Shares outside ISA',t:'gia',v:15000,c:0,g:6},{n:'Workplace pension',t:'pen',v:150000,c:400,g:5.5},{n:'Gold',t:'gold',v:0,c:0,g:3}],
+ inc:[{n:'State Pension',m:1045,from:67,to:95},{n:'Rental profit',m:0,from:60,to:95}],
+ lump:[{n:'House sale',v:0,age:67}],
+ goals:[{n:'Retirement income (net)',k:'inc',v:2500,from:67,to:95},{n:'New car',k:'lump',v:20000,from:68,to:68}]};
+let dl=null;
+const plainDownload=(name,blob)=>{try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch(e){return false}};
+const inClaude=!!(window.claude&&window.claude.use);
+const saveFile=async(name,text)=>{const note=$('dlNote');
+ if(!inClaude){if(plainDownload(name,new Blob(['\ufeff'+text],{type:'text/csv'}))){note.textContent='';return}}
+ if(dl){try{await dl.save({filename:name,data:new Blob(['﻿'+text],{type:'text/csv'})});note.textContent='';return}catch(e){note.textContent='Download was cancelled or blocked.'}}
+ try{await navigator.clipboard.writeText(text);note.textContent='Downloads are not available here, so the CSV has been copied. Paste it into a spreadsheet, or a text file saved as .csv.'}catch(e){note.textContent='Downloads and copying are not available in this view.'}};
+$('dlTpl').addEventListener('click',()=>saveFile('plan-template.csv',toCSV(TPL)));
+$('dlMine').addEventListener('click',()=>saveFile('my-plan.csv',toCSV(S)));
+(window.claude?.use?window.claude.use('downloads'):Promise.resolve(null)).then(d=>{dl=d}).catch(()=>{});
+
+const parseCSV=t=>{const rows=[];let row=[],f='',i=0,inq=false;t=t.replace(/^﻿/,'');
+ while(i<t.length){const c=t[i];
+  if(inq){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else inq=false}else f+=c}
+  else if(c==='"')inq=true;else if(c===','||c===';'||c==='\t'){row.push(f);f=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+  else f+=c;i++}
+ if(f!==''||row.length){row.push(f);rows.push(row)}
+ return rows.filter(r=>r.some(x=>x.trim()!==''))};
+const num=v=>{const s=String(v||'').replace(/[£,%\s]/g,'');if(s==='')return 0;const n=+s;return isNaN(n)?null:n};
+const TIN={'cash':'cash','savings':'cash','cash isa':'cisa','cisa':'cisa','s&s isa':'isa','stocks and shares isa':'isa','isa':'isa','shares':'gia','gia':'gia','investments':'gia','pension':'pen','sipp':'pen','pen':'pen','gold':'gold'};
+const importCSV=text=>{const msg=$('impMsg');msg.className='';
+ const rows=parseCSV(text);if(!rows.length){msg.className='err';msg.textContent='That file is empty.';return}
+ const h=rows[0].map(x=>x.trim().toLowerCase().replace(/\s+/g,'_'));const ix=k=>h.indexOf(k);
+ if(ix('section')<0||ix('value')<0){msg.className='err';msg.textContent='Missing the header row. The first row must include section and value columns: use the template.';return}
+ const get=(r,k)=>{const j=ix(k);return j<0?'':(r[j]||'').trim()};
+ const N=clone(S),seen=new Set(),errs=[],cnt={};
+ const SET={age:'age',retire:'retire',end:'end',inflation:'infl',infl:'infl',pension_tax:'tax',tax:'tax',spend_order:'order'};
+ rows.slice(1).forEach((r,n)=>{const line=n+2,sec=get(r,'section').toLowerCase(),name=get(r,'name')||'Unnamed';
+  const v=num(get(r,'value')),fa=num(get(r,'from_age')),ta=num(get(r,'to_age'));
+  const bad=w=>errs.push(`Row ${line}: ${w}`);
+  const reset=k=>{if(!seen.has(k)){N[k]=[];seen.add(k)}cnt[k]=(cnt[k]||0)+1};
+  if(sec==='setting'){const k=SET[name.toLowerCase()];if(!k)return bad(`unknown setting "${name}"`);
+   if(k==='order'){N.order=/pen/i.test(get(r,'value'))?'pen':'cash'}else{if(v===null)return bad('value is not a number');N[k]=v}cnt.setting=(cnt.setting||0)+1}
+  else if(sec==='holding'){const t=TIN[get(r,'type').toLowerCase()];if(!t)return bad(`unknown holding type "${get(r,'type')}"`);const c=num(get(r,'monthly')),g=num(get(r,'growth'));if(v===null||c===null||g===null)return bad('a number is not valid');reset('hold');N.hold.push({n:name,t,v,c,g:get(r,'growth')===''?5:g})}
+  else if(sec==='income'){if(v===null||fa===null||ta===null)return bad('a number is not valid');reset('inc');N.inc.push({n:name,m:v,from:fa||N.age,to:ta||N.end})}
+  else if(sec==='inflow'||sec==='lump'){if(v===null||fa===null)return bad('a number is not valid');reset('lump');N.lump.push({n:name,v,age:fa||N.age})}
+  else if(sec==='goal'){if(v===null||fa===null||ta===null)return bad('a number is not valid');const k=/month|inc/i.test(get(r,'type'))?'inc':'lump';reset('goals');N.goals.push({n:name,k,v,from:fa||N.retire,to:k==='inc'?(ta||N.end):(fa||N.retire)})}
+  else bad(`unknown section "${sec}"`)});
+ const total=Object.values(cnt).reduce((a,b)=>a+b,0);
+ if(!total){msg.className='err';msg.textContent='Nothing imported.\n'+errs.slice(0,6).join('\n');return}
+ S=N;save();renderEd();results();
+ const lab={setting:'settings',hold:'holdings',inc:'income rows',lump:'inflows',goals:'goals'};
+ msg.className=errs.length?'err':'ok';
+ msg.textContent=`Imported ${Object.entries(cnt).map(([k,v])=>v+' '+lab[k]).join(', ')}.`+(errs.length?`\nSkipped ${errs.length} row${errs.length>1?'s':''}:\n`+errs.slice(0,6).join('\n'):'');
+ document.getElementById('pfind').scrollIntoView?.({behavior:'smooth',block:'start'})};
+const readFile=f=>{if(!f)return;if(f.size>2e6){$('impMsg').className='err';$('impMsg').textContent='That file is too large for a plan CSV.';return}const fr=new FileReader();fr.onload=()=>importCSV(String(fr.result));fr.readAsText(f)};
+$('csvIn').addEventListener('change',e=>{readFile(e.target.files[0]);e.target.value=''});
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
+
+// ---- PDF report ----
+const loadPDF=()=>window.jspdf?Promise.resolve(window.jspdf):new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>ok(window.jspdf);s.onerror=no;document.head.appendChild(s)});
+const hex=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+const buildPDF=jsPDF=>{
+ const d=new jsPDF({unit:'mm',format:'a4'}),PW=210,M=16,CW=PW-2*M;let y=0;
+ const GREEN=[0,70,60],INK=[20,32,28],MUTE=[90,105,100],LINE=[215,225,220];
+ const ensure=hgt=>{if(y+hgt>282){d.addPage();y=M}};
+ const txt=(s,size=10,col=INK,bold=false,w=CW,x=M)=>{d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(size);d.setTextColor(...col);const lines=d.splitTextToSize(String(s),w);const lh=size*0.42;ensure(lines.length*lh);d.text(lines,x,y+size*0.35);y+=lines.length*lh;return lines.length*lh};
+ const head=s=>{y+=5;ensure(14);txt(s,14,GREEN,true);y+=1.5;d.setDrawColor(...INK);d.setLineWidth(.4);d.line(M,y,PW-M,y);y+=4};
+ const table=(cols,rows,widths,right=[])=>{const lh=5.6;
+  const row=(cells,bold,fill)=>{d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(9);
+   const wrapped=cells.map((c,i)=>d.splitTextToSize(String(c),widths[i]-2));const hh=Math.max(...wrapped.map(w=>w.length))*4.2+1.6;ensure(hh);
+   if(fill){d.setFillColor(242,247,244);d.rect(M,y,CW,hh,'F')}
+   let x=M;wrapped.forEach((w,i)=>{d.setTextColor(...(bold?MUTE:INK));
+    if(!bold&&row.color&&row.color[i])d.setTextColor(...row.color[i]);
+    if(right.includes(i))d.text(w,x+widths[i]-1,y+4.2,{align:'right'});else d.text(w,x+1,y+4.2);x+=widths[i]});
+   y+=hh;d.setDrawColor(...LINE);d.setLineWidth(.2);d.line(M,y,PW-M,y)};
+  row.color=null;row(cols,true);rows.forEach((r,i)=>{row.color=r.color||null;row(r.cells||r,false,i%2===1)});row.color=null;y+=2};
+ const c=R.c,rows=REP.rows;
+ // cover band
+ d.setFillColor(...GREEN);d.rect(0,0,PW,40,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(22);d.text('Retirement plan report',M,18);
+ d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(207,227,218);
+ const now=new Date();d.text(`Prepared ${now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}  |  All figures in today's money, inflation ${S.infl}% a year`,M,27);
+ d.text('Cash and Ideas planner. General information only, not financial advice.',M,33);
+ y=50;txt(REP.find,13,INK,true);y+=3;
+ // KPI grid
+ const kp=REP.m,colW=CW/3;kp.forEach((k,i)=>{const cx=M+(i%3)*colW,cy=y+Math.floor(i/3)*17;d.setFont('helvetica','bold');d.setFontSize(15);d.setTextColor(...(k[2]?[214,73,51]:GREEN));d.text(String(k[0]),cx,cy+6);d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(...MUTE);d.text(d.splitTextToSize(k[1],colW-4),cx,cy+11)});
+ y+=Math.ceil(kp.length/3)*17+2;
+ // chart: stacked bars at intervals
+ head('How your pots change');
+ const step=Math.max(1,Math.ceil(rows.length/18)),pts=rows.filter((r,i)=>i%step===0||i===rows.length-1);
+ const ch=62;ensure(ch+14);const cx0=M+16,cw=CW-16,max=Math.max(1,...pts.map(r=>r.tot))*1.1,bw=cw/pts.length;
+ d.setFontSize(8);d.setTextColor(...MUTE);for(let i=0;i<=4;i++){const v=max*i/4,yy=y+ch-ch*i/4;d.setDrawColor(...LINE);d.setLineWidth(.15);d.line(cx0,yy,M+CW,yy);d.text(K(v).replace('£','£'),cx0-2,yy+1,{align:'right'})}
+ pts.forEach((r,i)=>{let base=0;const x=cx0+i*bw+bw*.18,w=bw*.64;BK.forEach(([k,,col])=>{const v=r.b[k];if(v<=0)return;const hh=ch*v/max;d.setFillColor(...hex(col));d.rect(x,y+ch-ch*(base+v)/max,w,hh,'F');base+=v});
+  if(r.short){d.setFillColor(214,73,51);d.circle(x+w/2,y+ch-2,1.2,'F')}
+  d.setTextColor(...MUTE);d.text(String(r.a),x+w/2,y+ch+4,{align:'center'})});
+ y+=ch+8;let lx=M;d.setFontSize(8.5);BK.forEach(([,l,col])=>{d.setFillColor(...hex(col));d.rect(lx,y-2.6,4,3,'F');d.setTextColor(...INK);d.text(l,lx+5.5,y);lx+=d.getTextWidth(l)+12});y+=3;
+ if(c.first!==null)txt(`Red dots mark years where spending can't be fully paid for (first at age ${c.first}).`,8.5,MUTE);
+ // goals
+ head('Your goals');
+ table(['Goal','Age','Cost','Status'],S.goals.map(g=>{let st,bad=false;if(g.k==='lump'){const s=c.short[+g.from];st=s?`Short by ${K(s)}`:'Covered';bad=!!s}else{let f=null;for(let a=+g.from;a<=+g.to;a++)if(c.short[a]){f=a;break}st=f===null?'Covered throughout':`Runs short at ${f}`;bad=f!==null}
+  return {cells:[g.n,g.k==='lump'?String(g.from):`${g.from}–${g.to}`,K(+g.v)+(g.k==='inc'?'/month':''),st],color:[null,null,null,bad?[214,73,51]:[0,99,79]]}}),[78,24,36,40],[1,2]);
+ // checks
+ head('Health check');
+ REP.ck.forEach(([k,t,dsc])=>{ensure(12);const col=k==='warn'?[214,73,51]:k==='info'?[200,150,20]:[0,99,79];d.setFillColor(...col);d.circle(M+1.8,y+2.2,1.6,'F');txt(t,10,INK,true,CW-8,M+6);txt(dsc,9,MUTE,false,CW-8,M+6);y+=2.5});
+ // milestones
+ head('Where you\'ll be, by age');
+ const st=+S.step||5;table(['Age','Cash','ISA','Shares','Pension','Total'],rows.filter((r,i)=>i%st===0||i===rows.length-1).map(r=>[String(r.a)+(r.short?' (short)':''),K(r.b.cash),K(r.b.isa),K(r.b.gia+r.b.gold),K(r.b.pen),K(r.tot)]),[28,30,30,30,30,30],[1,2,3,4,5]);
+ // inputs
+ head('What you entered');
+ txt(`Starting age ${S.age}, retiring at ${S.retire}, planning to age ${S.end}. Inflation ${S.infl}%. Tax on pension withdrawals ${S.tax}%. Spending taken from ${S.order==='pen'?'pensions first, keeping ISAs':'cash, then shares, ISAs and pensions last'}. Pensions can be drawn from 57.`,9.5);y+=3;
+ if(S.hold.length)table(['Holding','Type','Value','Adds a month','Growth'],S.hold.map(h=>[h.n,TYPES[h.t]||h.t,K(+h.v),K(+h.c),(+h.g)+'%']),[64,36,28,28,22],[2,3,4]);
+ if(S.inc.length)table(['Income','Per month','From','To'],S.inc.map(r=>[r.n,K(+r.m),String(r.from),String(r.to)]),[94,36,24,24],[1,2,3]);
+ if(S.lump.length)table(['Money coming in once','Amount','At age'],S.lump.map(r=>[r.n,K(+r.v),String(r.age)]),[118,36,24],[1,2]);
+ head('Assumptions and limits');
+ txt('Growth rates are your own estimates, reduced by inflation, and are applied evenly every year. Real markets go up and down, so the dashed scenarios (2% a year worse or better) show a range rather than a forecast. Pension tax uses one flat rate. Capital gains tax, inheritance tax, fees and care costs are not modelled unless you entered them. This report is general information, not personal financial advice. For decisions about pensions or large sums, consider a regulated financial adviser or the free MoneyHelper service.',9,MUTE);
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(8);d.setTextColor(...MUTE);d.text(`Page ${i} of ${n}`,PW-M,292,{align:'right'})}
+ return d;
+};
+$('pdfBtn').addEventListener('click',async()=>{const note=$('pdfNote'),b=$('pdfBtn');b.disabled=true;note.textContent='Building your report…';
+ try{const lib=await loadPDF();const doc=buildPDF(lib.jsPDF);const blob=doc.output('blob');
+  if(dl){try{await dl.save({filename:`retirement-plan-report-${new Date().toLocaleDateString('en-CA')}.pdf`,data:blob});note.textContent='Report ready.'}catch(e){note.textContent='The download was cancelled or blocked.'}}
+  else if(!inClaude&&plainDownload(`retirement-plan-report-${new Date().toLocaleDateString('en-CA')}.pdf`,blob))note.textContent='Report ready.';
+  else note.textContent='Downloads are not available in this view. Open the page on its own and try again.';
+ }catch(e){note.textContent='Could not build the report: '+(e&&e.message||e)}
+ b.disabled=false});
+}
+</script>
+<script>
+{
+const pages=[...document.querySelectorAll('[data-page]')],names=new Set(pages.map(p=>p.dataset.page));
+const navs=[...document.querySelectorAll('#nav a')];
+let pendingSub=null,pendingTab=null;
+const show=()=>{const h=location.hash.slice(1),pg=names.has(h)?h:'home';
+ pages.forEach(p=>p.hidden=p.dataset.page!==pg);
+ navs.forEach(a=>{if(a.getAttribute('href')==='#'+pg&&!a.classList.contains('logo'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=pg==='home'?'Cash and Ideas':(navs.find(a=>a.getAttribute('href')==='#'+pg&&!a.classList.contains('logo'))?.textContent||'')+' | Cash and Ideas';
+ requestAnimationFrame(()=>{
+  if(pendingTab){const b=[...document.querySelectorAll('#tabs button')].find(x=>x.textContent===pendingTab);b?.click()}
+  const el=pendingSub&&document.getElementById(pendingSub);
+  if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+  pendingSub=pendingTab=null});
+};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(!names.has(h))return;
+ e.preventDefault();pendingSub=a.dataset.sub||null;pendingTab=a.dataset.tab||null;
+ if(location.hash==='#'+h)show();else location.hash=h});
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
