@@ -1,4 +1,4 @@
-# Cash and Ideas
+# MoneyIQ (Cash and Ideas)
 
 A single-page UK personal finance site: best savings rates, an after-tax interest and gilt calculator, a retirement plan modeller (CSV import, PDF report), a cash-by-timeline guide, investment ideas and key dates.
 
