@@ -118,7 +118,9 @@ nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;paddin
 .opt{background:#ffffff;color:#0f1a2e;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;border-top:10px solid var(--c)}
 :root[data-theme=dark] .opt{background:#14223b;color:#e7eefb}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .opt{background:#14223b;color:#e7eefb}}
-.opt .when{font-size:14px;font-weight:600;color:var(--c2)}
+.opt .when{font-size:14px;font-weight:600;color:#0a2f6b}
+:root[data-theme=dark] .opt .when{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .opt .when{color:#fff}}
 .opt h2{font-size:clamp(24px,2.6vw,30px)}
 .opt p{margin:0;font-size:15px;color:var(--mute)}
 .opt ul{list-style:none;margin:4px 0 0;padding:0;flex:1}
