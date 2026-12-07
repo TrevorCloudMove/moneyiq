@@ -1,4 +1,4 @@
-# MoneyIQ (Cash and Ideas)
+# TP Money IQ
 
 A single-page UK personal finance site organised by time horizon:
 
@@ -77,3 +77,15 @@ Before going live, update the privacy notice and check whether you need to pay t
 - **Tax**: Income tax, Pension relief, Landlord tax.
 
 Every page ends with Next step links. "About you" (age, retirement age, salary, pension %, tax band) is entered once and shared across the tools, stored only in the browser under `ci-me`.
+
+## Privacy and security (v2.4.0)
+
+The site stores no personal information. Everything a visitor types is kept in their own browser (`localStorage`, keys starting `ci-`), and the home page has a button to delete it all. There are no analytics, no tracking cookies and no third-party scripts: the fonts and jsPDF are served from `site/vendor/`.
+
+Protection that is built in:
+
+- **Content-Security-Policy** with a SHA-256 hash for every inline script, so the browser runs only the site's own code. `tools/csp.py` writes the hashes into `site/staticwebapp.config.json`; the deploy workflow runs it on every push, so they can't go stale. Run `python3 tools/csp.py --check` locally to confirm.
+- **Other headers**: HSTS, `X-Frame-Options: DENY` and `frame-ancestors 'none'` (no clickjacking), `nosniff`, `Referrer-Policy: no-referrer`, a `Permissions-Policy` that blocks camera, microphone, location and payment, and cross-origin isolation headers.
+- **Nothing to attack on the server**: no database, no API, no forms that post data. Azure Static Web Apps includes Azure's platform DDoS protection.
+
+Recommended account hygiene: phishing-resistant MFA on GitHub and Azure, a branch protection rule on `main`, and rotating the deployment token (`az staticwebapp secrets reset-api-key -n swa-cash-and-ideas -g rg-cash-and-ideas`, then update the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret) if it's ever exposed.
