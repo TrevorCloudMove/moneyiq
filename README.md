@@ -67,3 +67,13 @@ The gate is controlled by `site/auth.json`. While `"enabled": false`, everyone c
 8. Commit and push. Test in a private window: downloads should ask you to register; after signing in your email shows in the menu and downloads work.
 
 Before going live, update the privacy notice and check whether you need to pay the ICO data protection fee (storing email addresses is processing personal data).
+
+## Site layout (v2.2.0)
+
+- **Home**: what the site does, the three time horizons, Tax calculators, "Match cash to your dates" and the site index.
+- **Save**: Best rates, Interest after tax, Key dates.
+- **Invest**: Ideas, Scenario builder (with "Add to My plan"), Fund returns.
+- **Plan**: 1 Interview, 2 Your plan, 3 Report.
+- **Tax**: Income tax, Pension relief, Landlord tax.
+
+Every page ends with Next step links. "About you" (age, retirement age, salary, pension %, tax band) is entered once and shared across the tools, stored only in the browser under `ci-me`.

@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f1a2e,#e7eefb);--mute:light-dark(#4d5b73,#9fb0cc);--line:light-dark(#d8e1ef,#22314d);--panel:light-dark(#f1f5fc,#111b2e);--g:#0a2f6b;--g2:light-dark(#1d5fc4,#6fb3ff);--lime:#cfe6ff;--coral:#ff6f59;--acc:light-dark(#1d5fc4,#9ccfff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:128px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px}
@@ -76,12 +76,29 @@ nav a:hover{text-decoration:underline}
 .asof{font-size:13px;color:#a8c2e6;margin-top:14px}
 </style>
 <div id="stale" class="stale" role="status" hidden></div>
-<nav id="nav"><a class="logo" href="#home">Cash and Ideas</a><a href="#home">Home</a><a href="#tax">Calculators</a><span class="grp">Short-term</span><a href="#rates">Best rates</a><a href="#calc">Savings calculator</a><a href="#timeline">Timeline</a><span class="grp">Medium-term</span><a href="#ideas">Investing</a><span class="grp">Long-term</span><a href="#interview">Plan interview</a><a href="#plan">My plan</a><a href="#landlord">Landlord tax</a><a href="#dates">Key dates</a><span id="acct"></span></nav>
-<div id="crumb" class="crumb" hidden></div>
+<nav id="nav"><a class="logo" href="#home">Cash and Ideas</a><a href="#home" data-sec="home">Home</a><a href="#rates" data-sec="save">Save</a><a href="#ideas" data-sec="invest">Invest</a><a href="#interview" data-sec="plan">Plan</a><a href="#tax" data-sec="tax">Tax</a><span id="acct"></span></nav>
+<div id="crumb" class="subnav" hidden><div class="sublinks" id="subLinks"></div><div id="meSlot"></div></div>
 <style>
 nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;padding-left:12px;border-left:1px solid #ffffff33}
-.crumb{background:var(--panel);font-size:14px;padding:8px max(5vw,16px);color:var(--mute);border-bottom:1px solid var(--line)}
-.crumb a{color:var(--g2);font-weight:600;text-decoration:none}
+.subnav{background:var(--panel);font-size:14px;padding:6px max(5vw,16px);color:var(--mute);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;position:sticky;top:var(--navh,58px);z-index:4}
+.sublinks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-right:auto}
+.sublinks a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 14px;border-radius:18px;min-height:36px;display:inline-flex;align-items:center;gap:8px}
+.sublinks a:hover{background:var(--bg)}
+.sublinks a[aria-current=true]{background:var(--g);color:#fff}
+.sublinks a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sublinks .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px}
+.sublinks .arr{color:var(--mute)}
+.nextstep{margin-top:36px;padding:20px 22px;border-radius:14px;background:var(--panel);border-left:6px solid var(--g)}
+.nextstep h3{margin:0 0 10px;font-size:18px}
+.nextstep .nx{display:flex;flex-wrap:wrap;gap:10px}
+.nextstep a{display:inline-flex;flex-direction:column;gap:2px;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.nextstep a span{font-weight:400;font-size:13px;color:var(--mute)}
+.nextstep a:first-child{background:var(--g);border-color:var(--g);color:#fff}.nextstep a:first-child span{color:#cfe0f5}
+.nextstep a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.hcta a{font:600 16px Inter;text-decoration:none;padding:13px 20px;border-radius:10px;min-height:46px;background:var(--lime);color:#0a2f6b}
+.hcta a.ghost{background:transparent;color:#fff;border:1px solid #ffffff66}
+.hcta a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 #home .hband{background:var(--g);color:#fff}
 #home h1{font-size:clamp(34px,5vw,56px);max-width:20ch}
 #home .hband .lede{color:#cfe0f5;font-size:17px;max-width:72ch}
@@ -126,63 +143,64 @@ nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;paddin
 <h1>Plan your money for now, the next few years and the rest of your life</h1>
 <p class="lede">Cash and Ideas is a free UK money guide. It finds the best places to keep cash, shows what you'd keep after tax, suggests ways to invest money you won't need for a while, and lets you model your long-term finances, including retirement and tax on rental income. Rates are checked twice a week, and anything you type stays in your own browser.</p>
 <p class="today"><span><b><span data-d="bank_rate" data-f="p2">4.00%</span></b>Bank Rate</span><span><b><span data-d="cpi" data-f="p1">3.6%</span></b>inflation</span><span><b><span data-d="best_1yr" data-f="p2">5.32%</span></b>best 1-year bond</span><span><b><span data-d="premium_bonds" data-f="p2">4.35%</span></b>Premium Bonds</span></p>
+<p class="hcta"><a href="#interview">Start your plan</a><a class="ghost" href="#rates">See the best rates</a></p>
 <div class="horizon">
 <div class="axis" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="ticks" aria-hidden="true"><span>Now</span><span>3 years</span><span>10 years and beyond</span></div>
 <div class="opts">
 <article class="opt" style="--c:#bfe0ff;--c2:#1d5fc4">
 <div class="when">Short-term: money you'll need within 3 years</div>
-<h2>Cash and savings</h2>
+<h2>Save</h2>
 <p>Keep it safe and earning the most interest you can, with no risk to the amount you put in.</p>
 <ul>
 <li><a href="#rates"><b>Best rates now</b><span>Easy access, fixed bonds, cash ISAs, NS&amp;I</span></a></li>
-<li><a href="#calc"><b>What you'd keep after tax</b><span>Interest calculator and low-coupon gilts</span></a></li>
-<li><a href="#timeline"><b>Match cash to your timeline</b><span>Which account for which date</span></a></li>
+<li><a href="#calc"><b>Interest after tax</b><span>Interest calculator and low-coupon gilts</span></a></li>
+<li><a href="#dates"><b>Key dates</b><span>Rate decisions, inflation, ISA deadline</span></a></li>
 </ul>
 <a class="go" href="#rates">See the best rates</a>
 </article>
 <article class="opt" style="--c:#5aa2f5;--c2:#1f5fd1">
 <div class="when">Medium-term: money you can leave for 3 years or more</div>
-<h2>Investing</h2>
+<h2>Invest</h2>
 <p>Aim to beat inflation by investing, accepting that values go up and down along the way.</p>
 <ul>
 <li><a href="#ideas"><b>Investment ideas</b><span>Nine options with how much each can swing</span></a></li>
 <li><a href="#ideas" data-sub="scenario"><b>Scenario builder</b><span>Model a mix of real funds over 3 years or more</span></a></li>
-<li><a href="#timeline" data-sub="timeline"><b>Ladder money over 1 to 5 years</b><span>Gilts and fixed ISAs that mature in turn</span></a></li>
+<li><a href="#timeline"><b>Ladder money over 1 to 5 years</b><span>Gilts and fixed ISAs that mature in turn</span></a></li>
 </ul>
 <a class="go" href="#ideas">Explore investing</a>
 </article>
 <article class="opt" style="--c:#1f5fd1;--c2:#0a2f6b">
 <div class="when">Long-term: financial modelling</div>
-<h2>Plan and model</h2>
+<h2>Plan</h2>
 <p>Test whether your savings, pensions and property income will pay for your goals, year by year.</p>
 <ul>
-<li><a href="#interview"><b>Plan interview</b><span>Answer simple questions; see your money every 10 years to 80</span></a></li>
-<li><a href="#plan"><b>My plan</b><span>Will my money last? Chart, goals, health check</span></a></li>
-<li><a href="#landlord"><b>Rental income tax calculator</b><span>Tax on your rent, mortgage interest relief, 2027 changes</span></a></li>
-<li><a href="#plan" data-sub="import"><b>Import a spreadsheet or get a PDF</b><span>CSV template and downloadable report</span></a></li>
+<li><a href="#interview"><b>1. Interview</b><span>Answer simple questions; see your money every 10 years to 80</span></a></li>
+<li><a href="#plan"><b>2. Your plan</b><span>Fine-tune pots, income and goals. Will my money last?</span></a></li>
+<li><a href="#plan" data-sub="pdfBtn"><b>3. Report</b><span>Download a PDF, or import and export a spreadsheet</span></a></li>
 </ul>
-<a class="go" href="#plan">Start modelling</a>
+<a class="go" href="#interview">Start your plan</a>
 </article>
 </div>
 </div>
 </div></section>
 
 <section class="band" style="padding-bottom:0"><div class="wrap">
-<h2>Calculators</h2>
-<p class="lede">Quick answers to two everyday questions.</p>
-<div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-<article class="opt" style="--c:#5aa2f5;--c2:#1f5fd1"><div class="when">Income Tax, National Insurance, student loan</div><h2>What will I take home?</h2><p>Enter your salary or self-employed profit and see your take-home pay by year, month and week, with every deduction explained.</p><a class="go" href="#tax" data-sub="itCalc">Income tax calculator</a></article>
-<article class="opt" style="--c:#1f5fd1;--c2:#0a2f6b"><div class="when">Relief at source, net pay, salary sacrifice</div><h2>How much tax relief do I get on my pension?</h2><p>See what goes into your pension, what it really costs you, and any extra relief you need to claim from HMRC.</p><a class="go" href="#tax" data-sub="prCalc">Pension tax relief calculator</a></article>
+<h2>Tax</h2>
+<p class="lede">Three calculators for the questions that come up most.</p>
+<div class="opts">
+<article class="opt" style="--c:#bfe0ff;--c2:#1d5fc4"><div class="when">Income Tax, National Insurance, student loan</div><h2>What will I take home?</h2><p>Enter your salary or self-employed profit and see your take-home pay by year, month and week, with every deduction explained.</p><a class="go" href="#tax" data-sub="itCalc">Income tax</a></article>
+<article class="opt" style="--c:#5aa2f5;--c2:#1f5fd1"><div class="when">Relief at source, net pay, salary sacrifice</div><h2>How much tax relief do I get on my pension?</h2><p>See what goes into your pension, what it really costs you, and any extra relief you need to claim from HMRC.</p><a class="go" href="#tax" data-sub="prCalc">Pension relief</a></article>
+<article class="opt" style="--c:#1f5fd1;--c2:#0a2f6b"><div class="when">Rent, mortgage interest, 2027 changes</div><h2>How much tax do I pay on rent?</h2><p>Work out tax on rental income, with the finance cost credit, allowances and what you keep. It can feed straight into your plan.</p><a class="go" href="#landlord">Landlord tax</a></article>
 </div>
 </div></section>
 <section class="band"><div class="wrap">
-<h2>Which option is right for you?</h2>
-<p class="lede">Sort your money by when you'll need it. Most people use all three.</p>
+<h2>New here?</h2>
+<p class="lede">Sort your money by when you'll need it. Most people use all three sections.</p>
 <details class="howto" data-howto="home" open><summary>New here? How to use this site<span>3 steps and an example</span></summary><div class="howto-b">
 <div><h4>Steps</h4><ol>
 <li><b>List your money and when you'll need it.</b> For each amount, write down roughly when you'll spend it: any time, within 3 years, or later.</li>
-<li><b>Go to the matching section.</b> Money needed within 3 years goes to short-term cash, money with no date to investing, and pensions and retirement to My plan.</li>
+<li><b>Go to the matching section.</b> Money needed within 3 years goes to Save, money with no date to Invest, and pensions and retirement to Plan. Tax has the calculators.</li>
 <li><b>Read the guide at the top of each section, then try its example.</b> Every calculator has a "Try this example" button. Once you've seen how it works, swap in your own figures. They stay in your browser and are never sent anywhere.</li>
 </ol></div>
 <div class="ex"><h4>Example</h4><p>Alex has £40,000 and is a higher-rate taxpayer.</p>
@@ -193,10 +211,32 @@ nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;paddin
 </tbody></table></div>
 <p class="exnote">Then Alex checks the after-tax figure for each in the <a href="#calc">calculator</a>, and models retirement in <a href="#plan">My plan</a>.</p></div>
 </div></details>
-<div class="which">
-<div><h3>Needed within 3 years</h3><p>House deposit, car, emergency fund, a tax bill. Keep it in cash so a market fall can't cost you. Start with <a href="#rates">short-term cash</a>.</p></div>
-<div><h3>Can wait 3 years or more</h3><p>Money with no fixed date. Investing has usually beaten cash over periods this long, though not every time. See <a href="#ideas">medium-term investing</a>.</p></div>
-<div><h3>Retirement and the big picture</h3><p>Pensions, ISAs, property and income over decades. Model it in <a href="#plan">My plan</a>, and work out tax on rent with the <a href="#landlord">landlord calculator</a>.</p></div>
+
+</div></section>
+<section class="band" id="timeline"><div class="wrap">
+<h2>Match the cash to when you'll need it</h2>
+<p class="lede">The simplest rule: money you need soon stays in cash. Lock up money only until the date you need it. Shares are for money you can leave for five years or more.</p>
+<details class="howto" data-howto="timeline" open><summary>How to match your money to dates<span>4 steps and a worked example</span></summary><div class="howto-b">
+<div><h4>Steps</h4><ol>
+<li><b>Set aside an emergency fund first.</b> Keep 3 to 6 months of essential spending in instant access. If your outgoings are £2,000 a month, that's £6,000 to £12,000.</li>
+<li><b>List each big spend with its date and amount:</b> a house, car, wedding, tax bill or school fees.</li>
+<li><b>Put each one in the column</b> below for how far away it is.</li>
+<li><b>Choose a product that ends before the date.</b> If a fix would end after you need the money, pick a shorter one.</li>
+</ol></div>
+<div class="ex"><h4>Worked example</h4><p>Taylor spends £2,500 a month and has these plans:</p>
+<div class="scroll"><table><thead><tr><th>Need</th><th>When</th><th>Where it goes</th></tr></thead><tbody>
+<tr><td>Emergency fund £10,000</td><td>Any time</td><td>Instant access</td></tr>
+<tr><td>Car £15,000</td><td>In 10 months</td><td>6-month bond, then easy access</td></tr>
+<tr><td>Wedding £20,000</td><td>In 2 years</td><td>2-year fixed cash ISA</td></tr>
+<tr><td>Retirement top-up £30,000</td><td>In 12 years</td><td>Stocks and shares ISA</td></tr>
+</tbody></table></div>
+<p class="exnote">Each pound has a job and a date, and nothing is locked away past the day it's needed.</p></div>
+</div></details>
+<div class="tl">
+<div><em>Now to 3 months</em><h3>Instant access</h3><ul><li>Top easy access <span data-d="easy_range" data-f="raw">4.7% to 5.25%</span> (watch bonus expiry)</li><li>Premium Bonds <span data-d="premium_bonds" data-f="p2">4.35%</span> tax-free (average luck)</li><li>Money market fund in an ISA or SIPP</li></ul><p>Emergency fund, deposit money, bills.</p></div>
+<div><em>3 to 12 months</em><h3>Short fixes</h3><ul><li>6-month bond <span data-d="six_month" data-f="p2">4.71%</span></li><li>1-year bond up to <span data-d="best_1yr" data-f="p2">5.32%</span></li><li>Gilt maturing just before your date</li></ul><p>A house purchase or a known bill. Make sure the fix ends before completion.</p></div>
+<div><em>1 to 5 years</em><h3>Ladder it</h3><ul><li>2-year cash ISA <span data-d="cisa_2yr" data-f="p2">5.12%</span></li><li>5-year cash ISA <span data-d="cisa_5yr" data-f="p2">5.30%</span></li><li>Gilt ladder, one maturing each year</li></ul><p>Split across terms so something matures every year.</p></div>
+<div><em>5 years and more</em><h3>Invest</h3><ul><li>Stocks and shares ISA (£20k a year)</li><li>SIPP with tax relief</li><li>Global, diversified funds</li></ul><p>See the ideas below. Expect years when it falls.</p></div>
 </div>
 </div></section>
 
@@ -204,45 +244,37 @@ nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;paddin
 <h2>Site index</h2>
 <p class="lede">Every page and tool on the site.</p>
 <div class="idx">
-<section><h3><a href="#rates">Short-term: best rates</a></h3><ul>
+<section><h3><a href="#rates">Save</a></h3><ul>
 <li><a href="#rates" data-sub="ladderBox">Rate ladder chart<span>vs Bank Rate and inflation</span></a></li>
 <li><a href="#rates" data-sub="rateTable" data-tab="Easy access">Easy access accounts<span>up to <span data-d="best_easy" data-f="p2">5.25%</span></span></a></li>
 <li><a href="#rates" data-sub="rateTable" data-tab="Fixed bonds">Fixed-rate bonds<span>up to <span data-d="best_1yr" data-f="p2">5.32%</span></span></a></li>
 <li><a href="#rates" data-sub="rateTable" data-tab="Cash ISAs">Cash ISAs<span>tax-free, up to <span data-d="best_cisa" data-f="p2">5.30%</span></span></a></li>
 <li><a href="#rates" data-sub="rateTable" data-tab="NS&amp;I">NS&amp;I and Premium Bonds<span>Treasury-backed</span></a></li>
 <li><a href="#rates" data-sub="rateTable" data-tab="Regular savers">Regular savers<span>up to <span data-d="regsaver" data-f="p0">8%</span></span></a></li>
-</ul></section>
-<section><h3><a href="#calc">Short-term: calculator</a></h3><ul>
 <li><a href="#calc" data-sub="calc">Interest after tax<span>with ISA comparison</span></a></li>
 <li><a href="#calc" data-sub="gilt">Low-coupon gilt yield<span>after tax</span></a></li>
-<li><a href="#timeline">Match your timeline<span>now to 5+ years</span></a></li>
+<li><a href="#dates">Key dates<span>rate decisions, inflation, ISA deadline</span></a></li>
+<li><a href="#timeline">Match your timeline<span>on this page</span></a></li>
 </ul></section>
-<section><h3><a href="#ideas">Medium-term: investing</a></h3><ul>
+<section><h3><a href="#ideas">Invest</a></h3><ul>
 <li><a href="#ideas" data-sub="cards">Nine ideas with risk levels<span>gilts to gold</span></a></li>
 <li><a href="#ideas" data-sub="scenario">Scenario builder<span>bad, typical and good cases</span></a></li>
 <li><a href="#ideas" data-sub="scFunds">Fund returns and links<span>9 funds, 3 and 5 years</span></a></li>
 </ul></section>
-<section><h3><a href="#interview">Long-term: Plan interview</a></h3><ul>
-<li><a href="#interview">Guided questions<span>about 10 minutes</span></a></li>
-</ul></section>
-<section><h3><a href="#plan">Long-term: My plan</a></h3><ul>
-<li><a href="#plan" data-sub="pfind">Results and chart<span>does your money last?</span></a></li>
-<li><a href="#plan" data-sub="import">Import a CSV<span>and download the template</span></a></li>
-<li><a href="#plan" data-sub="pdfBtn">PDF report<span>download your results</span></a></li>
+<section><h3><a href="#interview">Plan</a></h3><ul>
+<li><a href="#interview">1. Interview<span>about 10 minutes</span></a></li>
+<li><a href="#plan" data-sub="pfind">2. Your plan: results and chart<span>does your money last?</span></a></li>
 <li><a href="#plan" data-sub="ped">Enter your figures<span>pots, income, goals</span></a></li>
 <li><a href="#plan" data-sub="pchecks">Health check<span>what to look at</span></a></li>
 <li><a href="#plan" data-sub="pmile">Where you'll be by age<span>1 to 10 year steps</span></a></li>
+<li><a href="#plan" data-sub="pdfBtn">3. Report: PDF<span>download your results</span></a></li>
+<li><a href="#plan" data-sub="import">Import a CSV<span>and download the template</span></a></li>
 </ul></section>
-<section><h3><a href="#landlord">Long-term: landlord tax</a></h3><ul>
-<li><a href="#landlord" data-sub="ltForm">Rental income tax calculator<span>2025/26 to 2027/28</span></a></li>
-<li><a href="#landlord" data-sub="ltGuide">How rental income is taxed<span>allowances, Section 24, MTD</span></a></li>
-</ul></section>
-<section><h3><a href="#tax">Calculators</a></h3><ul>
+<section><h3><a href="#tax">Tax</a></h3><ul>
 <li><a href="#tax" data-sub="itCalc">Income tax and take-home pay<span>employed or self-employed</span></a></li>
 <li><a href="#tax" data-sub="prCalc">Pension tax relief<span>all three methods</span></a></li>
-</ul></section>
-<section><h3><a href="#dates">Key dates</a></h3><ul>
-<li><a href="#dates">Rate decisions, inflation, ISA deadline<span>coming up</span></a></li>
+<li><a href="#landlord" data-sub="ltForm">Landlord tax<span>2025/26 to 2027/28</span></a></li>
+<li><a href="#landlord" data-sub="ltGuide">How rental income is taxed<span>allowances, Section 24, MTD</span></a></li>
 </ul></section>
 </div>
 </div></section>
@@ -544,32 +576,7 @@ goal,New car,one-off,20000,,,62,62</pre>
 .tl p{margin:8px 0 0;font-size:15px;color:var(--mute)}
 .tl ul{margin:8px 0 0;padding-left:18px;font-size:15px}
 </style>
-<section class="band" id="timeline" data-page="timeline"><div class="wrap">
-<h2>Match the cash to when you'll need it</h2>
-<p class="lede">The simplest rule: money you need soon stays in cash. Lock up money only until the date you need it. Shares are for money you can leave for five years or more.</p>
-<details class="howto" data-howto="timeline" open><summary>How to match your money to dates<span>4 steps and a worked example</span></summary><div class="howto-b">
-<div><h4>Steps</h4><ol>
-<li><b>Set aside an emergency fund first.</b> Keep 3 to 6 months of essential spending in instant access. If your outgoings are £2,000 a month, that's £6,000 to £12,000.</li>
-<li><b>List each big spend with its date and amount:</b> a house, car, wedding, tax bill or school fees.</li>
-<li><b>Put each one in the column</b> below for how far away it is.</li>
-<li><b>Choose a product that ends before the date.</b> If a fix would end after you need the money, pick a shorter one.</li>
-</ol></div>
-<div class="ex"><h4>Worked example</h4><p>Taylor spends £2,500 a month and has these plans:</p>
-<div class="scroll"><table><thead><tr><th>Need</th><th>When</th><th>Where it goes</th></tr></thead><tbody>
-<tr><td>Emergency fund £10,000</td><td>Any time</td><td>Instant access</td></tr>
-<tr><td>Car £15,000</td><td>In 10 months</td><td>6-month bond, then easy access</td></tr>
-<tr><td>Wedding £20,000</td><td>In 2 years</td><td>2-year fixed cash ISA</td></tr>
-<tr><td>Retirement top-up £30,000</td><td>In 12 years</td><td>Stocks and shares ISA</td></tr>
-</tbody></table></div>
-<p class="exnote">Each pound has a job and a date, and nothing is locked away past the day it's needed.</p></div>
-</div></details>
-<div class="tl">
-<div><em>Now to 3 months</em><h3>Instant access</h3><ul><li>Top easy access <span data-d="easy_range" data-f="raw">4.7% to 5.25%</span> (watch bonus expiry)</li><li>Premium Bonds <span data-d="premium_bonds" data-f="p2">4.35%</span> tax-free (average luck)</li><li>Money market fund in an ISA or SIPP</li></ul><p>Emergency fund, deposit money, bills.</p></div>
-<div><em>3 to 12 months</em><h3>Short fixes</h3><ul><li>6-month bond <span data-d="six_month" data-f="p2">4.71%</span></li><li>1-year bond up to <span data-d="best_1yr" data-f="p2">5.32%</span></li><li>Gilt maturing just before your date</li></ul><p>A house purchase or a known bill. Make sure the fix ends before completion.</p></div>
-<div><em>1 to 5 years</em><h3>Ladder it</h3><ul><li>2-year cash ISA <span data-d="cisa_2yr" data-f="p2">5.12%</span></li><li>5-year cash ISA <span data-d="cisa_5yr" data-f="p2">5.30%</span></li><li>Gilt ladder, one maturing each year</li></ul><p>Split across terms so something matures every year.</p></div>
-<div><em>5 years and more</em><h3>Invest</h3><ul><li>Stocks and shares ISA (£20k a year)</li><li>SIPP with tax relief</li><li>Global, diversified funds</li></ul><p>See the ideas below. Expect years when it falls.</p></div>
-</div>
-</div></section>
+
 
 <style>
 #ideas{background:var(--g);color:#fff}
@@ -678,6 +685,8 @@ goal,New car,one-off,20000,,,62,62</pre>
 <div class="big" id="scMid">£0</div>
 <p class="verdict" id="scVerdict"></p>
 <dl id="scOut"></dl>
+<p style="margin:14px 0 0"><button type="button" class="btn" id="scToPlan">Add to My plan as a stocks and shares ISA</button></p>
+<p class="hint" id="scToPlanMsg" role="status" style="font-size:13px;color:var(--mute);margin:6px 0 0"></p>
 </div>
 </div>
 
@@ -1639,6 +1648,10 @@ $('scFunds').addEventListener('input',e=>{const i=e.target.closest('input[data-f
 $('scPresets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.w={...PRESETS[b.dataset.p]};st.preset=b.dataset.p;save();render()});
 $('scBasis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.basis=b.dataset.v;save();render()});
 ['scAmt','scMon','scYrs','scFee'].forEach(k=>$(k).addEventListener('input',()=>{save();render()}));
+$('scToPlan').addEventListener('click',()=>{const eng=window.__planEngine;if(!R||!eng){$('scToPlanMsg').textContent='Choose a mix first.';return}
+ const P=eng.get(),nm='Scenario: '+(st.preset||'custom mix'),h={n:nm,t:'isa',v:Math.round(R.A),c:Math.round(R.M),g:Math.round(R.mu*1000)/10};
+ const i=P.hold.findIndex(x=>x.n===nm);if(i>=0)P.hold[i]=h;else P.hold.push(h);eng.load(P);
+ $('scToPlanMsg').innerHTML=`Added "${nm}" to My plan: ${gbp(h.v)} now, ${gbp(h.c)} a month, ${h.g}% a year. <a href="#plan" data-sub="ped">Open My plan</a>`});
 render();
 }
 </script>
@@ -1928,30 +1941,138 @@ $('ivRes').addEventListener('click',e=>{const b=e.target.closest('button[data-iv
  if(v==='restart'){A={};STEPS.forEach(s=>s.f.forEach(f=>A[f.k]=f.d));step=0;save();render()}
  if(v==='load'){if(!confirmLoad){confirmLoad=true;b.textContent='Click again to replace what\'s in My plan';$('ivMsg').textContent='This copies your answers into My plan and replaces anything already there.';return}
   confirmLoad=false;const st=buildPlan();window.__planEngine.load(st);location.hash='plan'}});
+window.__iv={set:o=>{Object.assign(A,o);save();if(step>=STEPS.length)results();else render()},get:()=>({...A})};
 render();
+}
+</script>
+<style>
+.mechip{font:600 14px Inter;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mechip b{color:var(--g2)}
+.mechip:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#meDlg{border:0;border-radius:14px;padding:0;max-width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0005}
+#meDlg::backdrop{background:#0a1a3380}
+#meDlg form{padding:22px}
+#meDlg h2{margin:0 0 6px;font-size:22px}
+#meDlg .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#meDlg label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+#meDlg input,#meDlg select{font:16px Inter;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#meDlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:520px){#meDlg .g{grid-template-columns:1fr}}
+</style>
+<dialog id="meDlg" aria-labelledby="meH"><form method="dialog">
+<h2 id="meH">About you</h2>
+<p class="hint" style="font-size:14px;color:var(--mute);margin:0">Enter these once and every tool uses them: the interview, My plan, the tax calculators, the savings calculator and landlord tax. They stay in your browser. Change a figure in any tool and it updates here too.</p>
+<div class="g">
+<label for="me-age">Your age now<input id="me-age" type="number" min="16" max="100" inputmode="numeric"></label>
+<label for="me-retire">Age you want to retire<input id="me-retire" type="number" min="40" max="100" inputmode="numeric"></label>
+<label for="me-salary">Salary before tax (£ a year)<input id="me-salary" type="number" min="0" step="500" inputmode="decimal"></label>
+<label for="me-pensionPct">Your pension contribution (% of salary)<input id="me-pensionPct" type="number" min="0" max="100" step="0.5" inputmode="decimal"></label>
+<label for="me-band" style="grid-column:1/-1">Income tax band<select id="me-band"><option value="">Work it out from my salary</option><option value="b">Basic 20%</option><option value="h">Higher 40%</option><option value="a">Additional 45%</option></select></label>
+</div>
+<div class="row"><button type="button" class="btn" id="meClear">Clear</button><button type="submit" class="btn" id="meSave" style="background:var(--g);color:#fff;border-color:var(--g)">Save and use everywhere</button></div>
+</form></dialog>
+<script>
+// ---- Shared "About you" details, entered once and synced across tools ----
+{
+const $=id=>document.getElementById(id);
+const F=['age','retire','salary','pensionPct','band'];
+let ME={};try{ME=JSON.parse(localStorage.getItem('ci-me'))||{}}catch(e){}
+const bandOf=s=>s>125140?'a':s>50270?'h':'b';
+const effBand=()=>ME.band||(ME.salary>0?bandOf(ME.salary):'');
+let syncing=false;
+const setEl=(id,v)=>{const e=$(id);if(!e||v==null||v==='')return;if(String(e.value)===String(v))return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
+// push ME into every tool except the one the change came from
+const push=(src)=>{syncing=true;try{
+ const has=k=>ME[k]!=null&&ME[k]!=='';
+ if(src!=='iv'&&window.__iv){const o={};if(has('age'))o.age=+ME.age;if(has('retire'))o.retire=+ME.retire;if(has('salary'))o.salary=+ME.salary;if(has('pensionPct'))o.wpPct=+ME.pensionPct;if(Object.keys(o).length)window.__iv.set(o)}
+ if(src!=='plan'&&window.__planEngine&&(has('age')||has('retire'))){const P=window.__planEngine.get();let ch=false;
+  if(has('age')&&+P.age!==+ME.age){P.age=+ME.age;ch=true}if(has('retire')&&+P.retire!==+ME.retire){P.retire=+ME.retire;ch=true}if(ch)window.__planEngine.load(P)}
+ if(src!=='it'){if(has('salary')){setEl('itPer','1');setEl('itSal',ME.salary)}if(has('pensionPct'))setEl('itPen',ME.pensionPct)}
+ if(src!=='pr'&&has('salary'))setEl('prInc',ME.salary);
+ if(src!=='lt'&&src!=='init'&&has('salary'))setEl('ltOther',ME.salary);
+ if(src!=='band'&&effBand())setEl('band',effBand());
+}finally{syncing=false}};
+const saveME=()=>{try{localStorage.setItem('ci-me',JSON.stringify(ME))}catch(e){}chip();document.dispatchEvent(new CustomEvent('me-updated',{detail:{...ME}}))};
+const setME=(o,src)=>{let ch=false;Object.entries(o).forEach(([k,v])=>{if(v===''||v==null||Number.isNaN(v))return;if(ME[k]!==v){ME[k]=v;ch=true}});
+ if('salary' in o&&src!=='band'&&src!=='dlg')delete ME.band;if(ch||src==='dlg'){saveME();push(src)}};
+window.ME={get:()=>({...ME,band:effBand()}),set:o=>setME(o,'api')};
+// listen to the tools
+const num=v=>v===''?'':+v;
+document.addEventListener('input',e=>{if(syncing)return;const t=e.target,id=t.id||'';
+ if(t.closest&&t.closest('#ivCard')){const k=t.dataset.k,m={age:'age',retire:'retire',salary:'salary',wpPct:'pensionPct'}[k];if(m&&t.value!=='')setME({[m]:+t.value},'iv');return}
+ if(id==='ps-age'||id==='ps-retire'){if(t.value!=='')setME({[id.slice(3)]:+t.value},'plan');return}
+ if(id==='itSal'){const per=+($('itPer')?.value||1);if(t.value!=='')setME({salary:Math.round(+t.value*per)},'it');return}
+ if(id==='itPen'){if(t.value!=='')setME({pensionPct:+t.value},'it');return}
+ if(id==='prInc'){if(t.value!=='')setME({salary:+t.value},'pr');return}
+},true);
+document.addEventListener('change',e=>{if(syncing)return;if(e.target.id==='band'){ME.band=e.target.value;saveME()}},true);
+// chip and dialog
+const dlg=$('meDlg');
+const chip=()=>{const slot=$('meSlot');if(!slot)return;const parts=[];if(ME.age)parts.push('age '+ME.age);if(ME.salary)parts.push('£'+Math.round(ME.salary/1000)+'k');
+ slot.innerHTML=`<button type="button" class="mechip" id="meChip" aria-haspopup="dialog">About you${parts.length?': <b>'+parts.join(', ')+'</b>':' <b>add your details</b>'}</button>`};
+const open=()=>{F.forEach(k=>{const e=$('me-'+k);e.value=ME[k]??''});if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');$('me-age').focus()};
+const close=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
+document.addEventListener('click',e=>{if(e.target.closest('#meChip'))open()});
+$('meSave').addEventListener('click',e=>{e.preventDefault();const o={};['age','retire','salary','pensionPct'].forEach(k=>{const v=$('me-'+k).value;if(v!=='')o[k]=+v});
+ const b=$('me-band').value;if(b)ME.band=b;else delete ME.band;setME(o,'dlg');close()});
+$('meClear').addEventListener('click',()=>{ME={};saveME();F.forEach(k=>$('me-'+k).value='')});
+chip();
+if(Object.keys(ME).length)push('init');
 }
 </script>
 <script>
 {
 const pages=[...document.querySelectorAll('[data-page]')],names=new Set(pages.map(p=>p.dataset.page));
-const navs=[...document.querySelectorAll('#nav a')];
-let pendingSub=null,pendingTab=null;
-const show=()=>{const h=location.hash.slice(1),pg=names.has(h)?h:'home';
+const navs=[...document.querySelectorAll('#nav a[data-sec]')];
+const SEC={home:'home',rates:'save',calc:'save',dates:'save',ideas:'invest',interview:'plan',plan:'plan',tax:'tax',landlord:'tax'};
+const TITLE={rates:'Best rates',calc:'Interest after tax',dates:'Key dates',ideas:'Invest',interview:'Plan interview',plan:'My plan',tax:'Tax calculators',landlord:'Landlord tax'};
+const SUB={
+ save:[['rates','','Best rates'],['calc','','Interest after tax'],['dates','','Key dates']],
+ invest:[['ideas','cards','Ideas'],['ideas','scenario','Scenario builder'],['ideas','scFunds','Fund returns']],
+ plan:[['interview','','Interview',1],['plan','','Your plan',2],['plan','pdfBtn','Report',3]],
+ tax:[['tax','itCalc','Income tax'],['tax','prCalc','Pension relief'],['landlord','','Landlord tax']]};
+const NEXT={
+ rates:[['calc','','See what you\'d keep after tax','Interest calculator with ISA comparison'],['timeline','','Match cash to your dates','Which account for which date'],['dates','','Key dates','When rates could change']],
+ calc:[['rates','','Compare the best rates','Find an account to put in the calculator'],['ideas','','Invest money you won\'t need for 3 years','Ideas and a scenario builder'],['tax','itCalc','Check your tax band','Income tax calculator']],
+ dates:[['rates','','Back to the best rates','Lock in a rate before a change'],['ideas','','Invest for longer','Money you can leave 3 years or more']],
+ ideas:[['interview','','Put it in a long-term plan','The interview builds your plan in about 10 minutes'],['plan','','Open My plan','Add holdings by hand'],['rates','','Need it within 3 years?','Keep it in cash instead']],
+ interview:[['plan','','Step 2: Your plan','Fine-tune the figures and goals'],['landlord','','Have rental income?','Work out tax on rent and link it to your plan']],
+ plan:[['plan','pdfBtn','Step 3: Download your report','PDF of your results'],['landlord','','Add rental income','Landlord tax links into your plan'],['tax','prCalc','Check your pension tax relief','See what your contributions really cost']],
+ tax:[['landlord','','Landlord tax','If you have rental income'],['interview','','Plan for retirement','Use your take-home and pension figures'],['calc','','Interest after tax','Uses your tax band']],
+ landlord:[['plan','','Use it in My plan','Your rental income is linked automatically'],['tax','itCalc','Income tax on your salary','Take-home pay calculator'],['interview','','Start your plan','Guided questions']]};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lnk=(h,sub)=>`href="#${h}"${sub?` data-sub="${sub}"`:''}`;
+// Next-step blocks at the end of each page
+Object.entries(NEXT).forEach(([pg,items])=>{const els=pages.filter(p=>p.dataset.page===pg),last=els[els.length-1];if(!last)return;
+ const w=last.querySelector('.wrap:last-of-type')||last;const box=document.createElement('div');box.className='nextstep';
+ box.innerHTML='<h3>Next step</h3><div class="nx">'+items.map(([h,sub,t,d])=>`<a ${lnk(h,sub)}>${esc(t)}<span>${esc(d)}</span></a>`).join('')+'</div>';
+ const wraps=last.querySelectorAll('.wrap');(wraps[wraps.length-1]||last).appendChild(box)});
+let pendingSub=null,pendingTab=null,curSub='';
+const resolve=h=>{if(names.has(h))return {pg:h,sub:null};const el=h&&document.getElementById(h);if(el){const p=el.closest('[data-page]');if(p)return {pg:p.dataset.page,sub:h}}return {pg:'home',sub:null}};
+const show=()=>{const r=resolve(location.hash.slice(1)),pg=r.pg;if(r.sub&&!pendingSub)pendingSub=r.sub;
  pages.forEach(p=>p.hidden=p.dataset.page!==pg);
- navs.forEach(a=>{if(a.getAttribute('href')==='#'+pg&&!a.classList.contains('logo'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- const GRP={rates:['Short-term cash','Best rates'],calc:['Short-term cash','Savings calculator'],tax:['Calculators','Income tax and pension relief'],timeline:['Short-term cash','Match your timeline'],ideas:['Medium-term investing','Investment ideas'],interview:['Long-term planning','Plan interview'],plan:['Long-term planning','My plan'],landlord:['Long-term planning','Rental income tax calculator'],dates:['All options','Key dates']};
- const cr=document.getElementById('crumb');if(GRP[pg]){cr.hidden=false;cr.innerHTML='<a href="#home">Home</a> › '+GRP[pg][0]+' › <b>'+GRP[pg][1]+'</b>'}else cr.hidden=true;
- document.title=pg==='home'?'Cash and Ideas':((GRP[pg]?GRP[pg][1]:''))+' | Cash and Ideas';
+ const sec=SEC[pg]||'home';
+ navs.forEach(a=>{if(a.dataset.sec===sec)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ curSub=pendingSub||'';
+ const cr=document.getElementById('crumb'),sl=document.getElementById('subLinks'),items=SUB[sec];
+ if(items){cr.hidden=false;
+  const act=items.findIndex(([h,sub])=>h===pg&&sub&&sub===curSub);const ai=act>=0?act:items.findIndex(([h])=>h===pg);
+  sl.innerHTML=items.map(([h,sub,t,n],i)=>(n&&i?'<span class="arr" aria-hidden="true">›</span>':'')+`<a ${lnk(h,sub)}${i===ai?' aria-current="true"':''}>${n?`<span class="num">${n}</span>`:''}${esc(t)}</a>`).join('');
+ }else cr.hidden=true;
+ document.dispatchEvent(new CustomEvent('page-shown',{detail:{page:pg,section:sec}}));
+ document.title=pg==='home'?'Cash and Ideas':(TITLE[pg]||'')+' | Cash and Ideas';
  requestAnimationFrame(()=>{
   if(pendingTab){const b=[...document.querySelectorAll('#tabs button')].find(x=>x.textContent===pendingTab);b?.click()}
   const el=pendingSub&&document.getElementById(pendingSub);
-  if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+  if(el)el.scrollIntoView?.({block:'start'});else window.scrollTo(0,0);
   pendingSub=pendingTab=null});
 };
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(!names.has(h))return;
- e.preventDefault();pendingSub=a.dataset.sub||null;pendingTab=a.dataset.tab||null;
- if(location.hash==='#'+h)show();else location.hash=h});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);
+ if(!names.has(h)&&!(h&&document.getElementById(h)))return;
+ e.preventDefault();const r=resolve(h);pendingSub=a.dataset.sub||r.sub;pendingTab=a.dataset.tab||null;
+ if(location.hash==='#'+r.pg)show();else location.hash=r.pg});
 window.addEventListener('hashchange',show);
+const nav=document.getElementById('nav'),setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');setH();window.addEventListener('resize',setH);
 show();
 }
 </script>
