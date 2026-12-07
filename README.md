@@ -37,3 +37,33 @@ Not financial advice.
 ## Privacy
 
 The site contains no personal data. Example figures in the planner, calculators and CSV template are made up. Anything a visitor enters is stored only in their own browser (localStorage) and is never sent to a server.
+
+## Accounts for downloads (optional)
+
+Everyone can use the site. Downloads (PDF report, CSV template, CSV export) can be limited to registered users. Only the email address is stored, in your Microsoft Entra External ID tenant; no figures are ever sent to a server.
+
+The gate is controlled by `site/auth.json`. While `"enabled": false`, everyone can download. In the Claude preview the gate is always off.
+
+### Turn it on
+
+1. **Create an External ID tenant**: Microsoft Entra admin centre → Entra ID → Overview → Manage tenants → Create → **External**. Note the tenant subdomain (for example `moneyiq`) and tenant ID.
+2. **Create a sign-up and sign-in user flow** (External Identities → User flows): identity provider **Email with password** or **Email one-time passcode**; collect **Email Address**. Optionally add company branding.
+3. **Register an app** in the external tenant (App registrations → New registration):
+   - Redirect URI (Web): `https://moneyiq.wearecloudmove.com/.auth/login/externalid/callback`
+   - Under Token configuration, add the optional claim **email** to the ID token.
+   - Create a client secret.
+   - Add the app to the user flow (User flows → your flow → Applications → Add application).
+4. **Upgrade the Static Web App to Standard** (custom sign-in providers need it):
+   ```bash
+   az staticwebapp update -n swa-cash-and-ideas -g rg-cash-and-ideas --sku Standard
+   ```
+5. **Add the app settings**:
+   ```bash
+   az staticwebapp appsettings set -n swa-cash-and-ideas -g rg-cash-and-ideas \
+     --setting-names EXTERNALID_CLIENT_ID=<application-client-id> EXTERNALID_CLIENT_SECRET=<client-secret>
+   ```
+6. **Switch on sign-in in the config**: copy `staticwebapp.config.with-signin.json` over `site/staticwebapp.config.json`, replacing `YOUR-SUBDOMAIN` and `YOUR-TENANT-ID` in `wellKnownOpenIdConfiguration`.
+7. **Turn the gate on**: set `"enabled": true` in `site/auth.json`.
+8. Commit and push. Test in a private window: downloads should ask you to register; after signing in your email shows in the menu and downloads work.
+
+Before going live, update the privacy notice and check whether you need to pay the ICO data protection fee (storing email addresses is processing personal data).
