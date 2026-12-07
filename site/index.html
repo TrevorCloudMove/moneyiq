@@ -76,7 +76,7 @@ nav a:hover{text-decoration:underline}
 .asof{font-size:13px;color:#a8c2e6;margin-top:14px}
 </style>
 <div id="stale" class="stale" role="status" hidden></div>
-<nav id="nav"><a class="logo" href="#home">Cash and Ideas</a><a href="#home">Home</a><span class="grp">Short-term</span><a href="#rates">Best rates</a><a href="#calc">Calculator</a><a href="#timeline">Timeline</a><span class="grp">Medium-term</span><a href="#ideas">Investing</a><span class="grp">Long-term</span><a href="#plan">My plan</a><a href="#landlord">Landlord tax</a><a href="#dates">Key dates</a></nav>
+<nav id="nav"><a class="logo" href="#home">Cash and Ideas</a><a href="#home">Home</a><a href="#tax">Calculators</a><span class="grp">Short-term</span><a href="#rates">Best rates</a><a href="#calc">Savings calculator</a><a href="#timeline">Timeline</a><span class="grp">Medium-term</span><a href="#ideas">Investing</a><span class="grp">Long-term</span><a href="#plan">My plan</a><a href="#landlord">Landlord tax</a><a href="#dates">Key dates</a></nav>
 <div id="crumb" class="crumb" hidden></div>
 <style>
 nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;padding-left:12px;border-left:1px solid #ffffff33}
@@ -167,6 +167,14 @@ nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;paddin
 </div>
 </div></section>
 
+<section class="band" style="padding-bottom:0"><div class="wrap">
+<h2>Calculators</h2>
+<p class="lede">Quick answers to two everyday questions.</p>
+<div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<article class="opt" style="--c:#5aa2f5;--c2:#1f5fd1"><div class="when">Income Tax, National Insurance, student loan</div><h2>What will I take home?</h2><p>Enter your salary or self-employed profit and see your take-home pay by year, month and week, with every deduction explained.</p><a class="go" href="#tax" data-sub="itCalc">Income tax calculator</a></article>
+<article class="opt" style="--c:#1f5fd1;--c2:#0a2f6b"><div class="when">Relief at source, net pay, salary sacrifice</div><h2>How much tax relief do I get on my pension?</h2><p>See what goes into your pension, what it really costs you, and any extra relief you need to claim from HMRC.</p><a class="go" href="#tax" data-sub="prCalc">Pension tax relief calculator</a></article>
+</div>
+</div></section>
 <section class="band"><div class="wrap">
 <h2>Which option is right for you?</h2>
 <p class="lede">Sort your money by when you'll need it. Most people use all three.</p>
@@ -224,6 +232,10 @@ nav .grp{font-size:12px;color:var(--lime);opacity:.7;margin:0 -12px 0 6px;paddin
 <section><h3><a href="#landlord">Long-term: landlord tax</a></h3><ul>
 <li><a href="#landlord" data-sub="ltForm">Rental income tax calculator<span>2025/26 to 2027/28</span></a></li>
 <li><a href="#landlord" data-sub="ltGuide">How rental income is taxed<span>allowances, Section 24, MTD</span></a></li>
+</ul></section>
+<section><h3><a href="#tax">Calculators</a></h3><ul>
+<li><a href="#tax" data-sub="itCalc">Income tax and take-home pay<span>employed or self-employed</span></a></li>
+<li><a href="#tax" data-sub="prCalc">Pension tax relief<span>all three methods</span></a></li>
 </ul></section>
 <section><h3><a href="#dates">Key dates</a></h3><ul>
 <li><a href="#dates">Rate decisions, inflation, ISA deadline<span>coming up</span></a></li>
@@ -811,6 +823,122 @@ goal,New car,one-off,20000,,,62,62</pre>
 </div>
 </div>
 </div>
+</div></section>
+
+<style>
+#tax .seg{display:flex;flex-wrap:wrap;gap:8px}
+#tax .seg button,#tax .jump a{font:600 15px Inter;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+#tax .seg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+#tax button:focus-visible,#tax a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#tax .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+#tax fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin:0;display:grid;gap:12px}
+#tax legend{font:700 16px "Inter Tight";padding:0 6px}
+#tax .hint{font-size:13px;color:var(--mute);font-weight:400}
+#tax .chk{display:flex;gap:10px;align-items:center;font-weight:500}
+#tax .chk input{width:22px;min-height:22px;height:22px}
+#tax .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff26;border-radius:10px;overflow:hidden;margin:14px 0 4px}
+#tax .three div{background:#0d3a7e;padding:10px 12px}
+#tax .three b{display:block;font:700 20px "Inter Tight";color:var(--lime);white-space:nowrap}
+#tax .three span{font-size:13px;color:#cfe0f5}
+#tax .calcblock{margin-bottom:56px}
+</style>
+<section class="band" id="tax" data-page="tax"><div class="wrap">
+<h2>Tax calculators</h2>
+<p class="lede">Two quick calculators for the 2025/26 to 2027/28 tax years: what you take home after Income Tax, National Insurance and student loan, and how much tax relief you get on pension contributions. Rates are for England, Wales and Northern Ireland.</p>
+<div class="jump"><a href="#tax" data-sub="itCalc">Income tax and take-home pay</a><a href="#tax" data-sub="prCalc">Pension tax relief</a></div>
+
+<div class="calcblock" id="itCalc">
+<h2>Income tax and take-home pay</h2>
+<p class="tipx"><b>Tip:</b> use your salary before tax, from your contract or payslip. Choose how your pension is paid: your payslip says "salary sacrifice" or "net pay" if your employer takes it before tax, otherwise it's usually "relief at source". Your student loan plan is on your loan statement or the Student Loans Company website.</p>
+<div class="calc">
+<div class="form">
+<div class="row2">
+<label for="itYear">Tax year<select id="itYear"><option value="2025">2025/26</option><option value="2026" selected>2026/27 (current)</option><option value="2027">2027/28</option></select></label>
+<div><div style="font-weight:600;font-size:15px;margin-bottom:6px">You are</div><div class="seg" id="itType"><button type="button" data-v="emp" aria-pressed="true">Employed</button><button type="button" data-v="se" aria-pressed="false">Self-employed</button></div></div>
+</div>
+<fieldset id="itEmp"><legend>Your pay</legend>
+<div class="row2">
+<label for="itSal">Salary before tax (£)<input id="itSal" type="number" min="0" step="500" value="45000"></label>
+<label for="itPer">Per<select id="itPer"><option value="1">Year</option><option value="12">Month</option><option value="52">Week</option></select></label>
+</div>
+<label for="itBonus">Bonus, overtime or other taxable pay this year (£)<input id="itBonus" type="number" min="0" step="100" value="0"></label>
+<div class="row2">
+<label for="itPen">Your pension contribution (% of salary)<input id="itPen" type="number" min="0" max="100" step="0.5" value="5"></label>
+<label for="itPenM">Paid by<select id="itPenM"><option value="ras">Relief at source</option><option value="net">Net pay</option><option value="sac">Salary sacrifice</option></select></label>
+</div>
+</fieldset>
+<fieldset id="itSe" hidden><legend>Your business</legend>
+<div class="row2">
+<label for="itTurn">Income from self-employment (£)<input id="itTurn" type="number" min="0" step="500" value="50000"></label>
+<label for="itExp">Allowable expenses (£)<input id="itExp" type="number" min="0" step="100" value="3000"></label>
+</div>
+<label for="itSePen">Personal pension contributions you pay (£ a year)<input id="itSePen" type="number" min="0" step="100" value="0"></label>
+</fieldset>
+<fieldset><legend>Other things that affect your pay</legend>
+<div class="row2">
+<label for="itSl">Student loan<select id="itSl"><option value="">None</option><option value="p1">Plan 1</option><option value="p2">Plan 2</option><option value="p4">Plan 4 (Scotland)</option><option value="p5">Plan 5</option></select></label>
+<label class="chk" for="itPg" style="margin-top:28px"><input id="itPg" type="checkbox"> Postgraduate loan too</label>
+</div>
+<label class="chk" for="itSpa"><input id="itSpa" type="checkbox"> I'm over State Pension age (no National Insurance)</label>
+</fieldset>
+<p class="hint" style="margin:0">Example figures shown. They stay in your browser.</p>
+</div>
+<div class="res" aria-live="polite">
+<div>Your take-home pay</div>
+<div class="big" id="itNet">£0</div>
+<div class="three" id="itThree"></div>
+<p class="verdict" id="itVerdict"></p>
+<div class="bandbar" id="itBar" aria-hidden="true"></div>
+<div class="bandkey" id="itKey"></div>
+<dl id="itOut"></dl>
+<ul class="flags" id="itFlags"></ul>
+<p>Estimate assuming a standard tax code (1257L) and no other income, allowances or benefits in kind.</p>
+</div>
+</div>
+</div>
+
+<div class="calcblock" id="prCalc">
+<h2>Pension tax relief</h2>
+<p class="tipx"><b>Tip:</b> for relief at source, enter what leaves your bank or payslip; your provider adds the basic-rate relief. For net pay and salary sacrifice, enter the amount taken from your salary before tax. Your employer's contribution doesn't get tax relief for you, but it does count towards the £60,000 annual allowance.</p>
+<div class="calc">
+<div class="form">
+<div class="row2">
+<label for="prYear">Tax year<select id="prYear"><option value="2025">2025/26</option><option value="2026" selected>2026/27 (current)</option><option value="2027">2027/28</option></select></label>
+<label for="prInc">Your income before tax (£ a year)<input id="prInc" type="number" min="0" step="500" value="60000"></label>
+</div>
+<div><div style="font-weight:600;font-size:15px;margin-bottom:6px">How your pension is paid</div>
+<div class="seg" id="prM"><button type="button" data-v="ras" aria-pressed="true">Relief at source</button><button type="button" data-v="net" aria-pressed="false">Net pay</button><button type="button" data-v="sac" aria-pressed="false">Salary sacrifice</button></div></div>
+<div class="row2">
+<label for="prAmt">You pay (£ a month)<input id="prAmt" type="number" min="0" step="10" value="300"></label>
+<label for="prEr">Your employer pays (£ a month)<input id="prEr" type="number" min="0" step="10" value="150"></label>
+</div>
+<label class="chk" for="prMpaa"><input id="prMpaa" type="checkbox"> I've already taken taxable money from a pension flexibly (lower £10,000 allowance)</label>
+<p class="hint" style="margin:0">Example figures shown. They stay in your browser.</p>
+</div>
+<div class="res" aria-live="polite">
+<div>Total tax relief a year</div>
+<div class="big" id="prRel">£0</div>
+<div class="three" id="prThree"></div>
+<p class="verdict" id="prVerdict"></p>
+<dl id="prOut"></dl>
+<ul class="flags" id="prFlags"></ul>
+<p>Estimate assuming a standard tax code and no other income. Higher and additional-rate relief under relief at source is claimed through Self Assessment or by contacting HMRC.</p>
+</div>
+</div>
+</div>
+
+<details class="guide2"><summary style="font:700 18px 'Inter Tight';cursor:pointer;min-height:44px;display:flex;align-items:center">Rates and thresholds used</summary>
+<div class="scroll"><table><thead><tr><th>Item</th><th class="r">2025/26</th><th class="r">2026/27</th><th class="r">2027/28</th></tr></thead><tbody>
+<tr><td>Personal Allowance (reduced by £1 for every £2 over £100,000)</td><td class="r">£12,570</td><td class="r">£12,570</td><td class="r">£12,570</td></tr>
+<tr><td>Basic rate 20% / higher 40% / additional 45%</td><td class="r nw">to £50,270 / £125,140</td><td class="r nw">same</td><td class="r nw">same</td></tr>
+<tr><td>Employee National Insurance</td><td class="r nw">8% / 2% over £50,270</td><td class="r nw">same</td><td class="r nw">same</td></tr>
+<tr><td>Self-employed Class 4</td><td class="r nw">6% / 2% over £50,270</td><td class="r nw">same</td><td class="r nw">same</td></tr>
+<tr><td>Student loan Plan 1 / 2 / 4 / 5 (9%)</td><td class="r nw">£26,065 / £28,470 / £32,745 / –</td><td class="r nw">£26,900 / £29,385 / £33,795 / £25,000</td><td class="r nw">2026/27 figures until confirmed</td></tr>
+<tr><td>Postgraduate loan (6%)</td><td class="r">£21,000</td><td class="r">£21,000</td><td class="r">£21,000</td></tr>
+<tr><td>Pension annual allowance (tapered over £260,000 adjusted income, to £10,000)</td><td class="r">£60,000</td><td class="r">£60,000</td><td class="r">£60,000</td></tr>
+</tbody></table></div>
+<p class="hint" style="font-size:13px;color:var(--mute)">Sources: GOV.UK Income Tax rates, Rates and thresholds for employers 2026 to 2027, and student loan repayment threshold announcements. 2027/28 assumes thresholds stay frozen, as announced.</p>
+</details>
 </div></section>
 
 <style>
@@ -1463,13 +1591,120 @@ render();
 </script>
 <script>
 {
+const $=id=>document.getElementById(id);
+const gbp=v=>(v<0?'-£':'£')+Math.round(Math.abs(v)).toLocaleString('en-GB');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PA0=12570,BASIC=37700,ADDT=125140,UEL=50270;
+const SL={2025:{p1:26065,p2:28470,p4:32745,p5:Infinity},2026:{p1:26900,p2:29385,p4:33795,p5:25000},2027:{p1:26900,p2:29385,p4:33795,p5:25000}};
+// income tax on non-savings income; ext extends bands (relief at source), red reduces adjusted net income
+const tax=(inc,ext=0,red=0)=>{const ani=Math.max(0,inc-red),pa=Math.max(0,PA0-Math.max(0,(ani-100000)/2));const t=Math.max(0,inc-pa),b=BASIC+ext,h=ADDT+ext;
+ const a1=Math.min(t,b),a2=Math.max(0,Math.min(t,h)-b),a3=Math.max(0,t-h);return {pa,t,b:[a1,a2,a3],tax:a1*.2+a2*.4+a3*.45}};
+const ni=(e,r1=.08)=>Math.max(0,Math.min(e,UEL)-PA0)*r1+Math.max(0,e-UEL)*.02;
+const row=(t,v,ex,c='')=>`<dt>${t}${ex?`<small>${ex}</small>`:''}</dt><dd class="${c}">${v}</dd>`;
+const keep=(ids,key,extra)=>{try{const s=JSON.parse(localStorage.getItem(key));if(s)ids.forEach(k=>{if(s[k]!=null){const el=$(k);if(el.type==='checkbox')el.checked=!!s[k];else el.value=s[k]}});return s||{}}catch(e){return {}}};
+const store=(ids,key,extra)=>{try{const o={...extra};ids.forEach(k=>{const el=$(k);o[k]=el.type==='checkbox'?el.checked:el.value});localStorage.setItem(key,JSON.stringify(o))}catch(e){}};
+// ---------- income tax ----------
+const IT=['itYear','itSal','itPer','itBonus','itPen','itPenM','itTurn','itExp','itSePen','itSl','itPg','itSpa'];
+const its=keep(IT,'ci-it');let itType=its.type||'emp';
+const n=id=>Math.max(0,+$(id).value||0);
+const itCalc=(over)=>{const yr=+$('itYear').value,spa=$('itSpa').checked,plan=$('itSl').value,pg=$('itPg').checked;
+ let gross,pen=0,penCash=0,ext=0,red=0,taxable,niPay,niLabel,slBase,notes=[];
+ if(itType==='emp'){const sal=n('itSal')*(+$('itPer').value);gross=sal+n('itBonus')+(over||0);const pc=Math.min(100,n('itPen'))/100*sal,m=$('itPenM').value;
+  if(m==='ras'){penCash=pc;pen=pc/.8;ext=pen;red=pen;taxable=gross;niPay=gross;slBase=gross}
+  else if(m==='net'){pen=pc;penCash=pc;taxable=gross-pc;niPay=gross;slBase=gross}
+  else{pen=pc;penCash=pc;taxable=gross-pc;niPay=gross-pc;slBase=gross-pc}
+  niLabel='Employee National Insurance (8% / 2%)';}
+ else{const turn=n('itTurn')+(over||0),exp=n('itExp'),useTA=exp<1000&&turn>0,profit=Math.max(0,turn-(useTA?Math.min(1000,turn):exp));gross=turn;
+  if(useTA)notes.push(`Uses the £1,000 trading allowance, as it is more than your expenses.`);
+  penCash=n('itSePen');pen=penCash/.8;ext=pen;red=pen;taxable=profit;niPay=profit;slBase=profit;niLabel='Class 4 National Insurance (6% / 2%)';}
+ const T=tax(taxable,ext,red),N=spa?0:ni(niPay,itType==='emp'?.08:.06);
+ const th=SL[yr],slv=plan?Math.max(0,slBase-th[plan])*.09:0,pgv=pg?Math.max(0,slBase-21000)*.06:0;
+ const expenses=itType==='se'?gross-taxable:0;
+ const net=gross-expenses-T.tax-N-slv-pgv-penCash;
+ return {yr,gross,pen,penCash,taxable,T,N,slv,pgv,net,expenses,niLabel,notes,m:itType==='emp'?$('itPenM').value:'ras'};
+};
+const itRender=()=>{
+ $('itEmp').hidden=itType!=='emp';$('itSe').hidden=itType!=='se';
+ document.querySelectorAll('#itType button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===itType));
+ const r=itCalc(),r2=itCalc(100),marg=(r.net-r2.net)/100*-1+1;const margRate=Math.round((1-(r2.net-r.net)/100)*100);
+ $('itNet').textContent=gbp(r.net)+' a year';
+ $('itThree').innerHTML=[[r.net/12,'a month'],[r.net/52,'a week'],[r.gross?((r.T.tax+r.N+r.slv+r.pgv)/r.gross*100).toFixed(1)+'%':'0%','of your pay goes in tax, NI and loans']].map(([v,l],i)=>`<div><b>${i<2?gbp(v):v}</b><span>${l}</span></div>`).join('');
+ const ded=r.T.tax+r.N+r.slv+r.pgv;
+ $('itVerdict').textContent=r.gross?`Out of ${gbp(r.gross)}, you pay ${gbp(r.T.tax)} Income Tax${r.N?`, ${gbp(r.N)} National Insurance`:''}${r.slv+r.pgv?` and ${gbp(r.slv+r.pgv)} student loan`:''}. On your next £100 of pay you'd keep about £${100-margRate}: an effective ${margRate}% rate.`:'Enter your pay to see your take-home.';
+ const seg=[[Math.min(r.taxable,r.T.pa),'#ffffff55','Tax-free'],[r.T.b[0],'#9ccfff','Basic 20%'],[r.T.b[1],'#5aa2f5','Higher 40%'],[r.T.b[2],'#ff9f43','Additional 45%']],tot=seg.reduce((s,x)=>s+x[0],0)||1;
+ $('itBar').innerHTML=seg.filter(s=>s[0]>0).map(s=>`<i style="width:${s[0]/tot*100}%;background:${s[1]}"></i>`).join('');
+ $('itKey').innerHTML=seg.filter(s=>s[0]>0).map(s=>`<span><i style="background:${s[1]}"></i>${s[2]}: ${gbp(s[0])}</span>`).join('');
+ let o=row(itType==='emp'?'Gross pay':'Self-employed income',gbp(r.gross),'');
+ if(r.expenses)o+=row('Expenses or trading allowance','−'+gbp(r.expenses),r.notes.join(' '));
+ if(r.pen){o+=row(r.m==='ras'?'Pension you pay':'Pension taken before tax','−'+gbp(r.penCash),r.m==='ras'?`Your provider adds ${gbp(r.pen-r.penCash)} of basic-rate relief, so ${gbp(r.pen)} goes in.${r.T.b[1]>0?' Higher-rate relief is claimed separately: see the pension relief calculator.':''}`:r.m==='net'?'Taken before Income Tax, so you get relief at your top rate automatically.':'Taken before tax and National Insurance, so you also save NI.')}
+ o+=row('Personal Allowance',gbp(r.T.pa),r.T.pa<PA0?`Reduced from £12,570 because your adjusted income is over £100,000.`:'The part of your income you pay no tax on.');
+ o+=row('Taxable income',gbp(r.T.t),'');
+ ['Basic rate 20%','Higher rate 40%','Additional rate 45%'].forEach((l,i)=>{if(r.T.b[i]>0)o+=row(l,gbp(r.T.b[i]*[.2,.4,.45][i]),`${gbp(r.T.b[i])} of your income in this band.`)});
+ o+=row('Income Tax',gbp(r.T.tax),'','warn');
+ o+=row(r.niLabel,gbp(r.N),$('itSpa').checked?'None to pay over State Pension age.':itType==='emp'?'On pay between £12,570 and £50,270 at 8%, then 2%.':'On profit between £12,570 and £50,270 at 6%, then 2%. Class 2 is treated as paid if profit is over £7,105.');
+ if(r.slv)o+=row('Student loan',gbp(r.slv),`9% of income over the ${$('itSl').selectedOptions[0].text} threshold.`);
+ if(r.pgv)o+=row('Postgraduate loan',gbp(r.pgv),'6% of income over £21,000.');
+ o+=row('Take-home pay',gbp(r.net),`${gbp(r.net/12)} a month, ${gbp(r.net/52)} a week.`,'good');
+ $('itOut').innerHTML=o;
+ const f=[];const ani=(itType==='emp'?r.gross:r.taxable)-(r.m==='ras'?r.pen:0)-(r.m!=='ras'?r.pen:0);
+ if(ani>100000&&ani<125140)f.push(`<b>You're in the 60% tax trap.</b> Between £100,000 and £125,140 you lose £1 of Personal Allowance for every £2 earned. Paying ${gbp(ani-100000)} more into your pension would win it all back.`);
+ if(ani>60000)f.push(`<b>Claiming Child Benefit?</b> Over £60,000 the High Income Child Benefit Charge claws it back, all of it by £80,000. Pension contributions lower the income it's based on.`);
+ if(itType==='se'&&r.T.tax+r.N>1000)f.push(`<b>Self Assessment:</b> pay by 31 January after the tax year, usually with payments on account of half the bill each 31 January and 31 July.`);
+ if(itType==='emp'&&!r.pen&&r.gross>10000)f.push('<b>No pension contribution entered.</b> Most employees are auto-enrolled at 5% with 3% from the employer. Leaving means losing the employer money.');
+ $('itFlags').innerHTML=f.map(x=>`<li>${x}</li>`).join('');
+ store(IT,'ci-it',{type:itType});
+};
+IT.forEach(k=>$(k).addEventListener('input',itRender));['itYear','itPer','itPenM','itSl','itPg','itSpa'].forEach(k=>$(k).addEventListener('change',itRender));
+$('itType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;itType=b.dataset.v;itRender()});
+itRender();
+// ---------- pension relief ----------
+const PR=['prYear','prInc','prAmt','prEr','prMpaa'];
+const prs=keep(PR,'ci-pr');let prM=prs.m||'ras';
+const prRender=()=>{
+ document.querySelectorAll('#prM button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===prM));
+ const inc=n('prInc'),pay=n('prAmt')*12,er=n('prEr')*12;
+ let gross,auto=0,extra=0,niSave=0,cost,taxBefore=tax(inc).tax,erNi=0;
+ if(prM==='ras'){gross=pay/.8;const relievable=Math.min(gross,Math.max(3600,inc));auto=relievable*.2;gross=pay+auto;const T2=tax(inc,relievable,relievable);extra=Math.max(0,taxBefore-T2.tax);cost=pay-extra;}
+ else if(prM==='net'){gross=pay;auto=Math.max(0,taxBefore-tax(Math.max(0,inc-Math.min(pay,inc))).tax);cost=pay-auto;}
+ else{gross=pay;auto=Math.max(0,taxBefore-tax(Math.max(0,inc-pay)).tax);niSave=Math.max(0,ni(inc)-ni(Math.max(0,inc-pay)));erNi=Math.max(0,Math.min(pay,Math.max(0,inc-5000)))*.15;cost=pay-auto-niSave;}
+ const total=auto+extra,into=gross+er;
+ const adj=inc+er+(prM==='sac'?0:0),thr=inc-(prM==='ras'?gross:0);
+ let aa=60000;if(thr>200000&&adj>260000)aa=Math.max(10000,60000-(adj-260000)/2);if($('prMpaa').checked)aa=10000;
+ $('prRel').textContent=gbp(total+niSave);
+ $('prThree').innerHTML=[[into,'goes into your pension a year'],[cost,'real cost to you'],[pay?Math.round(cost/gross*100)+'p':'–','cost of each £1 you put in']].map(([v,l],i)=>`<div><b>${i<2?gbp(v):v}</b><span>${l}</span></div>`).join('');
+ $('prVerdict').textContent=pay?`Each £1 that goes into your pension costs you about ${Math.round(cost/gross*100)}p after tax relief${niSave?' and National Insurance savings':''}.${extra>0?` ${gbp(extra)} of that relief you must claim yourself.`:''}`:'Enter what you pay in to see your relief.';
+ let o=row(prM==='ras'?'You pay from take-home pay':'Taken from your salary before tax',gbp(pay),`${gbp(pay/12)} a month.`);
+ if(prM==='ras')o+=row('Basic-rate relief added by your provider',gbp(auto),inc<3600?'Low earners get relief on up to £3,600 a year (gross), even with no taxable income.':'Your pension provider claims 20% from HMRC and adds it, so £80 becomes £100.');
+ if(prM==='ras')o+=row('Extra relief to claim from HMRC',gbp(extra),extra>0?'Because you pay tax above the basic rate. Claim it through Self Assessment or by contacting HMRC; it comes back as a tax refund or a change to your tax code.':'None: you pay basic-rate tax or less, so the provider\'s top-up is all your relief.',extra>0?'good':'');
+ if(prM!=='ras')o+=row('Income Tax saved',gbp(auto),prM==='net'?'Taken before tax, so relief at your top rate is automatic. If you earn under £12,570 you may get no relief this way.':'Taken before tax, so relief at your top rate is automatic.');
+ if(prM==='sac')o+=row('National Insurance saved',gbp(niSave),'Salary sacrifice also cuts your NI. From April 2029 only the first £2,000 a year sacrificed is planned to be NI-free.','good');
+ o+=row('Employer contribution',gbp(er),'No tax relief for you, but it counts towards your annual allowance.');
+ o+=row('Total going into your pension',gbp(into),'Your money, tax relief and employer payments.');
+ o+=row('Real cost to you',gbp(cost),'What your take-home pay really drops by, after all relief.','good');
+ o+=row('Annual allowance',gbp(aa),aa<60000?($('prMpaa').checked?'Money Purchase Annual Allowance after flexible access.':'Reduced by the taper because your income is high.'):'Most people can pay in up to £60,000 a year with tax relief, limited to 100% of your earnings.');
+ $('prOut').innerHTML=o;
+ const f=[];
+ if(into>aa)f.push(`<b>Over your annual allowance by ${gbp(into-aa)}.</b> You'd pay a tax charge on the excess unless you can carry forward unused allowance from the last 3 years.`);
+ if(inc>100000&&inc<125140)f.push(`<b>Pension contributions are worth up to 60% relief here.</b> Bringing your income below £100,000 restores your Personal Allowance. ${prM==='ras'?'Remember to claim the extra relief.':''}`);
+ if(prM==='ras'&&pay/.8>inc&&inc>3600)f.push('<b>Contributions over your earnings</b> don\'t get tax relief. Relief is limited to 100% of your earnings (or £3,600 gross if higher).');
+ if(prM==='sac'&&erNi>0)f.push(`<b>Your employer saves too:</b> about ${gbp(erNi)} of employer NI a year. Some employers add this to your pension; it's worth asking.`);
+ $('prFlags').innerHTML=f.map(x=>`<li>${x}</li>`).join('');
+ store(PR,'ci-pr',{m:prM});
+};
+PR.forEach(k=>$(k).addEventListener('input',prRender));['prYear','prMpaa'].forEach(k=>$(k).addEventListener('change',prRender));
+$('prM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prM=b.dataset.v;prRender()});
+prRender();
+}
+</script>
+<script>
+{
 const pages=[...document.querySelectorAll('[data-page]')],names=new Set(pages.map(p=>p.dataset.page));
 const navs=[...document.querySelectorAll('#nav a')];
 let pendingSub=null,pendingTab=null;
 const show=()=>{const h=location.hash.slice(1),pg=names.has(h)?h:'home';
  pages.forEach(p=>p.hidden=p.dataset.page!==pg);
  navs.forEach(a=>{if(a.getAttribute('href')==='#'+pg&&!a.classList.contains('logo'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- const GRP={rates:['Short-term cash','Best rates'],calc:['Short-term cash','Calculator'],timeline:['Short-term cash','Match your timeline'],ideas:['Medium-term investing','Investment ideas'],plan:['Long-term planning','My plan'],landlord:['Long-term planning','Rental income tax calculator'],dates:['All options','Key dates']};
+ const GRP={rates:['Short-term cash','Best rates'],calc:['Short-term cash','Savings calculator'],tax:['Calculators','Income tax and pension relief'],timeline:['Short-term cash','Match your timeline'],ideas:['Medium-term investing','Investment ideas'],plan:['Long-term planning','My plan'],landlord:['Long-term planning','Rental income tax calculator'],dates:['All options','Key dates']};
  const cr=document.getElementById('crumb');if(GRP[pg]){cr.hidden=false;cr.innerHTML='<a href="#home">Home</a> › '+GRP[pg][0]+' › <b>'+GRP[pg][1]+'</b>'}else cr.hidden=true;
  document.title=pg==='home'?'Cash and Ideas':((GRP[pg]?GRP[pg][1]:''))+' | Cash and Ideas';
  requestAnimationFrame(()=>{
